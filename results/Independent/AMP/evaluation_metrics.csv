@@ -1,0 +1,10 @@
+Metric,Value
+AUC (roc_auc_score),0.6666666666666667
+AUC (auc),0.6666666666666667
+Accuracy,0.625
+Precision,0.7
+Recall,0.7
+F1-score,0.7
+Average Precision,0.7822510822510822
+Specificity,0.5
+MCC,0.2

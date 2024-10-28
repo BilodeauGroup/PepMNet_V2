@@ -1,0 +1,122 @@
+#%%
+import pandas as pd
+import glob
+import os
+
+# Define the directory
+directory_path = '001_med_pretrained'
+
+# Get all CSV files in the directory
+all_csv_files = glob.glob(os.path.join(directory_path, "*.csv"))
+
+# Eliminar 'testing_metrics.csv' de la lista, sin borrar el archivo
+all_csv_files = [file for file in all_csv_files if not file.endswith("testing_metrics.csv")]
+
+# Initialize a dictionary to store the results, where keys are 'Metric' and values are lists of 'Value'
+results_dict = {
+    'ACC': [], 
+    'roc_auc': [], 
+    'avg_precision': []
+}
+
+# Loop through the list of CSV files
+for file in all_csv_files:
+    try:
+        # Read each CSV file into a dataframe
+        df = pd.read_csv(file)
+        
+        # Check if required columns are present
+        if 'Metric' in df.columns and 'Value' in df.columns:
+            # Extract values for each metric if they exist
+            acc_value = df.loc[df['Metric'] == 'ACC_validation', 'Value'].values
+            roc_auc_value = df.loc[df['Metric'] == 'roc_auc_validation', 'Value'].values
+            avg_precision_value = df.loc[df['Metric'] == 'avg_precision_validation', 'Value'].values
+            
+            # Extract the file name without the extension
+            file_name = os.path.splitext(os.path.basename(file))[0]
+            
+            # Append the results to the corresponding lists, or append None if the metric is not found
+            results_dict['ACC'].append(acc_value[0] if acc_value.size > 0 else None)
+            results_dict['roc_auc'].append(roc_auc_value[0] if roc_auc_value.size > 0 else None)
+            results_dict['avg_precision'].append(avg_precision_value[0] if avg_precision_value.size > 0 else None)
+    
+    except Exception as e:
+        print(f"Error processing file {file}: {e}")
+
+# Convert the dictionary into a dataframe, where each key becomes a row
+results_df = pd.DataFrame(results_dict)
+
+# Transpose the dataframe to have metrics as rows and files as columns
+results_df = results_df.T
+
+# Add file names as column headers (results_1, results_2, etc.)
+sorted_columns = sorted([os.path.splitext(os.path.basename(file))[0] for file in all_csv_files], 
+                        key=lambda x: int(x.split('_')[1]))
+results_df.columns = sorted_columns
+
+# Calculate the average and stdv for each row (each metric)
+results_df['Average'] = results_df.mean(axis=1)
+results_df['Stdv'] = results_df.std(axis=1)
+
+# Save the results to a new Excel file
+output_path = os.path.join(directory_path, '0_Metrics.xlsx')
+results_df.to_excel(output_path, index=True)
+
+# Print the results
+print(results_df)
+
+
+import matplotlib.pyplot as plt
+
+# Plotting the results after processing
+
+# Set up the plot for 3 metrics: ACC_validation, roc_auc_validation, avg_precision_validation
+fig, axs = plt.subplots(1, 3, figsize=(28, 9), sharey=True)
+
+metrics = ['ACC', 'roc_auc', 'avg_precision']
+titles = ['ACC', 'AUC-ROC', 'Avg. Precision']
+
+# Remove 'result_' from column names to use only numbers in the x-axis
+x_labels = [col.split('_')[1] for col in results_df.columns[:-2]]  # Extract the numbers from 'result_1', 'result_2', etc.
+
+for i, metric in enumerate(metrics):
+    # Bar plot for each metric
+    axs[i].bar(x_labels, results_df.loc[metric, results_df.columns[:-2]], color='lightblue', label='Metric')
+    
+    # Adding average and std lines
+    avg_value = results_df.loc[metric, 'Average']
+    std_value = results_df.loc[metric, 'Stdv']
+    axs[i].axhline(y=avg_value, color='red', linestyle='--', label='Average')
+    axs[i].fill_between(x_labels, avg_value - std_value, avg_value + std_value, 
+                        color='gray', alpha=0.3, label='Std. Deviation')
+    
+    # Titles and labels
+    axs[i].set_title(titles[i], fontsize=22)
+    axs[i].set_xlabel('Model', fontsize=20)
+    axs[i].set_ylim(0, 1)  # Set y-axis limit from 0 to 1
+    axs[i].set_ylabel('Evaluation Metric', fontsize=18)
+    
+    # Set fontsize for x and y ticks
+    axs[i].tick_params(axis='x', labelsize=18)
+    axs[i].tick_params(axis='y', labelsize=18)
+    
+    # Add text annotation for average and std
+    axs[i].annotate(f'Avg: {avg_value:.3f}±{std_value:.3f}', 
+                    xy=(0.05, 0.9), xycoords='axes fraction', fontsize=19, 
+                    bbox=dict(boxstyle="round",pad=0.2, edgecolor="grey", facecolor="white"))
+
+# Adjust layout for the entire plot
+plt.suptitle('Metrics for the Different Models-Validation Set', fontsize=30)
+plt.tight_layout(rect=[0, 0.1, 1, 0.95])
+
+# Create a common legend below the figure with larger font size
+handles, labels = axs[0].get_legend_handles_labels()
+fig.legend(handles, ['Average', 'Std. Deviation', 'Metric'], loc='lower center', fontsize=24, bbox_to_anchor=(0.5, 0), ncol=3)
+
+output_path = os.path.join(directory_path, '0_Metrics.png')
+plt.savefig(output_path , format='png', dpi=400)
+
+# Show the plot
+plt.show()
+
+# %%

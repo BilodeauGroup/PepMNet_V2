@@ -1,0 +1,415 @@
+#%%
+import time
+import matplotlib.pyplot as plt
+import torch
+import torch.optim as optim
+from torch_geometric.loader import DataLoader
+from torch_geometric.explain import CaptumExplainer, Explainer
+from sklearn.model_selection import KFold
+from torch.utils.data import  Subset
+import numpy as np
+import pandas as pd
+
+from src.device import device_info
+from src.data import GeoDataset_1
+from src.amp_model import amp_pepmnet
+from src.amp_process import amp_train, amp_validation, amp_predict_test
+from src.amp_evaluation_metrics import amp_evaluate_model
+
+# Get device information (GPU or CPU) and set it for model and data
+device_information = device_info()
+print(device_information)
+device = device_information.device
+
+start_time = time.time()
+
+## SET UP DATALOADERS: 
+
+# Load/Processing the dataset using GeoDataset_1, specifying the file paths for train and test datasets
+# raw_name: Path to the CSV file containing the data
+# index_x: The column index for the sequences in the CSV file
+# index_y: The column index for the target property (AMP classification, 1 or 0)
+# has_targets: Set to True because this is a supervised task with known targets (AMP classification)
+
+datasets = {
+            'full_train_validation_ruiz': GeoDataset_1(raw_name='data/AMP/dataset Ruiz/Combined_clean.csv',
+                                            root='',
+                                            index_x=0,
+                                            index_y=1,
+                                            has_targets= True
+                                            )
+            }
+
+# Assign the test dataset for later use in model evaluation
+ruiz_training_dataset  = datasets['full_train_validation_ruiz']
+
+# Print the number of features for nodes and edges in the graph dataset (important for setting model dimensions)
+print('Number of Nodes features: ', ruiz_training_dataset.num_features)
+print('Number of Nodes features: ', ruiz_training_dataset.num_edge_features)
+print('Number of Amino Acid features: ', len(ruiz_training_dataset.data.aminoacids_features[0][1][0]))
+
+# Calculate time spent on preprocessing the data
+finish_time_preprocessing = time.time()
+time_preprocessing = (finish_time_preprocessing - start_time) / 60 
+
+
+# Set model input dimensions based on the number of node and edge features from the dataset
+initial_dim_gcn = ruiz_training_dataset.num_features
+edge_dim_feature = ruiz_training_dataset.num_edge_features
+
+# Define hidden dimensions 
+hidden_dim_nn_1 = 20
+hidden_dim_nn_2 = 10
+
+hidden_dim_gat_0 = 50
+
+hidden_dim_fcn_1 = 200
+hidden_dim_fcn_2 = 100
+hidden_dim_fcn_3 = 10
+dropout = 0
+
+# Define a function to initialize the model with the specified architecture and optimizer
+def initialize_model(
+                    initial_dim_gcn,
+                    edge_dim_feature,
+                    hidden_dim_nn_1,
+                    hidden_dim_nn_2,
+                    hidden_dim_gat_0,
+                    hidden_dim_fcn_1,
+                    hidden_dim_fcn_2,
+                    hidden_dim_fcn_3,
+                    dropout,
+
+                    learning_rate,
+                    weight_decay,
+                    seed,
+                    ):
+    
+    torch.manual_seed(seed)
+
+    model = amp_pepmnet(
+                    initial_dim_gcn,
+                    edge_dim_feature,
+                    hidden_dim_nn_1,
+                    hidden_dim_nn_2,
+                    
+                    hidden_dim_gat_0,
+                    
+                    hidden_dim_fcn_1,
+                    hidden_dim_fcn_2,
+                    hidden_dim_fcn_3,
+                    dropout
+                    ).to(device)
+    
+    optimizer = optim.Adam(model.parameters(), lr=learning_rate, weight_decay=weight_decay)
+
+    return model, optimizer
+
+
+
+#/////////////////// Training /////////////////////////////
+# Set up optimizer:
+learning_rate = 1E-3 
+weight_decay = 1E-5 
+batch_size = 100
+
+# Start timing for training process:
+start_time_training = time.time()
+
+# Training dataset setup:
+number_of_epochs = 500
+k_folds = 5  # Number of folds for K-Fold Cross-Validation
+kfold = KFold(n_splits=k_folds, shuffle=True, random_state=24)
+
+# List to store validation losses for each fold
+fold_val_losses = []
+# Classification threshold for AMP prediction:
+threshold = 0.5
+# Seed values for each fold to ensure reproducibility:
+seeds = [0,1,3,6,21]
+
+# Iterate over the K-Folds
+for fold, (train_ids, val_ids) in enumerate(kfold.split(ruiz_training_dataset)):
+    print(f'//////// Fold {fold+1}/{k_folds}: ///////////')
+    print(f'  Train IDs: {len(train_ids)} samples')
+    print(f'  Val IDs:   {len(val_ids)} samples')
+
+    seed = seeds[fold]
+    
+    # Initialize the model and optimizer for the current fold:
+    model, optimizer = initialize_model(initial_dim_gcn,
+                                        edge_dim_feature,
+                                        hidden_dim_nn_1,
+                                        hidden_dim_nn_2,
+                                        hidden_dim_gat_0,
+                                        hidden_dim_fcn_1,
+                                        hidden_dim_fcn_2,
+                                        hidden_dim_fcn_3,
+                                        dropout,
+                                        
+                                        learning_rate,
+                                        weight_decay,
+                                        seed = seed
+                                        )
+
+    # Create subsets and dataloaders for training and validation:
+    train_subsampler = Subset(ruiz_training_dataset, train_ids)
+    val_subsampler = Subset(ruiz_training_dataset, val_ids)
+    tun_train_dataloader = DataLoader(train_subsampler, batch_size=batch_size, shuffle=True)
+    tun_val_dataloader = DataLoader(val_subsampler, batch_size=batch_size, shuffle=True)
+    
+    # Lists to store losses for training and validation:
+    train_losses = []
+    val_losses = []
+    best_val_loss = float('inf') # Initialize best validation loss with infinity
+    best_model_fold = None
+    
+    # Entrenamiento y validación por épocas
+    for epoch in range(1, number_of_epochs+1):
+        print(f'  Epoch {epoch}/{number_of_epochs}:')
+        
+        # Training step:
+        model.train()
+        train_loss = amp_train(model, device, tun_train_dataloader, optimizer, epoch)
+        train_losses.append(train_loss)
+        
+        # Validation step:
+        model.eval()
+        val_loss = amp_validation(model, device, tun_val_dataloader, epoch)
+        val_losses.append(val_loss)
+        
+        # Save the best model based on validation loss:
+        if val_loss < best_val_loss:
+            best_val_loss = val_loss # Update best validation loss
+            best_model_fold = model.state_dict() # Save the best model weights
+            best_fold_index = fold  # Update the fold index for the best model
+    
+    # Save the best model weights for the current fold:
+    torch.save(best_model_fold, f"weights/AMP/best_model_weights_fold_{fold+1}.pth")
+    print(f'  Best model in this fold: best_model_weights_fold_{fold+1}.pth')
+    
+    # Store the best validation loss for the current fold:
+    fold_val_losses.append((fold, best_val_loss))
+    print(f'  Lowest validation loss in this fold: {best_val_loss:.4f}\n')
+    
+    # Plot the loss curves for the current fold:
+    plt.figure(figsize=(10, 6))
+    plt.plot(train_losses, label='Training loss', color='darkorange')
+    plt.plot(val_losses, label='Validation loss', color='seagreen')
+    plt.title(f'Training and Validation Loss\nFold {fold+1}\nBest Validation Loss: {best_val_loss:.5f}', fontsize=17)
+    plt.xlabel('Epochs')
+    plt.ylabel('Loss')
+    plt.legend(fontsize=14)
+    plt.savefig(f'results/AMP/loss_curve_fold_{fold+1}.png', dpi=216)
+    plt.show()
+    
+    # Importing the best model weights file path for reference:
+    weights_file = f"weights/AMP/best_model_weights_fold_{fold+1}.pth"
+    
+    # ------------------------------------////////// Training set /////////////---------------------------------------------------
+    # Predict on the training set using the saved model from the current fold
+    training_sequences, training_target, training_logits, training_pred_csv, training_scores = amp_predict_test(
+                                                                                                    model,
+                                                                                                    tun_train_dataloader,
+                                                                                                    device,
+                                                                                                    weights_file,  # Use the saved model from the current fold
+                                                                                                    threshold,
+                                                                                                    has_targets = True
+                                                                                                    )
+    
+    # Save a CSV file with the prediction values for the training set
+    prediction_train_set = {
+                            'Sequence': training_sequences,
+                            'Target': training_target,
+                            'Scores': training_scores,
+                            'Prediction': training_pred_csv
+                            }
+    
+    # Convert the predictions into a DataFrame and save as an Excel file
+    df = pd.DataFrame(prediction_train_set)
+    df.to_excel(f'results/AMP/training_prediction_fold_{fold+1}.xlsx', index=False)
+    
+    # Evaluate the model on the training set and obtain metrics
+    TP_training, TN_training, FP_training, FN_training, ACC_training, PR_training, \
+    SN_training, SP_training, F1_training, mcc_training, roc_auc_training, ap_training = \
+    amp_evaluate_model(
+                        prediction=training_scores,
+                        target=training_target,
+                        dataset_type=f'Training_fold_{fold+1}',
+                        threshold=threshold,
+                        device=device
+                        
+                        )
+    
+    # -------------------------------------------- ////////// Validation Set //////////-------------------------------------------------
+    # Predict on the validation set using the saved model from the current fold
+    validation_sequences, validation_target, validation_pred, validation_pred_csv, validation_scores = amp_predict_test(
+                                                                                                                        model,
+                                                                                                                        tun_val_dataloader,
+                                                                                                                        device,
+                                                                                                                        weights_file,  # Use the saved model from the current fold
+                                                                                                                        threshold,
+                                                                                                                        has_targets = True
+                                                                                                                        )
+    
+    # Save a CSV file with the prediction values for the validation set
+    prediction_validation_set = {
+                                'Sequence': validation_sequences,
+                                'Target': validation_target,
+                                'Scores': validation_scores,
+                                'Prediction': validation_pred_csv
+                                }
+    
+    df = pd.DataFrame(prediction_validation_set)
+    df.to_excel(f'results/AMP/validation_prediction_fold_{fold+1}.xlsx', index=False)
+    
+    # Evaluate the model on the validation set and obtain metrics
+    TP_validation, TN_validation, FP_validation, FN_validation, ACC_validation, PR_validation, \
+    SN_validation, SP_validation, F1_validation, mcc_validation, roc_auc_validation, ap_validation = \
+    amp_evaluate_model( 
+                        prediction= validation_scores,
+                        target=validation_target,
+                        dataset_type=f'Validation_fold_{fold+1}',
+                        threshold=threshold,
+                        device=device
+                        )
+    
+    # Print metrics for the training set in this fold
+    print(f'///// Fold {fold+1}-Training Metrics: //////')
+    print(f'  Accuracy: {ACC_training:.4f}')
+    print(f'  Precision: {PR_training:.4f}')
+    print(f'  Recall: {SN_training:.4f}')
+    print(f'  F1-score: {F1_training:.4f}')
+    print(f'  MCC: {mcc_training:.4f}')
+    print(f'  ROC AUC: {roc_auc_training:.4f}')
+    print(f'  Average Precision: {ap_training:.4f}\n')
+    
+    # Print metrics for the validation set in this fold
+    print(f'///// Fold {fold+1}-Validation Metrics: /////')
+    print(f'  Accuracy: {ACC_validation:.4f}')
+    print(f'  Precision: {PR_validation:.4f}')
+    print(f'  Recall: {SN_validation:.4f}')
+    print(f'  F1-score: {F1_validation:.4f}')
+    print(f'  MCC: {mcc_validation:.4f}')
+    print(f'  ROC AUC: {roc_auc_validation:.4f}')
+    print(f'  Average Precision: {ap_validation:.4f}\n')
+
+
+finish_time_training = time.time()
+time_training= (finish_time_training - start_time) / 60 
+
+# Extract only the validation losses from the list of tuples
+val_losses = [val_loss for _, val_loss in fold_val_losses]
+
+# Calculate the average and standard deviation of the validation losses
+avg_val_loss = np.mean(val_losses)
+std_val_loss = np.std(val_losses)
+
+# Display the average and standard deviation of the validation losses across all folds
+print(f'Average validation loss across all folds: {avg_val_loss:.7f} ± {std_val_loss:.7f}')
+
+
+finish_time = time.time()
+total_time = (finish_time - start_time) / 60
+
+#--------------------------------///////////Result DataFrame////////////---------------------------------------
+data = {
+    "Metric": [
+    "node_features",
+    "edge_features",
+    "initial_dim_gcn",
+    "edge_dim_feature",
+    "hidden_dim_nn_1",
+    "hidden_dim_nn_2",
+    "hidden_dim_gat_0",
+    "hidden_dim_fcn_1",
+    "hidden_dim_fcn_2",
+    "hidden_dim_fcn_3",
+    "batch_size",
+    "learning_rate",
+    "weight_decay",
+    "number_of_epochs",
+    "threshold",
+    "TP_training",
+    "TN_training",
+    "FP_training",
+    "FN_training",
+    "ACC_training",
+    "PR_training",
+    "SN_training",
+    "SP_training",
+    "F1_training",
+    "mcc_training",
+    "roc_auc_training",
+    "avg_precision_training",
+    "TP_validation",
+    "TN_validation",
+    "FP_validation",
+    "FN_validation",
+    "ACC_validation",
+    "PR_validation",
+    "SN_validation",
+    "SP_validation",
+    "F1_validation",
+    "mcc_validation",
+    "roc_auc_validation",
+    "avg_precision_validation",
+    "time_preprocessing",
+    "time_training",
+    "total_time"
+    ],
+    "Value": [
+        ruiz_training_dataset.num_features,
+        ruiz_training_dataset.num_edge_features,
+        initial_dim_gcn,
+        edge_dim_feature ,
+        hidden_dim_nn_1 ,
+        hidden_dim_nn_2 ,
+        hidden_dim_gat_0,
+        hidden_dim_fcn_1 ,
+        hidden_dim_fcn_2 ,
+        hidden_dim_fcn_3 ,
+        batch_size,
+        learning_rate,
+        weight_decay,
+        number_of_epochs,
+        threshold,
+        TP_training,
+        TN_training,
+        FP_training,
+        FN_training,
+        ACC_training, 
+        PR_training, 
+        SN_training, 
+        SP_training,
+        F1_training,
+        mcc_training,
+        roc_auc_training,
+        ap_training,
+        TP_validation,
+        TN_validation,
+        FP_validation,
+        FN_validation,
+        ACC_validation, 
+        PR_validation, 
+        SN_validation, 
+        SP_validation,
+        F1_validation,
+        mcc_validation,
+        ap_validation,
+        roc_auc_validation,
+        time_preprocessing, 
+        time_training,
+        total_time
+    ],
+    
+}
+
+
+df = pd.DataFrame(data)
+df.to_csv('results/AMP/results_training_validation.csv', index=False)
+
+print('/////////////// Ready ////////////////////')
+
+
+# %%

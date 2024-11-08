@@ -1,0 +1,28 @@
+Metric,Value
+node_features,19.0
+edge_features,13.0
+initial_dim_gcn,19.0
+edge_dim_feature,13.0
+hidden_dim_nn_1,20.0
+hidden_dim_nn_2,10.0
+hidden_dim_gat_0,50.0
+hidden_dim_fcn_1,200.0
+hidden_dim_fcn_2,100.0
+hidden_dim_fcn_3,10.0
+batch_size,50.0
+learning_rate,0.001
+weight_decay,1e-05
+number_of_epochs,500.0
+time_preprocessing,0.01160495678583781
+time_training,98.26741086641947
+total_time,5.163976089159648
+R2 Train,0.8417485187002474
+Pearson Train,0.9358073243131508
+MAE Train,13.343059539794922
+MSE Train,292.5586242675781
+RMSE Train,17.104345321655273
+R2 Val,0.1218192837147486
+Pearson Val,0.4822642858330919
+MAE Val,32.740821838378906
+MSE Val,1603.21484375
+RMSE Val,40.040164947509766

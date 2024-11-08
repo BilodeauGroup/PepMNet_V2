@@ -9,6 +9,7 @@ from sklearn.model_selection import KFold
 from torch.utils.data import  Subset
 import numpy as np
 import pandas as pd
+import os
 
 from src.device import device_info
 from src.data import GeoDataset_1
@@ -32,13 +33,13 @@ start_time = time.time()
 # has_targets: Set to True because this is a supervised task with known targets (AMP classification)
 
 datasets = {
-            'tuning': GeoDataset_1(raw_name='data/AMP/Med_school/train_1.csv',
+            'tuning': GeoDataset_1(raw_name='data/AMP/Med_school/train_3.csv',
                                             root='',
                                             index_x=3,
                                             index_y=-1,
                                             has_targets= True
                                             ),
-            'test': GeoDataset_1(raw_name='data/AMP/Med_school/test_1.csv',
+            'test': GeoDataset_1(raw_name='data/AMP/Med_school/test_3.csv',
                                             root='',
                                             index_x=3,
                                             index_y=-1,
@@ -125,10 +126,20 @@ def initialize_model(
 
 
 #/////////////////// Training /////////////////////////////
+result_num = "026"
+
+result_directory = f"results/AMP/{result_num}"
+if not os.path.exists(result_directory):
+    os.makedirs(result_directory)
+
+weight_directory = f"weights/AMP/{result_num}"
+if not os.path.exists(weight_directory):
+    os.makedirs(weight_directory)
+
 # Set up optimizer:
-learning_rate = 1E-3 
+learning_rate = 1E-4 
 weight_decay = 1E-5 
-batch_size = 100 #TODO SHOULD BE DIFFERENT!!!?
+batch_size = 30 #TODO SHOULD BE DIFFERENT!!!?
 
 # Start timing for training process:
 test_dataloader = DataLoader(med_school_testing , batch_size, shuffle=False)
@@ -147,7 +158,7 @@ threshold = 0.5
 seeds = [0,1,3,6,21]
 
 #/// Transfer Learning ///
-transfer_learning = True
+transfer_learning = False
 
 if transfer_learning:
     pretrained = [1, 2, 3, 4, 5]
@@ -159,7 +170,7 @@ i = 1
 # Iterate over the K-Folds
 for pretrain in pretrained:
     #TODO
-    checkpoint_path = f'weights/AMP/003_model_new_aa_features_full/best_model_weights_fold_{pretrain}.pth' #TODO
+    checkpoint_path = f'weights/AMP/004_model_just_ld_features_full/best_model_weights_fold_{pretrain}.pth' #TODO
     
     for fold, (train_ids, val_ids) in enumerate(kfold.split(med_school_tuning)):
         print(f'/// {pretrain}-Fold {fold+1}/{k_folds}: ///')
@@ -223,7 +234,7 @@ for pretrain in pretrained:
                 best_epoch = epoch  # Update the fold index for the best model
         
         # Save the best model weights for the current fold:
-        torch.save(best_model_fold, f"weights/AMP/best_model_weights_{i}.pth")
+        torch.save(best_model_fold, f"{weight_directory}/best_model_weights_{i}.pth")
         print(f'/// Best model {i} saved from epoch {best_epoch} ///')
         
         # Store the best validation loss for the current fold:
@@ -239,12 +250,12 @@ for pretrain in pretrained:
         plt.xticks(fontsize=19)
         plt.yticks(fontsize=19)
         plt.legend(fontsize=14)
-        plt.savefig(f'results/AMP/loss_curve_{i}.png', dpi=216)
+        plt.savefig(f'{result_directory}/loss_curve_{i}.png', dpi=216)
         plt.show()
         
         # Importing the best model weights file path for reference:
         
-        weights_file = f"weights/AMP/best_model_weights_{i}.pth"
+        weights_file = f"{weight_directory}/best_model_weights_{i}.pth"
         
         # ------------------------------------////////// Training set /////////////---------------------------------------------------
         # Predict on the training set using the saved model from the current fold
@@ -267,7 +278,7 @@ for pretrain in pretrained:
         
         # Convert the predictions into a DataFrame and save as an Excel file
         df = pd.DataFrame(prediction_train_set)
-        df.to_excel(f'results/AMP/training_prediction_{i}.xlsx', index=False)
+        df.to_excel(f'{result_directory}/training_prediction_{i}.xlsx', index=False)
         
         # Evaluate the model on the training set and obtain metrics
         TP_training, TN_training, FP_training, FN_training, ACC_training, PR_training, \
@@ -277,8 +288,8 @@ for pretrain in pretrained:
                             target=training_target,
                             dataset_type=f'training_model_{i}',
                             threshold=threshold,
-                            device=device
-                            
+                            device=device,
+                            result_directory=result_directory
                             )
         
         # -------------------------------------------- ////////// Validation Set //////////-------------------------------------------------
@@ -301,7 +312,7 @@ for pretrain in pretrained:
                                     }
         
         df = pd.DataFrame(prediction_validation_set)
-        df.to_excel(f'results/AMP/validation_prediction_{i}.xlsx', index=False)
+        df.to_excel(f'{result_directory}/validation_prediction_{i}.xlsx', index=False)
         
         # Evaluate the model on the validation set and obtain metrics
         TP_validation, TN_validation, FP_validation, FN_validation, ACC_validation, PR_validation, \
@@ -311,7 +322,8 @@ for pretrain in pretrained:
                             target=validation_target,
                             dataset_type=f'validation_model_{i}',
                             threshold=threshold,
-                            device=device
+                            device=device,
+                            result_directory=result_directory
                             )
         
         # Print metrics for the training set in this fold
@@ -434,7 +446,7 @@ for pretrain in pretrained:
         }
         
         df = pd.DataFrame(data)
-        df.to_csv(f'results/AMP/results_{i}.csv', index=False)
+        df.to_csv(f'{result_directory}/results_{i}.csv', index=False)
         
         i+=1
 
@@ -463,7 +475,7 @@ start_time_testing = time.time()
 
 # Iterate over the folds to test each model
 for fold in folds:
-    weights_file = f"weights/AMP/best_model_weights_{fold}.pth"
+    weights_file = f"{weight_directory}/best_model_weights_{fold}.pth"
     
     # Make predictions on the test set using the loaded model
     test_sequences, test_target, _, test_pred_csv, test_scores = amp_predict_test(
@@ -501,7 +513,7 @@ df['Standard deviation'] = df[score_columns].std(axis=1)
 df['Prediction'] = (df['Average score'] >= threshold).astype(int)
 
 # Save the test predictions as an Excel file
-df.to_excel('results/AMP/testing_prediction.xlsx', index=False)
+df.to_excel(f'{result_directory}/testing_prediction.xlsx', index=False)
 
 finish_time_testing = time.time()
 time_prediction = (finish_time_testing - start_time_testing) / 60
@@ -513,7 +525,8 @@ SN_test, SP_test, F1_test, mcc_test, roc_auc_test, ap_test = amp_evaluate_model(
                                                                                 target=df['Target'].values,
                                                                                 dataset_type='testing',
                                                                                 threshold=threshold,
-                                                                                device=device
+                                                                                device=device,
+                                                                                result_directory=result_directory
                                                                                 )
 
 # Print the test set evaluation metrics
@@ -552,7 +565,7 @@ metrics_data = {
 metrics_df = pd.DataFrame(metrics_data)
 
 # Saving to a CSV file
-csv_file_path = "results/AMP/testing_metrics.csv"
+csv_file_path = f"{result_directory}/testing_metrics.csv"
 metrics_df.to_csv(csv_file_path, index=False)
 
 

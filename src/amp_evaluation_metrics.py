@@ -4,7 +4,14 @@ from torchmetrics.classification import BinaryConfusionMatrix
 import torch 
 import numpy as np
 
-def amp_evaluate_model(prediction, target, dataset_type, threshold, device):
+def amp_evaluate_model(
+                        prediction,
+                        target,
+                        dataset_type,
+                        threshold,
+                        device,
+                        result_directory
+                        ):
     # Crear la matriz de confusión binaria
     bcm = BinaryConfusionMatrix(task="binary", threshold=threshold, num_classes=2).to(device) 
     
@@ -27,7 +34,7 @@ def amp_evaluate_model(prediction, target, dataset_type, threshold, device):
             plt.text(j, i, str(confusion_matrix_np[i, j]), ha='center', va='center', color='black', fontsize=18)
     plt.xlabel('Predicted Negative         Predicted Positive')
     plt.ylabel('True Positive               True Negative')
-    plt.savefig('results/AMP/bcm_{}.png'.format(dataset_type), dpi=216)
+    plt.savefig(f'{result_directory}/bcm_{dataset_type}.png', dpi=216)
     plt.show()
     
     
@@ -57,7 +64,7 @@ def amp_evaluate_model(prediction, target, dataset_type, threshold, device):
     plt.ylabel('True Positive Rate (TPR)',fontsize=14)
     plt.title('Receiver Operating Characteristic (ROC) Curve - {}'.format(dataset_type))
     plt.legend(loc='lower right', fontsize=16)
-    plt.savefig('results/AMP/ROC_{}.png'.format(dataset_type), dpi=216)
+    plt.savefig(f'{result_directory}/ROC_{dataset_type}.png', dpi=216)
     plt.show()
     
     return  TP, TN, FP, FN, ACC, PR, SN, SP,F1, mcc, roc_auc,ap

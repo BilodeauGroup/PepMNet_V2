@@ -38,7 +38,7 @@ class amp_pepmnet(torch.nn.Module):
         
         # ARMAConv layer for graph convolution at the amino acid level
         # The "9" is added to the feature dimension when amino acid features are concatenated
-        self.nn_gat_1 = ARMAConv(hidden_dim_nn_2+9, hidden_dim_gat_1, num_stacks = 3, dropout=0.3, num_layers=7, shared_weights = False ) 
+        self.nn_gat_1 = ARMAConv(hidden_dim_nn_2+2, hidden_dim_gat_1, num_stacks = 3, dropout=0.3, num_layers=7, shared_weights = False ) 
         
         self.readout_aminoacid = amino_acid_readout()
         
@@ -83,7 +83,7 @@ class amp_pepmnet(torch.nn.Module):
             # Concatenate amino acid features if they exist
             # Comment out the following 3 lines if you are not using amino acid feature concatenation
             aminoacid_ft_tupla = [tupla for tupla in aminoacids_features if tupla[0] == cc_i]
-            aminoacids_features_i = aminoacid_ft_tupla[0][1]
+            aminoacids_features_i = aminoacid_ft_tupla[0][1][:,:2] #To just concatenate L-D token
             xi = torch.cat((xi, aminoacids_features_i), dim=1)
             
             amino_index_tupla = [tupla for tupla in amino_index if tupla[0] == cc_i]

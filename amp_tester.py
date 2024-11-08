@@ -28,7 +28,7 @@ has_targets = True  # Set to True if test set has labels (targets). Otherwise, N
 # has_targets: True (Label) , None (Non Labels)
 
 indep_testing_dataset = GeoDataset_1(
-                                    raw_name='data/AMP/Med_school/test_1.csv',
+                                    raw_name='data/AMP/Med_school/test_2.csv',
                                     root='',
                                     index_x=3,
                                     index_y=-1,
@@ -80,7 +80,7 @@ folds = [1, 2, 3, 4, 5]
 
 for fold in folds:
     # Load the weights for the corresponding fold
-    weights_file = f"weights/AMP/002_med/best_model_weights_{fold}.pth"
+    weights_file = f"weights/AMP/015/best_model_weights_{fold}.pth"
     
     if has_targets:
         # Predict using the loaded model

@@ -4,7 +4,7 @@ import glob
 import os
 
 # Define the directory
-directory_path = '001_med_pretrained'
+directory_path = '025'
 
 # Get all CSV files in the directory
 all_csv_files = glob.glob(os.path.join(directory_path, "*.csv"))
@@ -118,5 +118,132 @@ plt.savefig(output_path , format='png', dpi=400)
 
 # Show the plot
 plt.show()
+
+# %%
+import pandas as pd
+import glob
+import os
+import matplotlib.pyplot as plt
+
+# Define the directory
+directory_path = '024'
+
+# Get all CSV files in the directory
+all_csv_files = [file for file in glob.glob(os.path.join(directory_path, "*.csv")) if not os.path.basename(file).startswith("testing")]
+
+# Define types of files to process
+file_types = ["% Bacterial Survival", "JMI MIC50 (mg*L-1)", "MIC KPN WT (mg*L-1)"]
+
+# Loop through each type of file and process independently
+for file_type in file_types:
+    # Filter files of the current type
+    type_files = [file for file in all_csv_files if file_type in file]
+    
+    # Initialize a dictionary to store the results for the current file type
+    results_dict = {
+        'R2': [], 
+        'Pearson': [], 
+        'MAE': [], 
+        'MSE': [], 
+        'RMSE': []
+    }
+
+    # Process each file in the filtered list
+    for file in type_files:
+        try:
+            # Read each CSV file into a dataframe
+            df = pd.read_csv(file)
+            
+            # Check if required columns are present
+            if 'Metric' in df.columns and 'Value' in df.columns:
+                # Extract values for each metric if they exist
+                r2_value = df.loc[df['Metric'] == 'R2 Val', 'Value'].values
+                pearson_value = df.loc[df['Metric'] == 'Pearson Val', 'Value'].values
+                mae_value = df.loc[df['Metric'] == 'MAE Val', 'Value'].values
+                mse_value = df.loc[df['Metric'] == 'MSE Val', 'Value'].values
+                rmse_value = df.loc[df['Metric'] == 'RMSE Val', 'Value'].values
+                
+                # Append the results to the corresponding lists, or append None if the metric is not found
+                results_dict['R2'].append(r2_value[0] if r2_value.size > 0 else None)
+                results_dict['Pearson'].append(pearson_value[0] if pearson_value.size > 0 else None)
+                results_dict['MAE'].append(mae_value[0] if mae_value.size > 0 else None)
+                results_dict['MSE'].append(mse_value[0] if mse_value.size > 0 else None)
+                results_dict['RMSE'].append(rmse_value[0] if rmse_value.size > 0 else None)
+        
+        except Exception as e:
+            print(f"Error processing file {file}: {e}")
+
+    # Convert the dictionary into a dataframe, where each key becomes a row
+    results_df = pd.DataFrame(results_dict)
+
+    # Transpose the dataframe to have metrics as rows and files as columns
+    results_df = results_df.T
+
+    # Add file names as column headers
+    sorted_columns = sorted([os.path.splitext(os.path.basename(file))[0] for file in type_files], 
+                            key=lambda x: int(x.split('_')[1]))
+    results_df.columns = sorted_columns
+
+    # Calculate the average and stdv for each row (each metric)
+    results_df['Average'] = results_df.mean(axis=1)
+    results_df['Stdv'] = results_df.std(axis=1)
+
+    # Save the results to a new Excel file for the current file type
+    output_path = os.path.join(directory_path, f'0_{file_type}_Metrics.xlsx')
+    results_df.to_excel(output_path, index=True)
+
+    # Print the results
+    print(f"Results for {file_type}:")
+    print(results_df)
+
+    # Plotting the results for the current file type
+    fig, axs = plt.subplots(1, 5, figsize=(40, 9), sharey=False)
+
+    metrics = ['R2', 'Pearson', 'MAE', 'MSE', 'RMSE']
+    titles = ['R2', 'Pearson', 'MAE', 'MSE', 'RMSE']
+
+    # Remove 'result_' from column names to use only numbers in the x-axis
+    x_labels = [col.split('_')[1] for col in results_df.columns[:-2]]  # Extract the numbers from 'result_1', 'result_2', etc.
+
+    for i, metric in enumerate(metrics):
+        # Bar plot for each metric
+        axs[i].bar(x_labels, results_df.loc[metric, results_df.columns[:-2]], color='lightblue', label='Metric')
+        
+        # Adding average and std lines
+        avg_value = results_df.loc[metric, 'Average']
+        std_value = results_df.loc[metric, 'Stdv']
+        axs[i].axhline(y=avg_value, color='red', linestyle='--', label='Average')
+        axs[i].fill_between(x_labels, avg_value - std_value, avg_value + std_value, 
+                            color='gray', alpha=0.3, label='Std. Deviation')
+        
+        # Titles and labels
+        axs[i].set_title(titles[i], fontsize=22)
+        axs[i].set_xlabel('Model', fontsize=20)
+        axs[i].set_ylabel('Evaluation Metric', fontsize=18)
+        
+        # Set fontsize for x and y ticks
+        axs[i].tick_params(axis='x', labelsize=14)
+        axs[i].tick_params(axis='y', labelsize=18)
+        
+        # Add text annotation for average and std
+        axs[i].annotate(f'Avg: {avg_value:.3f}±{std_value:.3f}', 
+                        xy=(0.05, 0.9), xycoords='axes fraction', fontsize=19, 
+                        bbox=dict(boxstyle="round",pad=0.2, edgecolor="grey", facecolor="white"))
+
+    # Adjust layout for the entire plot
+    plt.suptitle(f'Metrics for the Different Models - {file_type} Validation Set', fontsize=30)
+    plt.tight_layout(rect=[0, 0.1, 1, 0.95])
+
+    # Create a common legend below the figure with larger font size
+    handles, labels = axs[0].get_legend_handles_labels()
+    fig.legend(handles, ['Average', 'Std. Deviation', 'Metric'], loc='lower center', fontsize=24, bbox_to_anchor=(0.5, 0), ncol=3)
+
+    # Save the plot for the current file type
+    output_path = os.path.join(directory_path, f'0_{file_type}_Metrics.png')
+    plt.savefig(output_path, format='png', dpi=400)
+
+    # Show the plot
+    plt.show()
+
 
 # %%

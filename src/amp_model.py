@@ -120,6 +120,7 @@ class amp_pepmnet(torch.nn.Module):
 class amino_acid_readout(nn.Module):
     def __init__(self):
         super(amino_acid_readout, self).__init__()
+        
         self.readout = aggr.SumAggregation()
         
     def forward(self, x):

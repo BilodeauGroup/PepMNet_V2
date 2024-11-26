@@ -158,7 +158,7 @@ threshold = 0.5
 seeds = [0,1,3,6,21]
 
 #/// Transfer Learning ///
-transfer_learning = False
+transfer_learning = True
 
 if transfer_learning:
     pretrained = [1, 2, 3, 4, 5]

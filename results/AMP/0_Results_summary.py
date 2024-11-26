@@ -4,7 +4,7 @@ import glob
 import os
 
 # Define the directory
-directory_path = '025'
+directory_path = '027'
 
 # Get all CSV files in the directory
 all_csv_files = glob.glob(os.path.join(directory_path, "*.csv"))
@@ -65,7 +65,61 @@ results_df.to_excel(output_path, index=True)
 # Print the results
 print(results_df)
 
+#%% ///Scatter Plot ///
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
+from scipy.stats import spearmanr, pearsonr
 
+# Cargar datos del CSV
+result_number= "015"
+
+file_path = f"{result_number}/testing_prediction.xlsx"  # Cambia esto a la ruta de tu archivo CSV
+data = pd.read_excel(file_path)
+
+# Extraer las columnas
+target = data['Score Target']
+average = data['Average score']
+
+# Calcular métricas
+r, _ = pearsonr(target, average)
+spearman, _ = spearmanr(target, average)
+r2 = r2_score(target, average)
+mse = mean_squared_error(target, average)
+rmse = np.sqrt(mse)
+mae = mean_absolute_error(target, average)
+
+# Crear scatter plot
+plt.figure(figsize=(8, 6))
+plt.scatter(average,target, alpha=0.6, label="Data Points")
+plt.plot([min(target), max(target)], [min(target), max(target)], color='red', linestyle='--', label="Ideal Fit")
+
+# Agregar texto con métricas
+metrics_text = (
+    f"$R$: {r:.4f}\n"
+    f"Spearman: {spearman:.4f}\n"
+    f"$R^2$: {r2:.4f}\n"
+    f"MSE: {mse:.4f}\n"
+    f"RMSE: {rmse:.4f}\n"
+    f"MAE: {mae:.4f}"
+)
+plt.text(1.05, 0.05, metrics_text, transform=plt.gca().transAxes, 
+         fontsize=14, verticalalignment='bottom', bbox=dict(facecolor='white', alpha=0.8))
+
+# Configurar etiquetas y título
+plt.title("Scatter Plot with Statistical Metrics")
+plt.xlabel("Average Score")
+plt.ylabel("Target Score")
+plt.legend()
+plt.grid(alpha=0.3)
+
+# Mostrar el gráfico
+plt.tight_layout()
+plt.show()
+
+
+#%%
 import matplotlib.pyplot as plt
 
 # Plotting the results after processing

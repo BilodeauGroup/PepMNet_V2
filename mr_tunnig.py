@@ -15,7 +15,7 @@ from numpy import sqrt
 import os
 
 from src.device import device_info
-from src.mr_data import GeoDataset_1
+from src.new_mr_data import GeoDataset_1
 from src.mr_amp_model import amp_pepmnet
 from src.mr_amp_process import amp_train, amp_validation, amp_predict_test
 
@@ -36,21 +36,13 @@ start_time = time.time()
 # has_targets: Set to True because this is a supervised task with known targets (AMP classification)
 
 datasets = {
-            'tuning': GeoDataset_1(raw_name='data/AMP/Med_school/Datasets(mr_train_2).csv',
+            'tuning': GeoDataset_1(raw_name='data/AMP/Med_school/new_dataset.xlsx',
                                             root='',
-                                            index_x=3,
-                                            index_y1=5,
+                                            index_x=8,
+                                            index_y1=9,
                                             index_y2=10,
-                                            index_y3=13,
-                                            has_targets= True
-                                            ),
-            'test': GeoDataset_1(raw_name='data/AMP/Med_school/Datasets(mr_test_2).csv',
-                                            root='',
-                                            index_x=3,
-                                            index_y1=5,
-                                            index_y2=10,
-                                            index_y3=13,
-                                            has_targets= True
+                                            has_targets= True,
+                                            aa_library = 'src/amino_acids.xlsx'
                                             )
             }
 

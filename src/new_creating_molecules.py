@@ -49,6 +49,7 @@ def create_dictionary_from_excel(file_path):
     return dictionary
 
 def process_sequence(sequence, dictionary):
+    
     """
     Processes a sequence to obtain its concatenated SMILE based on the dictionary.
     
@@ -59,6 +60,7 @@ def process_sequence(sequence, dictionary):
     Returns:
         str: Concatenated SMILES for the sequence.
     """
+    sequence = sequence.replace('\u200b', '').replace(' ', '')
     
     def handle_special_case(character, index, characters, special_smile):
         """ Helper function to handle {PEG} or {ac} cases. """
@@ -109,13 +111,13 @@ def process_sequence(sequence, dictionary):
             concatenated_smile += next_smile
         
         elif character.startswith("{ac}"):
-            ac_smile = dictionary[character][1]  # Get the associated SMILE for acetylation
+            ac_smile = dictionary[character][1] # Get the associated SMILE for acetylation
             next_smile, i = handle_special_case(character, i, characters, ac_smile)
             concatenated_smile += next_smile
         else:
             # Normal handling for characters that are not {PEG} or {ac}
             if character in dictionary:
-                smile = dictionary[character][1]  # Get the associated SMILE
+                smile = dictionary[character][1] # Get the associated SMILE
                 # Remove "O" if the next character is not the last one
                 smile = remove_o_if_needed(smile, i + 1, characters)
                 concatenated_smile += str(smile).strip()
@@ -124,21 +126,21 @@ def process_sequence(sequence, dictionary):
         
         i += 1  # Increment index after processing
     
-    concatenated_smile
+    concatenated_smile.replace('\u200b', '').replace(' ', '')
     peptide_molecule = Chem.MolFromSmiles(concatenated_smile)
     
     return  peptide_molecule # Return rdkit molecule object
 
 
-# Example usage
+""" # Example usage
 file_path = 'amino_acids.xlsx'  # Change this to the path of your file
 dictionary = create_dictionary_from_excel(file_path)
-
+ """
 # Test with a sequence
-sequence = "{PEG2[CH2]}ryvrcrci"  # Change this to your sequence
+""" sequence = "{PEG2[CH2CH2]N3}h{(biotin-Ahx)-r}{photo-L}{h-p}{Pra}{photo-M}{me-T}{nap-A}{acm-c}t"  # Change this to your sequence
 result = process_sequence(sequence, dictionary)
 
 img = Draw.MolToImage(result, size=(800, 800))
-display(img)
+display(img) """
 
 # %%

@@ -294,7 +294,7 @@ def get_features():
         polymer_id = f"{polymer_type}{i + 1}"
         simple_polymer_helm = peptide_to_helm(peptide, polymer_id)
         peptides_list_helm.append(simple_polymer_helm) #create the list of peptides in Helm notation
-        
+    
     #nodes
     atomic_number = []
     aromaticity = []

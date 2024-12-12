@@ -186,7 +186,7 @@ def get_aminoacids_2(peptide):
     for amino_acid, replacement in amino_acid_replacements.items():
         peptide = peptide.replace(amino_acid, replacement)
     
-    sequence_helm = "".join(peptide)#TODO No se si es valido, si no es valido toca incluir esto en la libreria o lista que hay en aminoacid_features.py, se podria pensar tambien en crear un csv e ir anadiendo aminoacidos
+    sequence_helm = "".join(peptide)
     sequence_helm = ''.join([char + '.' if  (char == ']' and i < len(sequence_helm) - 1) or char.isupper() and (sequence_helm[i - 1] != 'd' and sequence_helm[i - 1] != '[' ) else char for i, char in enumerate(sequence_helm )])
     
     # Eliminar el último punto si existe
@@ -294,7 +294,7 @@ def get_features():
     "ACDEFGHIKLMNPQRSTVWY",
     "HRKIFLWAMPCNVGSQYDET",
     "hrkiflwampcnvsgqytdetABU"
-    #TODO ANADIR MAS?
+    
     ]
     
     for i, peptide in enumerate(sequence_list):

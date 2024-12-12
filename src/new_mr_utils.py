@@ -43,10 +43,10 @@ def sequences_geodata_1(cc, sequence, y1,y2, aa_dictionary,node_ft_dict, edge_ft
     
     nodes_features = torch.tensor(np.array([node_ft_dict[x] for x in node_keys_features]), dtype=torch.float32)
     edges_features = torch.tensor(np.array([edge_ft_dict[x] for x in edge_key_features]), dtype=torch.float32)  
-    graph_edges, _  = get_edge_indices(molecule) #TODO
+    graph_edges, _  = get_edge_indices(molecule) #TODO ELiminar el otro output?
     
     edges_peptidic = get_peptide_bond_idx(molecule) 
-    labels_aminoacid_atoms = get_label_aminoacid_atoms(edges_peptidic, molecule) #TODO
+    labels_aminoacid_atoms = get_label_aminoacid_atoms(edges_peptidic, molecule) #TODO Verificar si es correcto en todos los casos
     
     # ///////  Amino acid feature section ///////
     # Get the list of amino acids from the sequence
@@ -70,7 +70,7 @@ def sequences_geodata_1(cc, sequence, y1,y2, aa_dictionary,node_ft_dict, edge_ft
     num_aminoacidos = len(aminoacids)
     amino_index = (cc, get_amino_indices(num_aminoacidos, device))
     
-    if has_targets:
+    if has_targets: #TODO Definir despues que se revisen los datos de los datasets
         # Convertimos cada y1, y2, y3 en un tensor de tamaño explícito (1, 1)
         y1 = torch.tensor(y1, dtype=torch.float32, device=device).view(1, 1)
         y2 = torch.tensor(y2, dtype=torch.float32, device=device).view(1, 1)
@@ -119,79 +119,6 @@ def get_amino_indices(num_aminoacid, device):
     
     return torch.tensor(graph_edges, dtype=torch.long, device = device) 
 
-# ////////////// Aminoacids Features //////////////
-def get_aminoacids_2(peptide):
-    """
-    This function processes a peptide sequence by performing several string manipulations:
-    The function returns a list of amino acids or sequence components, preserving the intended structure of the peptide.
-    Args:
-    peptide (str): The input peptide sequence.
-    
-    Returns:
-    list: A list of processed amino acids or modifications.
-    """
-    # Reemplazo de acetilatyon temporal primero
-    complex_replacements = {
-                            "(ac)": "[@x]",
-                            "ABU" : "@<>"
-                            }
-                        
-    # Reemplazo de aminoácidos individuales después
-    amino_acid_replacements = {
-                                "d": "[dD]", "r": "[dR]", "n": "[dN]", "a": "[dA]", "c": "[dC]",
-                                "q": "[dQ]", "e": "[dE]", "h": "[dH]", "i": "[dI]", "l": "[dL]",
-                                "k": "[dK]", "m": "[dM]", "f": "[dF]", "p": "[dP]", "t": "[dT]",
-                                "w": "[dW]", "v": "[dV]", "@<>": "[Abu]", "s": "S",  "y": "Y", #s and y tratados como L porque RdKit no los lee
-                                "[@x]": "[ac]", #remplazo despues para leer helm notation, de esta forma no interfieren los amino acidos D
-                                "g" : "G"
-                                }
-                            
-    # Reemplazo de secuencias complejas
-    for key, value in complex_replacements.items():
-        peptide = peptide.replace(key, value)
-    
-    # Reemplazo de aminoácidos individuales
-    for amino_acid, replacement in amino_acid_replacements.items():
-        peptide = peptide.replace(amino_acid, replacement)
-    
-    sequence_helm = "".join(peptide)#TODO No se si es valido, si no es valido toca incluir esto en la libreria o lista que hay en aminoacid_features.py, se podria pensar tambien en crear un csv e ir anadiendo aminoacidos
-    sequence_helm = ''.join([char + '.' if  (char == ']' and i < len(sequence_helm) - 1) or char.isupper() and (sequence_helm[i - 1] != 'd' and sequence_helm[i - 1] != '[' ) else char for i, char in enumerate(sequence_helm )])
-    
-    # Eliminar el último punto si existe
-    if sequence_helm.endswith('.'):
-        sequence_helm = sequence_helm[:-1]
-    
-    # Crear una lista a partir de la cadena resultante separada por puntos
-    sequence_list = sequence_helm.split('.')
-    
-    
-    return sequence_list
-
-#Returns molecule from an aminoacid
-def get_molecule(amino):
-    d_serine_smiles = 'N[C@@H](CO)C(=O)O'  # SMILES para D-serina
-    d_tyrosine_smiles = 'N[C@@H](CC1=CC=C(O)C=C1)C(=O)O'  # SMILES para D-tirosina
-    acetilation_smiles =  "C[C]=O"
-    
-    if amino != '[dS]' and amino != '[dY]' and amino != '[ac]':
-        polymer_id = "PEPTIDE1" 
-        helm_notation =  f"{polymer_id}{{{amino}}}$$$$"
-        molecule = Chem.MolFromHELM(helm_notation)
-    else:
-        if amino == '[dS]':
-            amino = d_serine_smiles
-        elif amino == '[dY]':
-            amino = d_tyrosine_smiles
-        elif amino == '[ac]':
-                amino = acetilation_smiles
-        else: 
-            print(f'This amino acid {amino} is not in the database') 
-            amino = None
-            
-        molecule = Chem.MolFromSmiles(amino)
-    
-    return molecule 
-
 
 #////////////// Atomic Features //////////////
 
@@ -239,30 +166,30 @@ def get_features(sequences, aa_dictionary):
     
     #Sample sequences to optimize the calculation of nodes and edges features. 
     sequence_list = [
-    "WNSLKIDNLDA",
-    "RIPVMMNWYW",
-    'PQPPVEEEDEHFDDTVVCLDTYNCDLHFK',
-    "SCRYSQRPSFYRWELYFNGRMWCP",
-    "MNQKHSSDFVVIKAVEDGVNVIGLTRGTDTKFHHSEKLDKGEVIIAQFTEHTSAIKVRGEALIQTAYGEMKSEKK",
-    "VLSIVACSSGCGSGKTAASCVATCGNKCFTNVGSLC",
-    "MKHFLTYLSTAPVLAAIWMTITAGILIEFNRFYPDLLFHPL",
-    "GILGKLWEGFKSIV",
-    "FNQWTTWCYHHMVPYCDYCHFKR",
-    "GLLALLGELAEHLGSKI",
-    "GCKKYRRFRWKFKGKLWLWG",
-    "EIEKFDKSKLK",
-    "GGTIFDCGETCFLGTCYTPGCSCGNYGFCYGTN",
-    "MKVLVLITLAVLGAMFVWTSAAELEERGSDQRDSPAWVKSMERIFQSEERACREWLGGCSKDADCCAHLECRKKWPYHCVWDWTVRK",
-    "LKMLGMLFHNIRNILKTV",
-    "WRPGRWWRPGRWWRPGRWWRPGRW",
-    "GLWQIFSSKEEGKDNSQQKSKGDQAKEL",
-    "RWMAWPTHKERNWYMTW",
-    "HRILMRARQMMT",
-    "RRSRFGRFFKKVRKQLGRVLRHSRITVGGRMRF",
-    "ACDEFGHIKLMNPQRSTVWY",
-    "HRKIFLWAMPCNVGSQYDET",
-    "hrkiflwampcnvsgqytdetABU"
-    ]
+                    "WNSLKIDNLDA",
+                    "RIPVMMNWYW",
+                    'PQPPVEEEDEHFDDTVVCLDTYNCDLHFK',
+                    "SCRYSQRPSFYRWELYFNGRMWCP",
+                    "MNQKHSSDFVVIKAVEDGVNVIGLTRGTDTKFHHSEKLDKGEVIIAQFTEHTSAIKVRGEALIQTAYGEMKSEKK",
+                    "VLSIVACSSGCGSGKTAASCVATCGNKCFTNVGSLC",
+                    "MKHFLTYLSTAPVLAAIWMTITAGILIEFNRFYPDLLFHPL",
+                    "GILGKLWEGFKSIV",
+                    "FNQWTTWCYHHMVPYCDYCHFKR",
+                    "GLLALLGELAEHLGSKI",
+                    "GCKKYRRFRWKFKGKLWLWG",
+                    "EIEKFDKSKLK",
+                    "GGTIFDCGETCFLGTCYTPGCSCGNYGFCYGTN",
+                    "MKVLVLITLAVLGAMFVWTSAAELEERGSDQRDSPAWVKSMERIFQSEERACREWLGGCSKDADCCAHLECRKKWPYHCVWDWTVRK",
+                    "LKMLGMLFHNIRNILKTV",
+                    "WRPGRWWRPGRWWRPGRWWRPGRW",
+                    "GLWQIFSSKEEGKDNSQQKSKGDQAKEL",
+                    "RWMAWPTHKERNWYMTW",
+                    "HRILMRARQMMT",
+                    "RRSRFGRFFKKVRKQLGRVLRHSRITVGGRMRF",
+                    "ACDEFGHIKLMNPQRSTVWY",
+                    "HRKIFLWAMPCNVGSQYDET",
+                    "hrkiflwampcnvsgqytdetABU"
+                    ]
     
     peptides_mol_from_helm = []
     for i, peptide in enumerate(sequence_list):

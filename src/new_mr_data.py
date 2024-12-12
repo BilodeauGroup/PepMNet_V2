@@ -31,8 +31,6 @@ class GeoDatasetBase_1(InMemoryDataset):
         
         self.aa_dictionary = create_dictionary_from_excel(file_path=aa_library)
         
-        #self.df_samples = pd.read_csv('data/RT/sample_sequences.csv', header=None)  # 'header=0' es opcional si ya hay un encabezado
-        #self.samples = self.df_samples.iloc[:, index_x].values 
         
         super(GeoDatasetBase_1, self).__init__(root=os.path.join(root, f'{raw_name.split(".")[0]}_processed'), transform=transform, pre_transform=pre_transform, **kwargs)
         self.data, self.slices = torch.load(self.processed_paths[0], map_location= 'cuda:0' if torch.cuda.is_available() else 'cpu')
@@ -41,7 +39,7 @@ class GeoDatasetBase_1(InMemoryDataset):
         data_list = []
         cc = 0
         
-        node_features_dict, edge_features_dict = get_features(self.x, self.aa_dictionary) #TODO
+        node_features_dict, edge_features_dict = get_features(self.x, self.aa_dictionary) 
         #aminoacids_ft_dict = get_aminoacid_features(self.aa_dictionary) #TODO
         
         device_info_instance = device_info()
@@ -66,8 +64,9 @@ class GeoDatasetBase_1(InMemoryDataset):
             for cc, x in enumerate(self.x):
                 data_list.append(sequences_geodata_1(   cc=cc,
                                                         sequence=x,
-                                                        y1=self.y1,
-                                                        aminoacids_ft_dict=aminoacids_ft_dict,
+                                                        y1=y1,
+                                                        y2=y2,
+                                                        aa_dictionary= self.aa_dictionary,
                                                         node_ft_dict=node_features_dict,
                                                         edge_ft_dict=edge_features_dict,
                                                         device=device,

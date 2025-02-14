@@ -3,3 +3,6 @@
 *.pt
 *.pth
 *.pyc
+results/*
+weigths/*
+*.zip

@@ -170,7 +170,7 @@ i = 1
 # Iterate over the K-Folds
 for pretrain in pretrained:
     #TODO
-    checkpoint_path = f'weights/AMP/004_model_just_ld_features_full/best_model_weights_fold_{pretrain}.pth' #TODO
+    checkpoint_path = f'weights/AMP/000_PepMNet_NoN_ft/best_model_weights_fold_{pretrain}.pth' #TODO
     
     for fold, (train_ids, val_ids) in enumerate(kfold.split(med_school_tuning)):
         print(f'/// {pretrain}-Fold {fold+1}/{k_folds}: ///')

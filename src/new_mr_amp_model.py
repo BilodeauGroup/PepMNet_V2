@@ -15,13 +15,13 @@ class amp_pepmnet(torch.nn.Module):
                 edge_dim_feature, # Edge feature dimension
                 hidden_dim_nn_1, # Hidden layer dimension for the first NNConv
                 hidden_dim_nn_2, # Hidden layer dimension for the second NNConv
-                
+                dropout_1,
                 hidden_dim_gat_1, # Hidden layer dimension for the ARMAConv layer
-                
+                dropout_2,
                 hidden_dim_fcn_1, # Hidden layer dimension for the first fully connected layer
                 hidden_dim_fcn_2, # Hidden layer dimension for the second fully connected layer
                 hidden_dim_fcn_3, # Hidden layer dimension for the third fully connected layer
-                dropout):
+                dropout_3):
         super(amp_pepmnet, self).__init__()
 
         # First graph convolution layer (NNConv)
@@ -34,11 +34,13 @@ class amp_pepmnet(torch.nn.Module):
                                 nn=torch.nn.Sequential(torch.nn.Linear(edge_dim_feature, hidden_dim_nn_1 * hidden_dim_nn_2)), 
                                 aggr='add')
         
+        self.dropout_1= nn.Dropout(dropout_1)
+        
         self.readout_atom = atom_readout()
         
         # ARMAConv layer for graph convolution at the amino acid level
         # The "9" is added to the feature dimension when amino acid features are concatenated
-        self.nn_gat_1 = ARMAConv(hidden_dim_nn_2+2, hidden_dim_gat_1, num_stacks = 3, dropout=0.3, num_layers=7, shared_weights = False ) 
+        self.nn_gat_1 = ARMAConv(hidden_dim_nn_2+2, hidden_dim_gat_1, num_stacks = 3, dropout=dropout_2, num_layers=7, shared_weights = False ) 
         
         self.readout_aminoacid = amino_acid_readout()
         
@@ -49,7 +51,7 @@ class amp_pepmnet(torch.nn.Module):
         self.linear4 = nn.Linear(hidden_dim_fcn_3, 3) # Output layer for final prediction
         
         
-        self.dropout = nn.Dropout(dropout)
+        self.dropout_2 = nn.Dropout(dropout_3)
         
     def forward(self,
                 x,
@@ -62,9 +64,11 @@ class amp_pepmnet(torch.nn.Module):
                 amino_index
                 ): 
         
+        x = self.dropout_1(x)
         x = self.nn_conv_1(x, edge_index, edge_attr)
         x = F.relu(x)
         
+        x = self.dropout_1(x)
         x = self.nn_conv_2(x, edge_index, edge_attr)
         x = F.relu(x)
         
@@ -101,15 +105,15 @@ class amp_pepmnet(torch.nn.Module):
         # Concatenate all peptide representations into a single tensor   
         p = torch.cat(results_list, dim=0)
         
-        p = self.dropout(p)    
+        p = self.dropout_2(p)    
         p = self.linear1(p)
         p = F.relu(p)
         
-        p = self.dropout(p)
+        p = self.dropout_2(p)
         p = self.linear2(p)
         p = F.relu(p)
         
-        p = self.dropout(p) 
+        p = self.dropout_2(p) 
         p = self.linear3(p)
         p = F.relu(p)
         

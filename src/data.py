@@ -6,10 +6,11 @@ from torch_geometric.data import InMemoryDataset
 from src.utils import sequences_geodata_1, get_features
 from src.device import device_info
 from src.aminoacids_features import get_aminoacid_features
+from src.new_creating_molecules import create_dictionary_from_excel
 
 #---------------------------------------(Training, Validation, Testing) with target values ---------------------------------------
 class GeoDatasetBase_1(InMemoryDataset):
-    def __init__(self, root, raw_name, index_x, index_y, has_targets, transform=None, pre_transform=None, **kwargs):
+    def __init__(self, root, raw_name, index_x, index_y, has_targets, aa_library, transform=None, pre_transform=None, **kwargs):
         self.filename = raw_name  # La ruta completa ya se proporciona
         
         if self.filename.endswith('.csv'):
@@ -26,6 +27,8 @@ class GeoDatasetBase_1(InMemoryDataset):
             self.y = self.df[self.df.columns[index_y]].values
         else:
             self.y = None 
+            
+        self.aa_dictionary = create_dictionary_from_excel(file_path=aa_library)
         
         #self.df_samples = pd.read_csv('data/RT/sample_sequences.csv', header=None)  # 'header=0' es opcional si ya hay un encabezado
         #self.samples = self.df_samples.iloc[:, index_x].values 
@@ -37,7 +40,7 @@ class GeoDatasetBase_1(InMemoryDataset):
         data_list = []
         cc = 0
         
-        node_features_dict, edge_features_dict = get_features()
+        node_features_dict, edge_features_dict = get_features(self.x, self.aa_dictionary) 
         aminoacids_ft_dict = get_aminoacid_features()
         
         device_info_instance = device_info()
@@ -76,8 +79,8 @@ class GeoDatasetBase_1(InMemoryDataset):
 
 
 class GeoDataset_1(GeoDatasetBase_1):
-    def __init__(self, root, raw_name, index_x, index_y, has_targets, transform=None, pre_transform=None, **kwargs):
-        super(GeoDataset_1, self).__init__(root=root, raw_name=raw_name, index_x=index_x, index_y=index_y, has_targets=has_targets, transform=transform, pre_transform=pre_transform, **kwargs)
+    def __init__(self, root, raw_name, index_x, index_y, has_targets, aa_library, transform=None, pre_transform=None, **kwargs):
+        super(GeoDataset_1, self).__init__(root=root, raw_name=raw_name, index_x=index_x, index_y=index_y, has_targets=has_targets, aa_library=aa_library, transform=transform, pre_transform=pre_transform, **kwargs)
 
     def processed_file_names(self):
         return [f'{os.path.splitext(os.path.basename(self.filename))[0]}.pt']

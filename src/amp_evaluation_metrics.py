@@ -51,10 +51,10 @@ def amp_evaluate_model(
                         ((TP + FP) * (TP + FN) * \
                          (TN + FP) * (TN + FN)) ** 0.5
     
-    # Calcular la curva ROC
+    # HERE:
     fpr, tpr, thresholds = roc_curve(np.array(target), np.array(prediction))
     
-    # Calcular el área bajo la curva ROC (AUC)
+    #  ROC (AUC)
     roc_auc = auc(fpr, tpr)
     
     plt.figure(figsize=(8, 6))

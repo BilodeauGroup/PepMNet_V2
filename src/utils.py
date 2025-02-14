@@ -10,6 +10,7 @@ from rdkit.Chem import Crippen, Descriptors
 from sklearn.preprocessing import OneHotEncoder
 from Bio.SeqUtils.ProtParam import ProteinAnalysis
 from Bio.Align import substitution_matrices
+from src.new_creating_molecules import process_sequence, extract_characters
 
 
 def sequences_geodata_1(cc, sequence, y, aminoacids_ft_dict, node_ft_dict, edge_ft_dict, device, has_targets):
@@ -256,44 +257,53 @@ def peptide_to_helm(peptide, polymer_id):
     return sequence_helm
 
 
-def get_features():
+def get_features(sequences, aa_dictionary):
     
-    peptides_list_helm = []
+    
     #Sample sequences to optimize the calculation of nodes and edges features. 
     sequence_list = [
-    "WNSLKIDNLDA",
-    "RIPVMMNWYW",
-    'PQPPVEEEDEHFDDTVVCLDTYNCDLHFK',
-    "SCRYSQRPSFYRWELYFNGRMWCP",
-    "MNQKHSSDFVVIKAVEDGVNVIGLTRGTDTKFHHSEKLDKGEVIIAQFTEHTSAIKVRGEALIQTAYGEMKSEKK",
-    "VLSIVACSSGCGSGKTAASCVATCGNKCFTNVGSLC",
-    "MKHFLTYLSTAPVLAAIWMTITAGILIEFNRFYPDLLFHPL",
-    "GILGKLWEGFKSIV",
-    "FNQWTTWCYHHMVPYCDYCHFKR",
-    "GLLALLGELAEHLGSKI",
-    "GCKKYRRFRWKFKGKLWLWG",
-    "EIEKFDKSKLK",
-    "GGTIFDCGETCFLGTCYTPGCSCGNYGFCYGTN",
-    "MKVLVLITLAVLGAMFVWTSAAELEERGSDQRDSPAWVKSMERIFQSEERACREWLGGCSKDADCCAHLECRKKWPYHCVWDWTVRK",
-    "LKMLGMLFHNIRNILKTV",
-    "WRPGRWWRPGRWWRPGRWWRPGRW",
-    "GLWQIFSSKEEGKDNSQQKSKGDQAKEL",
-    "RWMAWPTHKERNWYMTW",
-    "HRILMRARQMMT",
-    "RRSRFGRFFKKVRKQLGRVLRHSRITVGGRMRF",
-    "ACDEFGHIKLMNPQRSTVWY",
-    "HRKIFLWAMPCNVGSQYDET",
-    "hrkiflwampcnvsgqytdetABU"
-    #TODO ANADIR MAS?
-    ]
+                    "WNSLKIDNLDA",
+                    "RIPVMMNWYW",
+                    'PQPPVEEEDEHFDDTVVCLDTYNCDLHFK',
+                    "SCRYSQRPSFYRWELYFNGRMWCP",
+                    "MNQKHSSDFVVIKAVEDGVNVIGLTRGTDTKFHHSEKLDKGEVIIAQFTEHTSAIKVRGEALIQTAYGEMKSEKK",
+                    "VLSIVACSSGCGSGKTAASCVATCGNKCFTNVGSLC",
+                    "MKHFLTYLSTAPVLAAIWMTITAGILIEFNRFYPDLLFHPL",
+                    "GILGKLWEGFKSIV",
+                    "FNQWTTWCYHHMVPYCDYCHFKR",
+                    "GLLALLGELAEHLGSKI",
+                    "GCKKYRRFRWKFKGKLWLWG",
+                    "EIEKFDKSKLK",
+                    "GGTIFDCGETCFLGTCYTPGCSCGNYGFCYGTN",
+                    "MKVLVLITLAVLGAMFVWTSAAELEERGSDQRDSPAWVKSMERIFQSEERACREWLGGCSKDADCCAHLECRKKWPYHCVWDWTVRK",
+                    "LKMLGMLFHNIRNILKTV",
+                    "WRPGRWWRPGRWWRPGRWWRPGRW",
+                    "GLWQIFSSKEEGKDNSQQKSKGDQAKEL",
+                    "RWMAWPTHKERNWYMTW",
+                    "HRILMRARQMMT",
+                    "RRSRFGRFFKKVRKQLGRVLRHSRITVGGRMRF",
+                    "ACDEFGHIKLMNPQRSTVWY",
+                    "HRKIFLWAMPCNVGSQYDET",
+                    "hrkiflwampcnvsgqytdetABU"
+                    ]
     
+    peptides_mol_from_helm = []
     for i, peptide in enumerate(sequence_list):
-        peptide = get_sequence(peptide)
+        peptide = peptide.replace('\u200b', '').replace(' ', '') 
         #To use Helm notation and RdKit for nodes and bonds features
         polymer_type = "PEPTIDE"  # Tipo de polímero (en este caso, PEPTIDE)
         polymer_id = f"{polymer_type}{i + 1}"
         simple_polymer_helm = peptide_to_helm(peptide, polymer_id)
-        peptides_list_helm.append(simple_polymer_helm) #create the list of peptides in Helm notation
+        molecule = Chem.MolFromHELM(simple_polymer_helm )
+        peptides_mol_from_helm.append(molecule) #create the list of peptides in Helm notation
+    
+    peptides_molecules = []
+    
+    for key in aa_dictionary:
+        if key.startswith('{ac}') or key.startswith('{PEG'):
+            continue
+        peptide_mol = process_sequence(key, aa_dictionary)
+        peptides_molecules.append(peptide_mol)
     
     #nodes
     atomic_number = []
@@ -312,8 +322,8 @@ def get_features():
     valence_contribution_i = []
     valence_contribution_f = []
     
-    for helm in peptides_list_helm:
-        molecule = Chem.MolFromHELM(helm)
+    all_molecules = peptides_mol_from_helm + peptides_molecules 
+    for molecule in all_molecules:
         
         atomic_number.extend([atom.GetAtomicNum() for atom in molecule.GetAtoms()])
         aromaticity.extend([int(atom.GetIsAromatic()) for atom in molecule.GetAtoms()])
@@ -321,7 +331,6 @@ def get_features():
         bonded_hydrogens.extend([atom.GetTotalNumHs() for atom in molecule.GetAtoms()])
         hybridization.extend([atom.GetHybridization().real for atom in molecule.GetAtoms()])
         implicit_valence.extend([atom.GetImplicitValence () for atom in molecule.GetAtoms()])
-    
         
         for bond in molecule.GetBonds():
             bond_type.extend([bond.GetBondTypeAsDouble()])

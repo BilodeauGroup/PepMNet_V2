@@ -8,12 +8,10 @@ from rdkit import Chem
 from rdkit.Chem import Crippen, Descriptors
 
 from sklearn.preprocessing import OneHotEncoder
-from Bio.SeqUtils.ProtParam import ProteinAnalysis
-from Bio.Align import substitution_matrices
 from src.new_creating_molecules import process_sequence, extract_characters
 
 
-def sequences_geodata_1(cc, sequence, y1,y2, aa_dictionary,node_ft_dict, edge_ft_dict, device, has_targets):
+def sequences_geodata_1(cc, sequence, y1,y2,y3, aa_dictionary,node_ft_dict, edge_ft_dict, device, has_targets):
     
     #Atoms
     sequence = sequence.replace('\u200b', '').replace(' ', '') #Delete spaces in the sequence
@@ -72,14 +70,14 @@ def sequences_geodata_1(cc, sequence, y1,y2, aa_dictionary,node_ft_dict, edge_ft
     
     if has_targets: #TODO Definir despues que se revisen los datos de los datasets
         # Convertimos cada y1, y2, y3 en un tensor de tamaño explícito (1, 1)
+        
         y1 = torch.tensor(y1, dtype=torch.float32, device=device).view(1, 1)
         y2 = torch.tensor(y2, dtype=torch.float32, device=device).view(1, 1)
+        y3 = torch.tensor(y3, dtype=torch.float32, device=device).view(1, 1)
         
         # Concatenamos para formar el tensor y de tamaño (1, 3), cada columna representa un y_i
-        y = torch.cat((y1, y2), dim=1)  # Concatenación en la dimensión 1
-        
-        # Creamos la máscara: 1 si el valor es diferente de 0, 0 si es 0
-        mask = (y != 0).float()
+        y = torch.cat((y1,y2,y3), dim=1)  # Concatenación en la dimensión 1
+        mask = torch.isnan(y)
         
         geo_dp = Data(          
                         x=nodes_features,
@@ -206,6 +204,14 @@ def get_features(sequences, aa_dictionary):
         peptide_mol = process_sequence(peptide, aa_dictionary)
         peptides_molecules.append(peptide_mol)
     
+    aa_molecules = []
+    for key in aa_dictionary:
+        # Si la clave comienza con "PEG", la ignoramos
+        if key.startswith("{PEG") or key.startswith("{ac}") :
+            continue
+        aa_mol = process_sequence(key, aa_dictionary)
+        aa_molecules.append(aa_mol)
+    
     #nodes
     atomic_number = []
     aromaticity = []
@@ -223,7 +229,7 @@ def get_features(sequences, aa_dictionary):
     valence_contribution_i = []
     valence_contribution_f = []
     
-    all_molecules = peptides_mol_from_helm + peptides_molecules 
+    all_molecules = peptides_mol_from_helm + peptides_molecules + aa_molecules
     for molecule in all_molecules:
         
         atomic_number.extend([atom.GetAtomicNum() for atom in molecule.GetAtoms()])

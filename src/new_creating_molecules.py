@@ -127,7 +127,15 @@ def process_sequence(sequence, dictionary):
         i += 1  # Increment index after processing
     
     concatenated_smile.replace('\u200b', '').replace(' ', '')
-    peptide_molecule = Chem.MolFromSmiles(concatenated_smile)
+    
+    if sequence.startswith("{FITC-Ahx}"):
+        editable_peptide = Chem.MolFromSmiles(concatenated_smile)
+        editable_mol = Chem.EditableMol(editable_peptide) 
+        editable_mol.RemoveBond(3, 4)
+        editable_mol.AddBond(3, 5, order=Chem.rdchem.BondType.SINGLE)
+        peptide_molecule  = editable_mol.GetMol()
+    else: 
+        peptide_molecule = Chem.MolFromSmiles(concatenated_smile)
     
     return  peptide_molecule # Return rdkit molecule object
 

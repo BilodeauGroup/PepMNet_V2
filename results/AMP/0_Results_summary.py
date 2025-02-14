@@ -180,7 +180,7 @@ import os
 import matplotlib.pyplot as plt
 
 # Define the directory
-directory_path = '024'
+directory_path = '035'
 
 # Get all CSV files in the directory
 all_csv_files = [file for file in glob.glob(os.path.join(directory_path, "*.csv")) if not os.path.basename(file).startswith("testing")]
@@ -298,6 +298,135 @@ for file_type in file_types:
 
     # Show the plot
     plt.show()
+
+
+# %%
+import os
+import pandas as pd
+import matplotlib.pyplot as plt
+
+num = "039.5"
+# Inicializar variables
+metrics_to_extract_results = [
+    "Validation MIC Accuracy", 
+    "Validation MIC Avg Precision", 
+    "Validation Alamar Accuracy", 
+    "Validation Alamar Avg Precision"
+]
+metrics_to_extract_testing = [
+    "Testing MIC Accuracy", 
+    "Testing MIC Avg Precision", 
+    "Testing Alamar Accuracy", 
+    "Testing Alamar Avg Precision"
+]
+data = []
+
+# Ruta base
+base_path = "./"  # Ajusta esta ruta según sea necesario
+
+# Buscar directorios que comiencen con "034"
+for dir_name in os.listdir(base_path):
+    if os.path.isdir(os.path.join(base_path, dir_name)) and dir_name.startswith(f"{num}"):
+        dir_path = os.path.join(base_path, dir_name)
+
+        # Procesar archivos results_1.csv a results_5.csv
+        for i in range(1, 6):
+            results_file = os.path.join(dir_path, f"results_{i}.csv")
+            if os.path.exists(results_file):
+                df_results = pd.read_csv(results_file)
+                metrics_results = df_results.loc[df_results['Metric'].isin(metrics_to_extract_results)]
+                for _, row in metrics_results.iterrows():
+                    data.append({
+                        "Directory": dir_name,
+                        "Source": "results",
+                        "Metric": row["Metric"],
+                        "Value": row["Value"]
+                    })
+
+        # Procesar archivo testing_metrics.csv
+        testing_file = os.path.join(dir_path, "testing_metrics.csv")
+        if os.path.exists(testing_file):
+            df_testing = pd.read_csv(testing_file)
+            metrics_testing = df_testing.loc[df_testing['Metric'].isin(metrics_to_extract_testing)]
+            for _, row in metrics_testing.iterrows():
+                data.append({
+                    "Directory": dir_name,
+                    "Source": "testing",
+                    "Metric": row["Metric"],
+                    "Value": row["Value"]
+                })
+
+# Crear un DataFrame a partir de los datos recopilados
+data_df = pd.DataFrame(data)
+
+# Calcular promedios por directorio para results y testing
+results_avg = data_df[data_df['Source'] == "results"].groupby("Directory")["Value"].mean()
+testing_avg = data_df[data_df['Source'] == "testing"].groupby("Directory")["Value"].mean()
+
+# Identificar directorios con el promedio más alto
+top_results_dir = results_avg.idxmax()
+top_testing_dir = testing_avg.idxmax()
+
+# Preparar datos para graficar
+directories = sorted(set(results_avg.index).union(testing_avg.index))
+results_means = [results_avg.get(directory, 0) for directory in directories]
+testing_means = [testing_avg.get(directory, 0) for directory in directories]
+
+# Configurar un bar plot para comparar promedios
+plt.figure(figsize=(100, 20))  # Aumentar el tamaño de la figura
+
+x = range(len(directories))
+width = 0.35  # Ancho de las barras
+
+# Colores para resaltar las barras máximas
+colors_results = ["red" if directory == top_results_dir else "blue" for directory in directories]
+colors_testing = ["red" if directory == top_testing_dir else "green" for directory in directories]
+
+plt.bar([pos - width / 2 for pos in x], results_means, width, label="Results Average", color=colors_results)
+plt.bar([pos + width / 2 for pos in x], testing_means, width, label="Testing Average", color=colors_testing)
+
+plt.title(f"Average Metrics Comparison Across Directories\nTop Results: {top_results_dir}, Top Testing: {top_testing_dir}", fontsize=40)
+plt.xticks(x, directories, rotation=0, ha="right", fontsize=50)
+plt.yticks(fontsize=30)
+plt.ylabel("Average Value", fontsize=16)
+plt.xlabel("Directory", fontsize=30)
+plt.legend(fontsize=14)
+plt.tight_layout()
+
+# Guardar la imagen
+output_file = f"{num}_summary_new.png"
+plt.savefig(output_file, dpi=300)
+plt.show()
+
+# Guardar todos los directorios ordenados por promedio para results y testing
+results_sorted = results_avg.sort_values(ascending=False).reset_index()
+testing_sorted = testing_avg.sort_values(ascending=False).reset_index()
+
+# Crear un DataFrame combinado y guardar como CSV
+combined_sorted = pd.concat([
+    results_sorted.assign(Source="results"),
+    testing_sorted.assign(Source="testing")
+])
+combined_sorted.to_csv(f"{num}_sorted_directories.csv", index=False)
+
+# Combinar promedios en un solo DataFrame
+combined_avg = pd.DataFrame({
+    "Directory": directories,
+    "Results_Avg": [results_avg.get(directory, 0) for directory in directories],
+    "Testing_Avg": [testing_avg.get(directory, 0) for directory in directories],
+})
+
+# Agregar una columna para el promedio combinado (opcional)
+combined_avg["Combined_Avg"] = combined_avg[["Results_Avg", "Testing_Avg"]].mean(axis=1)
+
+# Ordenar por el promedio combinado en orden descendente
+top_combined = combined_avg.sort_values(by="Combined_Avg", ascending=False).head(12)
+
+# Imprimir los 12 mejores directorios
+print(top_combined)
+
+# Guardar los 12 mejores en un archivo CSV
+top_combined.to_csv(f"{num}_top_12_combined_directories.csv", index=False)
 
 
 # %%

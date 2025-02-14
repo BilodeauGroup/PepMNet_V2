@@ -9,6 +9,7 @@ from sklearn.model_selection import KFold
 from torch.utils.data import  Subset
 import numpy as np
 import pandas as pd
+import os
 
 from src.device import device_info
 from src.data import GeoDataset_1
@@ -36,7 +37,8 @@ datasets = {
                                             root='',
                                             index_x=0,
                                             index_y=1,
-                                            has_targets= True
+                                            has_targets= True,
+                                            aa_library = 'src/amino_acids.xlsx'
                                             )
             }
 
@@ -108,6 +110,17 @@ def initialize_model(
 
 
 #/////////////////// Training /////////////////////////////
+
+result_num = "000_PepMNet_NoN_ft"
+
+result_directory = f"results/AMP/{result_num}"
+if not os.path.exists(result_directory):
+    os.makedirs(result_directory)
+
+weight_directory = f"weights/AMP/{result_num}"
+if not os.path.exists(weight_directory):
+    os.makedirs(weight_directory)
+    
 # Set up optimizer:
 learning_rate = 1E-3 
 weight_decay = 1E-5 
@@ -185,7 +198,7 @@ for fold, (train_ids, val_ids) in enumerate(kfold.split(ruiz_training_dataset)):
             best_fold_index = fold  # Update the fold index for the best model
     
     # Save the best model weights for the current fold:
-    torch.save(best_model_fold, f"weights/AMP/best_model_weights_fold_{fold+1}.pth")
+    torch.save(best_model_fold, f"{weight_directory}/best_model_weights_fold_{fold+1}.pth")
     print(f'  Best model in this fold: best_model_weights_fold_{fold+1}.pth')
     
     # Store the best validation loss for the current fold:
@@ -200,11 +213,11 @@ for fold, (train_ids, val_ids) in enumerate(kfold.split(ruiz_training_dataset)):
     plt.xlabel('Epochs')
     plt.ylabel('Loss')
     plt.legend(fontsize=14)
-    plt.savefig(f'results/AMP/loss_curve_fold_{fold+1}.png', dpi=216)
+    plt.savefig(f'{result_directory}/loss_curve_fold_{fold+1}.png', dpi=216)
     plt.show()
     
     # Importing the best model weights file path for reference:
-    weights_file = f"weights/AMP/best_model_weights_fold_{fold+1}.pth"
+    weights_file = f"{weight_directory}/best_model_weights_fold_{fold+1}.pth"
     
     # ------------------------------------////////// Training set /////////////---------------------------------------------------
     # Predict on the training set using the saved model from the current fold
@@ -227,7 +240,7 @@ for fold, (train_ids, val_ids) in enumerate(kfold.split(ruiz_training_dataset)):
     
     # Convert the predictions into a DataFrame and save as an Excel file
     df = pd.DataFrame(prediction_train_set)
-    df.to_excel(f'results/AMP/training_prediction_fold_{fold+1}.xlsx', index=False)
+    df.to_excel(f'{result_directory}/training_prediction_fold_{fold+1}.xlsx', index=False)
     
     # Evaluate the model on the training set and obtain metrics
     TP_training, TN_training, FP_training, FN_training, ACC_training, PR_training, \
@@ -237,8 +250,8 @@ for fold, (train_ids, val_ids) in enumerate(kfold.split(ruiz_training_dataset)):
                         target=training_target,
                         dataset_type=f'Training_fold_{fold+1}',
                         threshold=threshold,
-                        device=device
-                        
+                        device=device,
+                        result_directory=result_directory
                         )
     
     # -------------------------------------------- ////////// Validation Set //////////-------------------------------------------------
@@ -261,7 +274,7 @@ for fold, (train_ids, val_ids) in enumerate(kfold.split(ruiz_training_dataset)):
                                 }
     
     df = pd.DataFrame(prediction_validation_set)
-    df.to_excel(f'results/AMP/validation_prediction_fold_{fold+1}.xlsx', index=False)
+    df.to_excel(f'{result_directory}/validation_prediction_fold_{fold+1}.xlsx', index=False)
     
     # Evaluate the model on the validation set and obtain metrics
     TP_validation, TN_validation, FP_validation, FN_validation, ACC_validation, PR_validation, \
@@ -271,7 +284,8 @@ for fold, (train_ids, val_ids) in enumerate(kfold.split(ruiz_training_dataset)):
                         target=validation_target,
                         dataset_type=f'Validation_fold_{fold+1}',
                         threshold=threshold,
-                        device=device
+                        device=device,
+                        result_directory=result_directory
                         )
     
     # Print metrics for the training set in this fold
@@ -407,7 +421,7 @@ data = {
 
 
 df = pd.DataFrame(data)
-df.to_csv('results/AMP/results_training_validation.csv', index=False)
+df.to_csv(f'{result_directory}/results_training_validation.csv', index=False)
 
 print('/////////////// Ready ////////////////////')
 

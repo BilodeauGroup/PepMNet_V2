@@ -121,13 +121,10 @@ weights_AMP/
 
 To test independent sequences or datasets using the ensemble model for antimicrobial peptide (AMP) classification. It can be used to evaluate CSV files containing either labeled sequences (with associated antimicrobial activity) or sequences without labels.
 
-[`rt_tester.py`](https://github.com/danielgarzonotero/PepMNet/blob/main/rt_tester.py) : 
-
-To test independent sequences or datasets for retention time (RT) prediction. Users can select from 1 of 8 available models from avaliable. This script processes CSV files with or without RT target values.
 
 # 5. Retraining 
 
-To retrain the model or reprocess the datasets, please refer to the scripts [`amp_main.py`](https://github.com/danielgarzonotero/PepMNet/blob/main/amp_main.py) for antimicrobial peptide classification and [`rt_main.py`](https://github.com/danielgarzonotero/PepMNet/blob/main/rt_main.py) for retention time prediction. These scripts handle the full training process, including data preprocessing, model configuration, and training. You can adjust hyperparameters, dataset paths, and other settings within the scripts to suit your specific requirements.
+To retrain the model or reprocess the datasets, please refer to the scripts [`ejecutor.py`](https://github.com/danielgarzonotero/PepMNet/blob/main/amp_main.py) for antimicrobial peptide classification and [`rt_main.py`](https://github.com/danielgarzonotero/PepMNet/blob/main/rt_main.py) for retention time prediction. These scripts handle the full training process, including data preprocessing, model configuration, and training. You can adjust hyperparameters, dataset paths, and other settings within the scripts to suit your specific requirements.
 
 # 6. Citation 
 See ['paper'](https://pubs.rsc.org/en/content/articlelanding/2025/me/d4me00172a) and the citation:

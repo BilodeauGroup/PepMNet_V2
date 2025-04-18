@@ -1,6 +1,5 @@
 #%%
 import re
-import re
 import pandas as pd
 from rdkit import Chem
 from rdkit.Chem import Draw
@@ -40,7 +39,7 @@ def create_dictionary_from_excel(file_path):
     
     # Create the dictionary
     dictionary = {
-                    str(row['Amino Acid']).strip():
+                    str(row['Notation']).strip():
                                                     (str(row['Chirality']).strip(),
                                                     str(row['SMILES']).strip()) 
                                                     for _, row in df.iterrows()

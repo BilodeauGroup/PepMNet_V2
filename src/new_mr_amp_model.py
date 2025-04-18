@@ -8,6 +8,7 @@ from torch_geometric.nn import aggr
 from torch_scatter import scatter
 
 
+
 #Hierarchical Graph Neural Network
 class amp_pepmnet(torch.nn.Module):
     def __init__(self,
@@ -104,6 +105,7 @@ class amp_pepmnet(torch.nn.Module):
         
         # Concatenate all peptide representations into a single tensor   
         p = torch.cat(results_list, dim=0)
+        latents = p
         
         p = self.dropout_2(p)    
         p = self.linear1(p)
@@ -119,7 +121,7 @@ class amp_pepmnet(torch.nn.Module):
         
         p = self.linear4(p)
         
-        return p #p.view(-1)
+        return p, latents
 
 class amino_acid_readout(nn.Module):
     def __init__(self):

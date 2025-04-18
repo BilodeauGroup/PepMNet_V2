@@ -300,7 +300,7 @@ def get_features(sequences, aa_dictionary):
     peptides_molecules = []
     
     for key in aa_dictionary:
-        if key.startswith('{ac}') or key.startswith('{PEG'):
+        if key.startswith("{PEG") or key.startswith("{ac}") or key.startswith("{am}"):
             continue
         peptide_mol = process_sequence(key, aa_dictionary)
         peptides_molecules.append(peptide_mol)

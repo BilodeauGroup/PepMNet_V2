@@ -88,6 +88,7 @@ def amp_train(
         # Calculate the loss for Alamar:
         if torch.isnan(y_alamar).all():  # If all labels are NaN, set loss to 0
             loss_initial_alamar = 0
+            weight_MIC = weight_alamar = 1
         else:
             mask_valid_alamar = ~torch.isnan(y_alamar)  # Filter rows with NaN in y_alamar
             y_alamar_valid = y_alamar[mask_valid_alamar]  # Filter targets based on the mask
@@ -107,10 +108,10 @@ def amp_train(
             # Loss function
             loss_func_alamar = torch.nn.BCEWithLogitsLoss(pos_weight=torch.tensor([pos_weight_alamar]).to(device))  # Loss for Alamar
             loss_initial_alamar = loss_func_alamar(pred_alamar_valid, y_alamar_valid)
-        
-        # Loss weights:
-        weight_MIC = mask_valid_alamar.sum().item()/len(batch) # MIC weight
-        weight_alamar = 1 - weight_MIC  # Alamar weight (complementary to MIC)
+            
+            # Loss weights:
+            weight_MIC = mask_valid_alamar.sum().item()/len(batch) # MIC weight
+            weight_alamar = 1 - weight_MIC  # Alamar weight (complementary to MIC)
         
         # Calculate the total weighted loss:
         weighted_loss = (weight_MIC * loss_initial_mic) + (weight_alamar * loss_initial_alamar) + fn_fp_penalty
@@ -220,6 +221,7 @@ def amp_validation(
             # Calculate the loss for Alamar:
             if torch.isnan(y_alamar).all():  # If all labels are NaN, set loss to 0
                 loss_initial_alamar = 0
+                weight_MIC = weight_alamar = 1
             else:
                 mask_valid_alamar = ~torch.isnan(y_alamar)  # Filter rows with NaN in y_alamar
                 y_alamar_valid = y_alamar[mask_valid_alamar]  # Filter targets based on the mask
@@ -239,10 +241,9 @@ def amp_validation(
                 # Loss function
                 loss_func_alamar = torch.nn.BCEWithLogitsLoss(pos_weight=torch.tensor([pos_weight_alamar]).to(device))  # Loss for Alamar
                 loss_initial_alamar = loss_func_alamar(pred_alamar_valid, y_alamar_valid)
-            
-            # Loss weights:
-            weight_MIC = mask_valid_alamar.sum().item()/len(batch) # MIC weight
-            weight_alamar = 1 - weight_MIC  # Alamar weight (complementary to MIC)
+                # Loss weights:
+                weight_MIC = mask_valid_alamar.sum().item()/len(batch) # MIC weight
+                weight_alamar = 1 - weight_MIC  # Alamar weight (complementary to MIC)
             
             # Calculate the total weighted loss:
             weighted_loss = (weight_MIC * loss_initial_mic) + (weight_alamar * loss_initial_alamar) + fn_fp_penalty
@@ -271,7 +272,8 @@ def amp_predict_test(
                         dataloader,
                         device,
                         weights_file,
-                        has_targets
+                        has_targets,
+                        append_latent,
                     ):
     model.eval()
     model.load_state_dict(torch.load(weights_file, map_location=device))
@@ -280,6 +282,7 @@ def amp_predict_test(
     predictions_rounded = []  # List to hold each column of predictions separately
     scores = []
     targets_all = [] if has_targets else None  # List to hold each target output if available
+    latent_vectors = []
     
     with torch.no_grad():
         # Loop over the dataloader to pull out input/output data:
@@ -287,21 +290,29 @@ def amp_predict_test(
             batch = batch.to(device)
             
             # Make a prediction:
-            pred = model(
-                        x=batch.x,
-                        edge_index=batch.edge_index,
-                        edge_attr=batch.edge_attr,
-                        idx_batch=batch.batch,
-                        cc=batch.cc,
-                        monomer_labels=batch.monomer_labels,
-                        aminoacids_features=batch.aminoacids_features,
-                        amino_index=batch.amino_index
-                        )
+            pred, latents = model(
+                                x=batch.x,
+                                edge_index=batch.edge_index,
+                                edge_attr=batch.edge_attr,
+                                idx_batch=batch.batch,
+                                cc=batch.cc,
+                                monomer_labels=batch.monomer_labels,
+                                aminoacids_features=batch.aminoacids_features,
+                                amino_index=batch.amino_index
+                                )
             
             score = torch.sigmoid(pred)  # Convert to probabilities
             scores.extend(score.cpu().numpy())
             
-            pred_rounded = torch.round(score).cpu().numpy()
+            if append_latent:
+                latent_vectors.extend(latents.cpu().numpy())
+            
+            pred_rounded = torch.where(
+                                        score > 0.50, 
+                                        torch.tensor(1.0, device=device), 
+                                        torch.tensor(0.0, device=device)
+                                        ).cpu().numpy()
+            
             predictions_rounded.extend(pred_rounded)
             
             # Store sequences and predictions by each column
@@ -309,11 +320,19 @@ def amp_predict_test(
             
             # Store the targets for each output if available
             if has_targets:
-                targets_all.extend(batch.y.cpu().numpy())
+                latent_vectors.extend([lv.cpu().numpy().flatten() for lv in latents])
+    
+    latent_vector = latent_vectors[0]
+    distances = [euclidean_distance(vec, latent_vector) for vec in latent_vectors]
     
     if has_targets:
         return sequences, targets_all, scores, predictions_rounded
     else:
-        return sequences, scores, predictions_rounded
+        return sequences, scores, predictions_rounded, distances, latent_vectors
 
 
+def euclidean_distance(np_vec1, np_vec2):
+    # Calcular la distancia euclidiana
+    distance = np.linalg.norm(np_vec1 - np_vec2)
+    
+    return distance

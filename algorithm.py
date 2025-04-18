@@ -141,7 +141,7 @@ def generate_sequences(parent: str, num_positions: int, positions=None, amino_ac
     
     return df_sequences_generated
 
-
+print(f"\n/// Initial Generation ///")
 device_information = device_info()
 device = device_information.device # Assign device (GPU or CPU)
 
@@ -152,21 +152,23 @@ med_school_path = 'all.xlsx'
 df_med_school = pd.read_excel(med_school_path)
 med_school_sequences = df_med_school['Final Sequence (Amidiation)']
 
-experiment = 71
+experiment = 80
 parent = "rtvrctci{am}"
+seed = 42
+
+
 first_positions, remaining_positions = generate_positions(
                                                             total_positions=9,
-                                                            num_initial=3,
-                                                            num_remaining=3,
-                                                            exclude=[5, 7,9],
-                                                            seed=42  #TODO
+                                                            num_initial=3,  
+                                                            num_remaining=3, 
+                                                            exclude=[5,7,9],
+                                                            seed=seed  
                                                         )
 
 string_first_positions = "_".join(map(str, first_positions))
 string_remaining_positions = "_".join(map(str, remaining_positions))
 
 print("Initial Positions:", first_positions)
-print("Remaining Positions:", remaining_positions)
 
 df_amino_acids = pd.read_excel(amino_acid_path)
 
@@ -177,13 +179,15 @@ df_amino_acid_filtrado = df_amino_acids[
                                         # Filter only amino acids with 'D' chirality
                                         (df_amino_acids['Chirality'] == 'D') & 
                                         # Exclude amino acids that have any note associated (ensuring they have no exceptions)
-                                        (df_amino_acids['Note'].isna()) #& 
+                                        (df_amino_acids['Note'].isna()) 
+                                        & 
                                         # Exclude those with notation within curly braces '{}', indicating non-natural amino acids
-                                        #~df_amino_acids['Notation'].fillna('').str.contains(r'\{.*?\}', regex=True) 
+                                        ~df_amino_acids['Notation'].fillna('').str.contains(r'\{.*?\}', regex=True) 
                                         ]
 
 # Convert the relevant column to a list
 amino_acid_list = df_amino_acid_filtrado['Notation'].dropna().tolist()
+amino_acid_list = [aa for aa in amino_acid_list if aa not in ['d', 'e']]
 
 # Generate all possible combinations using the amino acids
 df_initial_sequences_generated = generate_sequences(
@@ -194,10 +198,13 @@ df_initial_sequences_generated = generate_sequences(
                                                     prefix="D8"     
                                                     )
 
-# Remove sequences that are in med.school dataset #TODO
-df_initial_sequences_generated = df_initial_sequences_generated[~df_initial_sequences_generated['Sequence'].isin(med_school_sequences)] 
-# Save the generated sequences to an Excel file
-df_initial_sequences_generated.to_excel(f"{experiment}_{string_first_positions}_initial_generated_sequences.xlsx", index=False)
+df_initial_sequences_generated.loc[0] = ['Parent',parent] 
+# Remove sequences that are in med.school dataset 
+df_initial_sequences_generated = df_initial_sequences_generated[
+                                                                ~df_initial_sequences_generated['Sequence'].isin(med_school_sequences) | 
+                                                                (df_initial_sequences_generated['Sequence'] == parent)  # Mantener la secuencia 'parent'
+                                                                ]
+df_initial_sequences_generated.to_csv(f"{experiment}_{string_first_positions}_round_0_generated_sequences.csv", index=False) #TODO
 
 # Extract sequences
 print(f'Number of sequences generated: {len(df_initial_sequences_generated)}')
@@ -208,7 +215,7 @@ has_targets = False
 
 # Initialize the dataset
 initial_testing = GeoDataset_1(
-                                raw_name=f"{experiment}_{string_first_positions}_initial_generated_sequences.xlsx",
+                                raw_name=f"{experiment}_{string_first_positions}_round_0_generated_sequences.csv", #TODO
                                 root='',
                                 index_x=1,
                                 index_y1=None,
@@ -246,7 +253,6 @@ pepmnet = amp_pepmnet(
                         dropout_3=0
                     ).to(device)
 
-
 batch_size = 30
 transfer_learning = True
 folds = list(range(1, 26)) if transfer_learning else [1, 2, 3, 4, 5]
@@ -254,6 +260,8 @@ initial_testing_dataloader = DataLoader(initial_testing, batch_size, shuffle=Fal
 
 folds_scores = []  # List to store the scores of each fold
 sequences = []     # List to store the corresponding sequences
+folds_distances = []
+folds_latent_vectors = []
 
 # Evaluation
 start_time = time.time()
@@ -261,50 +269,66 @@ start_time = time.time()
 for fold in folds:
     weights_file = f"weights/AMP/064/best_model_weights_{fold}.pth"
     
-    seqs, test_scores, _ = amp_predict_test(
-                                            pepmnet,
-                                            initial_testing_dataloader,
-                                            device, 
-                                            weights_file,
-                                            has_targets=has_targets
-                                            )
+    seqs, test_scores, _ , distants, latent_vectors = amp_predict_test(
+                                                                        pepmnet,
+                                                                        initial_testing_dataloader,
+                                                                        device, 
+                                                                        weights_file,
+                                                                        has_targets=has_targets,
+                                                                        append_latent = True
+                                                                        )
+    
     
     folds_scores.append(np.array(test_scores))  # Convert to array and store
+    folds_distances.append(np.array(distants)) 
+    folds_latent_vectors.append(np.array(latent_vectors)) 
     sequences.append(seqs)  # Store the corresponding sequences
+    
 
 # Convert to a single array of shape (num_folds, N, 3)
 folds_scores = np.stack(folds_scores)  # (num_folds, N, 3)
+folds_distances = np.stack(folds_distances) 
+folds_latent_vectors = np.stack(folds_latent_vectors) 
+
 sequences = np.array(sequences)        # (num_folds, N)
 
 # Compute the mean and standard deviation per column
 mean_across_folds = np.mean(folds_scores, axis=0)  # Mean per column
 std_across_folds = np.std(folds_scores, axis=0)    # Std per column
-
 # Sum the standard deviations across the 3 columns
 sum_std_across_folds = np.sum(std_across_folds, axis=1)  
+
+mean_distances_folds = np.mean(folds_distances, axis=0)
+mean_latent_vectors = np.mean(folds_latent_vectors, axis=0)
 
 # Create a DataFrame with sequences and average scores
 df = pd.DataFrame({
                     "Name": df_initial_sequences_generated['Name'],
                     "Sequence": sequences[0],  
-                    "Score_1": mean_across_folds[:, 0],  
-                    "Score_2": mean_across_folds[:, 1],  
-                    "Score_3": mean_across_folds[:, 2],  
-                    "Sum_Std": sum_std_across_folds
+                    "μ_Score_1": mean_across_folds[:, 0],  
+                    "μ_Score_2": mean_across_folds[:, 1],  
+                    "μ_Score_3": mean_across_folds[:, 2],  
+                    "Sum_σ": sum_std_across_folds,
+                    "μ_Distances": mean_distances_folds,
+                    "μ_latent_vector" : [vec.tolist() for vec in mean_latent_vectors]
                 })
 
-# Apply filter: scores greater than 0.7 and below-median Sum_Std
+df.to_csv(f"{experiment}_{string_first_positions}_round_0_evaluation_sequences.csv", index=False) #TODO
+
+# Apply filter: scores greater than 0.8 and below-median Sum_Std
 df_filtered = df[
-                (df["Score_1"] > 0.7) & 
-                (df["Score_2"] > 0.7) & 
-                (df["Score_3"] > 0.7) & 
-                (df["Sum_Std"] < df["Sum_Std"].median())
+                (df["μ_Score_1"] > 0.7) & 
+                (df["μ_Score_2"] > 0.7) & 
+                (df["μ_Score_3"] > 0.7) & 
+                (df["Sum_σ"] < df["Sum_σ"].median())
                 ]
 
-# Sort values by Score_1, then Score_2, then Score_3 in descending order
-df_filtered = df_filtered.sort_values(by=["Score_1", "Score_2", "Score_3"], ascending=[False, False, False])
+top_50_percent = int(len(df_filtered) * 0.5)
+df_filtered = df_filtered.sort_values(by="μ_Distances", ascending=False).head(top_50_percent)
 
-df_filtered.to_excel(f"{experiment}_{string_first_positions}_initial_top_sequences.xlsx", index=False)
+# Sort values by Score_1, then Score_2, then Score_3 in descending order
+df_filtered = df_filtered.sort_values(by=["μ_Score_1", "μ_Score_2", "μ_Score_3",], ascending=[False, False, False])
+df_filtered.to_csv(f"{experiment}_{string_first_positions}_round_0_top_sequences.csv", index=False) 
 print(f"-Top Sequences: {len(df_filtered)}")
 
 end_time = time.time()
@@ -312,17 +336,36 @@ elapsed_time = end_time - start_time
 hours = int(elapsed_time // 3600)
 minutes = int((elapsed_time % 3600) // 60)
 seconds = int(elapsed_time % 60)
-print(f'Initial Evaluation Runtime: {hours} hours, {minutes} minutes, {seconds} seconds.')
-
+print(f'Initial Evaluation Time: {hours} hours, {minutes} minutes, {seconds} seconds.')
 
 #Interation
 testing_datasets = {}
 
-for i in range(3):
-    top_10_sequences = df_filtered.head(10)  # TODO QUE SEA RANDOM
+for i in range(4):
+    print(f"\n /// Iteration {i+1} ///")
+    print('New positions: ', remaining_positions )
+    
+    # Random selection of sequences and amino acids
+    if len(df_filtered) >= 100:
+        # If the dataframe has 100 or more rows, select 100 random sequences
+        top_sequences = df_filtered.sample(n=100, random_state=seed)
+        n_amino_acids = 10
+    elif len(df_filtered) > 10:
+        # If the dataframe has more than 10 but fewer than 100 rows, use all sequences
+        top_sequences = df_filtered.copy()
+        n_amino_acids = 10
+    else:
+        # If the dataframe has 10 or fewer rows, use all sequences
+        top_sequences = df_filtered.copy()
+        n_amino_acids = 17  # Or any other value suitable for this case
+    
+    # Ensure reproducibility for amino acid sampling
+    random.seed(seed+i) # Vary amino acid selection in each iteration
+    amino_acid_list_reduced = random.sample(amino_acid_list, n_amino_acids)
+    print('Amino Acid to Mutate: ', amino_acid_list_reduced )
     
     all_top_generated_dfs = []
-    for index, row in top_10_sequences.iterrows():  # Iterate over the rows of the DataFrame
+    for index, row in top_sequences.iterrows():  # Iterate over the rows of the DataFrame
         seq = row['Sequence']  # Get the sequence
         name = row['Name']     # Get the name associated with that sequence
         
@@ -331,27 +374,29 @@ for i in range(3):
                                                         parent=seq,
                                                         num_positions=len(remaining_positions),
                                                         positions=remaining_positions,
-                                                        amino_acids=amino_acid_list,
-                                                        prefix=name  # Pass 'Name' as the prefix
+                                                        amino_acids=amino_acid_list_reduced,
+                                                        prefix=f"{name}_and"  #TODO
                                                         )
         
         # Append the generated DataFrame to the list
         all_top_generated_dfs.append(df_top_sequences_generated)
     
     df_top_sons_generated = pd.concat(all_top_generated_dfs, ignore_index=True)
-    
-    # Remove sequences that are in med.school dataset #TODO
-    df_top_sons_generated = df_top_sons_generated[~df_top_sons_generated['Sequence'].isin(med_school_sequences)] 
-    #Remove duplicates
-    df_top_sons_generated = df_top_sons_generated.drop_duplicates(subset='Sequence')
+    df_top_sons_generated = df_top_sons_generated[~df_top_sons_generated['Sequence'].isin(med_school_sequences)] # Remove sequences that are in med.school dataset 
     duplicated_count = df_top_sons_generated.duplicated(subset='Sequence').sum()
-    print(f"Duplicados basados en 'Sequence': {duplicated_count}")
+    df_top_sons_generated = df_top_sons_generated.drop_duplicates(subset='Sequence') #Remove duplicates
     
-    df_top_sons_generated.to_excel(f"{experiment}_{string_remaining_positions}_{i}_generated_sequences.xlsx", index=False)
-    print(f'-Number of generated sequences: {len(df_top_sons_generated)}')
+    df_top_sons_generated.loc[0] = ['Parent',parent] 
+    
+    print(f'Sequences Generated - Iteration {i+1}: {len(df_top_sons_generated)}')
+    print(f"Duplicates Removed - Iteration {i+1}': {duplicated_count}")
+    
+    df_top_sons_generated.to_csv(f"{experiment}_{string_remaining_positions}_round_{i+1}_generated_sequences.csv", index=False) 
+    
+    start_time = time.time()
     
     testing_datasets[f"{i}_testing"] = GeoDataset_1(
-                                                    raw_name=f"{experiment}_{string_remaining_positions}_{i}_generated_sequences.xlsx",
+                                                    raw_name=f"{experiment}_{string_remaining_positions}_round_{i+1}_generated_sequences.csv", 
                                                     root='',
                                                     index_x=1,
                                                     index_y1=None,
@@ -368,13 +413,15 @@ for i in range(3):
     minutes = int((elapsed_time % 3600) // 60)
     seconds = int(elapsed_time % 60)
     
-    print(f'Total elapsed time: {hours} hours, {minutes} minutes, {seconds} seconds.')
-    print('Number of node features:', dataset.num_features)
-    print('Number of edge features:', dataset.num_edge_features)
+    print(f'Sequences Processing Time - Iteration {i+1}: {hours} hours, {minutes} minutes, {seconds} seconds.')
+    #print('Number of node features:', dataset.num_features)
+    #print('Number of edge features:', dataset.num_edge_features)
     
     testing_dataloader = DataLoader(dataset, batch_size, shuffle=False)
     
     folds_scores = []  # List to store the scores of each fold
+    folds_distances = []
+    folds_latent_vectors = []
     sequences = []  # List to store the corresponding sequences
     
     start_time = time.time()
@@ -382,42 +429,64 @@ for i in range(3):
     for fold in folds:
         weights_file = f"weights/AMP/064/best_model_weights_{fold}.pth"  #050_5
         
-        seqs, test_scores, _ = amp_predict_test(
-                                                pepmnet,
-                                                testing_dataloader,
-                                                device, weights_file,
-                                                has_targets=has_targets
-                                                )
+        seqs, test_scores, _ , distants, latent_vectors = amp_predict_test(
+                                                                        pepmnet,
+                                                                        testing_dataloader,
+                                                                        device, 
+                                                                        weights_file,
+                                                                        has_targets=has_targets,
+                                                                        append_latent = True
+                                                                        )
         
         folds_scores.append(np.array(test_scores))  # Convert to array and store
+        folds_distances.append(np.array(distants))
+        folds_latent_vectors.append(np.array(latent_vectors)) 
         sequences.append(seqs)  # Store the corresponding sequences
     
-    # Convert to a single array with shape (num_folds, N, 3)
+    # Convert to a single array of shape (num_folds, N, 3)
     folds_scores = np.stack(folds_scores)  # (num_folds, N, 3)
-    sequences = np.array(sequences)  # (num_folds, N)
+    folds_distances = np.stack(folds_distances) 
+    folds_latent_vectors = np.stack(folds_latent_vectors) 
     
-    # Calculate the mean and standard deviation for each column
+    sequences = np.array(sequences)        # (num_folds, N)
+    
+    # Compute the mean and standard deviation per column
     mean_across_folds = np.mean(folds_scores, axis=0)  # Mean per column
-    std_across_folds = np.std(folds_scores, axis=0)    # Standard deviation per column
-    
+    std_across_folds = np.std(folds_scores, axis=0)    # Std per column
     # Sum the standard deviations across the 3 columns
     sum_std_across_folds = np.sum(std_across_folds, axis=1)  
     
-    # Create a DataFrame with the sequences and the mean scores
-    df = pd.DataFrame({ "Name" : df_top_sons_generated['Name'],
+    mean_distances_folds = np.mean(folds_distances, axis=0)
+    mean_latent_vectors = np.mean(folds_latent_vectors, axis=0)
+    
+    # Create a DataFrame with sequences and average scores
+    df = pd.DataFrame({
+                        "Name": df_top_sons_generated['Name'],
                         "Sequence": sequences[0],  
-                        "Score_1": mean_across_folds[:, 0],  
-                        "Score_2": mean_across_folds[:, 1],  
-                        "Score_3": mean_across_folds[:, 2],  
-                        "Sum_Std": sum_std_across_folds
+                        "μ_Score_1": mean_across_folds[:, 0],  
+                        "μ_Score_2": mean_across_folds[:, 1],  
+                        "μ_Score_3": mean_across_folds[:, 2],  
+                        "Sum_σ": sum_std_across_folds,
+                        "μ_Distances": mean_distances_folds,
+                        "μ_latent_vector" : [vec.tolist() for vec in mean_latent_vectors]
                     })
     
-    # Apply filter: scores greater than 0.7 and lower Sum_Std
-    df_filtered = df[(df["Score_1"] > 0.8) & (df["Score_2"] > 0.8) & (df["Score_3"] > 0.8) & (df["Sum_Std"] < df["Sum_Std"].median())]
+    df.to_csv(f"{experiment}_{string_first_positions}_round_{i+1}_evaluation_sequences.csv", index=False) #TODO
     
-    # Sort the values by Score_1 in descending order
-    df_filtered = df_filtered.sort_values(by=["Score_1", "Score_2", "Score_3"], ascending=[False, False, False])
-    df_filtered.to_excel(f"{experiment}_{string_remaining_positions}_round_{i}_top_sequences.xlsx", index=False)
+    # Apply filter: scores greater than 0.8 and below-median Sum_Std
+    df_filtered = df[
+                    (df["μ_Score_1"] > 0.8) & 
+                    (df["μ_Score_2"] > 0.8) & 
+                    (df["μ_Score_3"] > 0.8) & 
+                    (df["Sum_σ"] < df["Sum_σ"].median()) 
+                    ]
+    
+    top_50_percent = int(len(df_filtered) * 0.5)
+    df_filtered = df_filtered.sort_values(by="μ_Distances", ascending=False).head(top_50_percent)
+    
+    # Sort values by Score_1, then Score_2, then Score_3 in descending order
+    df_filtered = df_filtered.sort_values(by=["μ_Score_1", "μ_Score_2", "μ_Score_3"], ascending=[False, False, False])
+    df_filtered.to_csv(f"{experiment}_{string_remaining_positions}_round_{i+1}_top_sequences.csv", index=False)
     print(f"-Top Sequences: {len(df_filtered)}")
     
     end_time = time.time()
@@ -426,13 +495,14 @@ for i in range(3):
     minutes = int((elapsed_time % 3600) // 60)
     seconds = int(elapsed_time % 60)
     
-    number_of_positions = random.randint(1, 4)
+    number_of_positions = random.randint(1, 3)
     remaining_positions = generate_random_positions(8, number_of_positions)
     string_remaining_positions = "_".join(map(str, remaining_positions))
-    print('New positions: ', remaining_positions )
     
-    print(f'Elapsed time: {hours} hours, {minutes} minutes, {seconds} seconds.')
+    
+    print(f'Iteration Time: {hours} hours, {minutes} minutes, {seconds} seconds.')
 
 
 print('///////// DONE /////////')
 
+# %%

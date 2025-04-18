@@ -49,7 +49,7 @@ def sequences_geodata_1(cc, sequence, y1,y2,y3, aa_dictionary,node_ft_dict, edge
     # ///////  Amino acid feature section ///////
     # Get the list of amino acids from the sequence
     aminoacids = extract_characters(sequence)
-    aminoacids = [aa for aa in aminoacids if aa != '{ac}' and not aa.startswith('{PEG')]
+    aminoacids = [aa for aa in aminoacids if aa != '{ac}' and not aa.startswith('{PEG') and aa != '{am}']
     configurations = []
     for aminoacid in aminoacids:
         if aminoacid in aa_dictionary:
@@ -199,15 +199,18 @@ def get_features(sequences, aa_dictionary):
         molecule = Chem.MolFromHELM(simple_polymer_helm )
         peptides_mol_from_helm.append(molecule) #create the list of peptides in Helm notation
     
-    peptides_molecules = []
+    """ peptides_molecules = []
     for peptide in sequences:
         peptide_mol = process_sequence(peptide, aa_dictionary)
-        peptides_molecules.append(peptide_mol)
+        if peptide_mol==None:
+            print(peptide)
+        
+        peptides_molecules.append(peptide_mol) """
     
     aa_molecules = []
     for key in aa_dictionary:
         # Si la clave comienza con "PEG", la ignoramos
-        if key.startswith("{PEG") or key.startswith("{ac}") :
+        if key.startswith("{PEG") or key.startswith("{ac}") or key.startswith("{am}"):
             continue
         aa_mol = process_sequence(key, aa_dictionary)
         aa_molecules.append(aa_mol)
@@ -229,7 +232,8 @@ def get_features(sequences, aa_dictionary):
     valence_contribution_i = []
     valence_contribution_f = []
     
-    all_molecules = peptides_mol_from_helm + peptides_molecules + aa_molecules
+    all_molecules = peptides_mol_from_helm  + aa_molecules #+ peptides_molecules
+    
     for molecule in all_molecules:
         
         atomic_number.extend([atom.GetAtomicNum() for atom in molecule.GetAtoms()])
@@ -375,6 +379,18 @@ def get_peptide_bond_idx(molecule):
             (atomic_num1 == 7 and atomic_num2 == 6 and  # Nitrogen and Carbon
             neighbors_1 == [6, 6, 6] and neighbors_2 == [7, 8, 8] and
             len(neighbors_1) == 3 and len(neighbors_2) == 3)
+        ):
+            continue
+        
+        #Amidiation of {Pra}
+        if (
+            (atomic_num1 == 6 and atomic_num2 == 7 and  # Carbon and Nitrogen
+            neighbors_1 == [8,7, 8] and neighbors_2 == [6, 6, 6] and
+            len(neighbors_1) == 3 and len(neighbors_2) == 3) 
+            or
+            (atomic_num1 == 7 and atomic_num2 == 6 and  # Nitrogen and Carbon
+            neighbors_1 == [6, 6, 6] and neighbors_2 == [7,8,7] and
+            len(neighbors_1) == 3 and len(neighbors_2) == 3) 
         ):
             continue
         

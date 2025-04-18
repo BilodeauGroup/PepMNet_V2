@@ -61,12 +61,12 @@ edge_dim_feature = ruiz_training_dataset.num_edge_features
 
 # Define hidden dimensions 
 hidden_dim_nn_1 = 20
-hidden_dim_nn_2 = 10
+hidden_dim_nn_2 = 20
 
 hidden_dim_gat_0 = 50
 
-hidden_dim_fcn_1 = 200
-hidden_dim_fcn_2 = 100
+hidden_dim_fcn_1 = 100
+hidden_dim_fcn_2 = 20
 hidden_dim_fcn_3 = 10
 dropout = 0
 
@@ -111,7 +111,7 @@ def initialize_model(
 
 #/////////////////// Training /////////////////////////////
 
-result_num = "000_PepMNet_NoN_ft"
+result_num = "000_PepMNet_NoN_ft_toTL"
 
 result_directory = f"results/AMP/{result_num}"
 if not os.path.exists(result_directory):
@@ -122,9 +122,9 @@ if not os.path.exists(weight_directory):
     os.makedirs(weight_directory)
     
 # Set up optimizer:
-learning_rate = 1E-3 
+learning_rate = 0.0005 
 weight_decay = 1E-5 
-batch_size = 100
+batch_size = 70
 
 # Start timing for training process:
 start_time_training = time.time()

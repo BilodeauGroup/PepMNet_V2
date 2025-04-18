@@ -66,9 +66,9 @@ class GeoDatasetBase_1(InMemoryDataset):
             for cc, x in enumerate(self.x):
                 data_list.append(sequences_geodata_1(   cc=cc,
                                                         sequence=x,
-                                                        y1=y1,
-                                                        y2=y2,
-                                                        y3=y3,
+                                                        y1=self.y1,
+                                                        y2=self.y2,
+                                                        y3=self.y3,
                                                         aa_dictionary= self.aa_dictionary,
                                                         node_ft_dict=node_features_dict,
                                                         edge_ft_dict=edge_features_dict,

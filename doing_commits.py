@@ -14,13 +14,13 @@ if not files:
     print("No hay archivos para commitear.")
     exit()
 
-batch_size = 10
+batch_size = 2
 num_batches = math.ceil(len(files) / batch_size)
 
 print(f"Total archivos: {len(files)}")
 print(f"Haciendo commits + pushes en {num_batches} batches...\n")
 
-for i in range(num_batches):
+for i in range(100):
     batch_files = files[i*batch_size:(i+1)*batch_size]
 
     # FIX: quitar comillas — importante

@@ -1,0 +1,28 @@
+Metric,Value
+Testing MIC Accuracy,0.25
+Testing MIC Avg Precision,0.2611
+Testing MIC Avg Recall,0.4556
+Testing MIC Avg F1 Score,0.2773
+Testing MIC Worse Precision,0.25
+Testing MIC Worse Recall,1.0
+Testing MIC Worse F1 Score,0.4
+Testing MIC Same Precision,0.2
+Testing MIC Same Recall,0.1667
+Testing MIC Same F1 Score,0.1818
+Testing MIC Better Precision,0.3333
+Testing MIC Better Recall,0.2
+Testing MIC Better F1 Score,0.25
+Testing Alamar Accuracy,0.25
+Testing Alamar Avg Precision,0.55
+Testing Alamar Avg Recall,0.5909
+Testing Alamar Avg F1 Score,0.2448
+Testing Alamar NonAMP Precision,0.1
+Testing Alamar NonAMP Recall,1.0
+Testing Alamar NonAMP F1 Score,0.1818
+Testing Alamar AMP Precision,1.0
+Testing Alamar AMP Recall,0.1818
+Testing Alamar AMP F1 Score,0.3077
+Testing Full Accuracy,0.75
+Testing Full Precision,0.25
+Testing Full Recall,1.0
+Testing Full F1 Score,0.4

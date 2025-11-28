@@ -8,7 +8,7 @@ def run(cmd):
 
 # Obtener lista de archivos modificados o sin trackear
 status = run("git status --porcelain").splitlines()
-files = [line[3:] for line in status if line]
+files = [line[2:] for line in status if line]
 
 if not files:
     print("No hay archivos para commitear.")
@@ -19,7 +19,7 @@ num_batches = math.ceil(len(files) / batch_size)
 
 print(f"Total archivos: {len(files)}")
 print(f"Haciendo commits + pushes en {num_batches} batches...\n")
-
+i=41
 for i in range(100):
     batch_files = files[i*batch_size:(i+1)*batch_size]
 

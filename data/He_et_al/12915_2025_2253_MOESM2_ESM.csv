@@ -1,0 +1,658 @@
+Abbreviation,Full Name
+7-NH2-C7,7-Aminoheptanoic acid; NC7; C7H15NO2
+12-NH2-C12,"12-Aminododecanoic acid; 12-Aminolauric acid; NC12, NH2(CH2)11COOH"
+ADOO,"8-amino-3,6-dioxaoctanoic acid, Amino-PEG2-acetic acid; C6H13NO4"
+6-Br-trp,6-Bromo-tryptophan; C11H11BrN2O2
+DHF,"alpha,beta-dehydrophenylalanine; C9H9NO2"
+5-Br-TRP,5-Bromo-tryptophan; C11H11BrN2O2
+2-NH2-C11,(S)-2-aminoundecanoic acid; NH2-(CH2)10-COOH
+DHL,"2,3-Dehydro-Leucine, (Z)-2-Amino-4-methyl-2-pentenoic acid; C6H11NO2"
+DHV,"2,3-Dehydro-Valine; C5H9NO2"
+8-Aoc,8-Aminooctanoic acid; C8H17NO2
+10-Adc,"10-Aminodecanoic acid,10-NH2-C10; C10H21NO2"
+2-Aoc,2-Aminooctanoic acid; C8H17NO2
+D-2-Aoc,D-2-Aminooctanoic acid; C8H17NO2
+ARGol,Argininol; C6H16N4O
+5-NH2-C5,"5-Aminopentanoic acid, 5-Aminovaleric acid, APA, 5-AVA; C5H11NO2"
+VALol,Valinol; 2-Amino-3-methyl-1-butanol; C5H13NO
+3-NH2-12-Me-C14,3-amino-12-methyltetradecanoic acid; C15H31NO2
+3-NH2-13-Me-C15,3-amino-13-Methylpentadecanoic acid; 3-amino-anteso-C16; C16H33NO2
+5-NH2-2-OH-C5,"5-amino-2-hydroxyvaleric acid, 5-amino-2-hydroxypentanoic acid, AHPA; C5H11NO3"
+D-2-AAA,"2-Aminohexanedioic acid, alpha-Aminoadipic acid; C6H11NO4"
+3-NH2-12-Me-C13,3-isoundecyl-beta-alanine; 3-(9-methyldecyl)-beta-alanine; 3-amino-12-methyl-tridecanoic acid; C14H27NO2
+11-NH2-C11,"11-aminoundecanoic acid, NC11; C11H23NO2"
+(CH3)3-Gly,"Trimethylglycine, TMG; C5H11NO2"
+"1,3-Me-LUM-COOH","1,3-dimethyllumazine-6-carboxylic acid; C9H9N4O4"
+1-ami-2-prop,1-amino-2-propanone
+1-NAL,"1-Naphthylalanine, alpha-Naphthylalanine"
+"2,5,7 TERT BU TRP","(2,5,7-tri-tert-butyl)tryptophan; 2,5,7-Tris-tert-butyl-L-tryptophan; C23H36N2O2"
+2-Abz,"2-aminobenzoic acid, Anthranilic acid; C7H7NO2"
+2-Adc,"2-Aminodecanoic acid, C10H21NO2"
+2-Ahx,"(2S)-2-Aminohex-4-enoic acid; trans -crotylated Glycine, TrcGly); C6H11NO2"
+"2F(2,6)-PHE","2,6-difluoro-phenylalanine; C9H9F2NO2"
+"2F(3,5)-PHE","3,5-Difluoro-phenylalanine; C9H9F2NO2"
+2-F-PHE,2-fluoro-phenylalanine; C9H10FNO2
+2F-Pro,"4,4-Difluoroproline; C5H7F2NO2"
+2-F-TYR,2-fluoro-tyrosine; C9H10FNO3
+2-HYP,2-hydroxy-proline; C5H9NO3
+2-Met-S-Trp,2'-methylsulfonyltryptophan
+2-NAL,2-Naphthylalanine
+2-OH-Me-SER,alpha-Hydroxymethylserine; C4H9NO4
+2-OH-Phe,"2-Hydroxyphenylalanine, o-Tyrosine; C9H11NO3"
+"2-oxo-5,5-Met-Hex","2-oxo-5,5-dimethylhexanoate"
+"3,3-Methy-Met","3,3-dimethylmethionine"
+"3,4-Me-Gln","3,4-dimethylglutamine; C7H14N2O3"
+"3,4-OH-ARG","3,4-Dihydroxyarginine; C6H14N4O4"
+"3,4-OH-Ile","(3S,4R)-3,4-dihydroxyisoleucine"
+"3,4-OH-Pro","(3R,4R)-3,4-dihydroxyproline"
+"3,5-I-Tyr","3,5-Diiodotyrosine; C9H9I2NO3"
+"3,5-OH-Phg","3,5-dihydroxyphenylglycyl; C8H9NO4"
+3-Abz,"3-aminobenzoic acid, m-Aminobenzoic acid; C7H7NO2"
+3-Cl-3-OH-Tyr,3-chloro-beta-hydroxy-tyrosine; C9H10ClNO4
+3-far-2-N-cyc-Trp,"3'-farnesyl-2',N2-cyclotryptophan"
+3F-PHE,Trifluorophenylalanine; C9H8F3NO2
+3-F-TYR,3-fluoro-tyrosine; C9H10FNO3
+3-ger-2-N-cyc-Trp,"3'-geranyl-2',N2-cyclotryptophan"
+3-Hyp,3-Hydroxyproline
+3-I-Tyr,3-Iodo-tyrosine; C9H10INO3
+3-Me-ASP,3-methyl-aspartic acid; C5H9NO4
+3-Me-D-Val,3-methyl-D-valine
+3-ME-GLU,3-methylglutamic acid;  2-amino-3-methylpentanedioic acid; C6H11NO4
+3-Me-Ile,beta-Methylisoleucine; C7H15NO2
+3-Me-Leu,beta-methylleucine; C7H15NO2
+3-Me-Phe,"Beta-methyl-Phenylalanine, 2-Amino-3-phenylbutanoic acid; C10H13NO2"
+3-Me-Pro,3-methyl-proline C6H11NO2
+3-Met-Gln,(3S)-3-methylglutamine
+3-Me-Trp,beta-Methyl-Tryptophan; 3-Methyl-Tryptophan; C12H14N2O2
+3-Me-Val,"3-Methyl-valine, Tert-Leucine, 2-Amino-3,3-dimethylbutyric acid; Tert-butylglycine, Tle; C6H13NO2"
+3-OH-ASN,3-Hydroxyasparagine; 4-Hydroxy-4-iminothreonine; C4H8N2O4
+3-OH-Asp,3-Hydroxyaspartic acid; C4H7NO5
+3-OH-GLN,3-hydroxy-glutamine; C5H10N2O4
+3-OH-His,(3S)-3-hydroxyhistidine
+3-OH-Ile,3-Hydroxy-L-Isoleucine; C6H13NO3
+3-OH-Leu,3-Hydroxy-Leucine; beta-Hydroxyleucine; C6H13NO3
+"3-OH-N1,N3-Me-His","beta-hydroxy-N1,N3-dimethyl-Histidine; C8H13N3O3"
+3-OH-PHE,beta-hydroxyphenylalanine; L-threo-3-Phenylserine; Phe-Ser; C9H11NO3
+3-OH-Trp,3-hydroxytryptophan
+3-OH-Val(Thr),3-hydroxyvaline (Thr)
+3-OH-Val(Val),3-hydroxyvaline (Val)
+3-OH-VAL,"3-Hydroxy-valine, 2-Amino-3-hydroxy-3-methylbutanoic acid; C5H11NO3"
+3-OMe-Asp,3-Methoxy-aspartic acid; C5H9NO5
+3-Phelac,3-phenyllactic acid
+3-pre-2-N-cyc-Trp,"3'-prenyl-2',N2-cyclotryptophan"
+3-Ud-DHA,Beta-ureido-dehydroalanine; C4H9N3O3
+"4,5-OH-Ile","(3R,4R)-4,5-dihydroxyisoleucine"
+"4,5-OH-Leu","(4R)-4,5-dihydroxyleucine"
+"4,5-OH-LYS","4,5-Dihydroxylysine; C6H14N2O4"
+4-2F-5-3F-NVA,4-difluoro-5-trifluoro-2-Aminopentanoic acid/Norvaline; C5H6NO2F5
+4-2F-ABU,4-difluoro-2-Aminobutyric acid; C4H7NO2F2
+4-3F-ABU,4-trifluoro-2-Aminobutyric acid;C4H6NO2F3
+4-3Fm-PHE,4-Trifluoromethyl-Phenylalanine; C10H10F3NO2
+4-Br-PHE,4-Bromino-phenylalanine; C9H10BrNO2
+4-Cl-HPro,4-chlorohomoproline; C6H10NO2Cl
+4-Cl-KYN,4-Cl-KYN 4-chloro-kynuenine; C10H11ClN2O3
+4-Cl-PHE,4-Chloro-phenylalanine; C9H10ClNO2
+4-F-ABU,4-fluoro-2-Aminobutyric acid; C4H8NO2F
+4-F-PHE,4-fluoro-phenylalanine; C9H10FNO2
+4-HYP,4-Hydroxyproline
+4-I-PHE,4-Iodino-phenylalanine; C9H10INO2
+4-Me-Pro,(4R)-methyl-proline; C6H11NO2
+4-NH2-D-PRO,gamma-(S)amino-D-proline; C5H10N2O2
+4-NH2-Pro,4-Aminoproline; C5H10N2O2
+4-N-Met-3-OH-D-Asn,(3R)-N4-methyl-3-hydroxy-D-asparagine
+4-OH-Glu,4-Hydroxy-glutamic acid; 4-Hydroxy-glutamate; gamma-Hy-Glu; C5H9NO5
+4-OH-Ile,"(3R,4S)-4-hydroxyisoleucine"
+4-OH-Phg,"4-hydroxyphenylglycyl, nTyr, Oxfenicine; C8H9NO3"
+5-Cl-TRP,5-Chloro-Tryptophan; C11H11ClN2O2
+5F-PHE,"2,3,4,5,6-Pentafluoro-phenylalanine; C9H6F5NO2"
+5-Me-Trp,5-Methyl-tryptophan; C12H14N2O2
+5-OH-LYS,5-Hydroxylysine
+5-OH-Met-Ile,5-hydroxy-3-methylproline (Ile)
+5-OH-Phe(O)S,5-hydroxy Phenylalanine thioic (thione form); C9H11NO2S
+5-OH-TRP,5-Hydroxytryptophan; C11H12N2O3
+5-OMe-Trp,5-methoxy-tryptophan; C12H14N2O3
+6-Cl-Trp,6-chloro-tryptophan; C11H11ClN2O2
+6F-LEU,"5,5,5,5',5',5'-hexafluoro-leucine; C6H7F6NO2"
+6-F-TRP,6-Fluoro-tryptophan; C11H11FN2O2
+7-DMA-TRP,7-Dimethylallyltryptophan; C7-prenylated tryptophan; C16H20N2O2
+ABU,"alpha-Aminobutyrate, alpha-aminobutyric acid, C4H9NO2"
+Ac3c,"1-amino-cyclopropane carboxylic acid, C4H7NO2"
+Ac5c,"1-amino-cyclopentane carboxylic acid, C6H11NO2"
+Ac6c,"1-aminocyclohexane carboxylic acid, ACA, Chex"
+Acm-Cys,S-Acetamidomethyl-Cysteine; C6H12N2O3S
+ACPC,"(1R,2R)-2-amino-cyclopentane carboxylic acid, C6H11NO2"
+Act-Cys,Acetyl-Cysteine; C5H9NO3S
+ACT-D-Orn,Acetyl-D-Ornithine; C7H14N2O3
+Act-Phe,N-Acetylphenylalanine; C11H13NO3
+Ada-Ala,Adamantylalanine
+AdaGly,AdamantylGlycine
+ADMArg,Asymmetric dimethylarginine; C8H18N4O2
+ADMH,"2-AMINO-3,5-DIMETHYLHEX-4-ENOIC ACID; 4,5-didehydro-3,5-dimethyl-L-norleucyl; C8H15NO2"
+ADPr-Arg,ADP-ribosylarginine
+ADPr-Glu,ADP-ribosyl glutamic acid
+ADPr-Ser,ADP-ribosylserine
+AEt-VAL,N-(2-Aminoethyl)-L-valine; N-aminoethyl-valine; C7H16N2O2
+Agb,2-amino-4-guanidinobutyric acid; C5H12N4O2
+AGL,Allylglycine; C5H9NO2
+AGP,Guanidino propionic acid; C4H9N3O2
+AHMOD,2-amino-6-hydroxy-4-methyl-8-oxodecenoic acid; NH2-OH-CH3-C10H15O3; C11H21NO4
+Ahx,6-aminohexanoic acid; epsilon-aminocaproic acid; H2N(CH2)5CO2H
+AIB,"2-Methylalanine, 2-Aminoisobutyric acid; alpha-Aminoisobutyric acid; C4H9NO2"
+Aic,"2-aminoindane-2-carboxylic acid, C10H11NO2"
+ALA(O)S,Alanine thioic (thione form); C3H7NOS
+Ala,Alanine
+Ala-d3,"Deuterated L-Alanine-3,3,3-d3; CD3CH(NH2)CO2H"
+Ala-NH2,Alanine amide
+Allo-ILE,allo-Isoleucine
+Allo-Thr,Allo-Threonine
+allys,Allysine
+alpha-thio-alpha-(OH)PHE,alpha-Thio-alpha-Hydroxyphenylalanine; C9H12NO3S
+alpha-Thio-alpha-SER,alpha-Thio-alpha-Serine; C3H7NO3S
+AMOD,2-amino-4-methyl-8-oxodecenoic acid; NH2-CH3-C10H15O3; C11H20NO3
+APC,Aminopyrrolidinecarboxylic acid; C5H10N2O2
+Arg,Arginine
+Arg-NH2,Arginine amide
+Asn(D-GlcNAc),Asn(GlcNAc-beta-D); N-acetylglucosaminylasparagine; Aspartylglucosamine; C12H21N3O8
+Asn,Asparagine
+asnacid,Deamidated asparagine
+Asn-GLC,Asparagine glycosylated
+Asn-NH2,Asparagine amide
+Asp,Aspartic Acid
+Asp-OMe,Aspartate methyl ester
+AzAla,beta-(1-azulenyl)-L-alanine; C12H12NO2
+bALA,beta-Alanine; C3H7NO2
+bASP,"beta Aspartic acid, Isoaspartic acid"
+BDZ,Benzodiazepine; C17N2O2H14
+beta-AIB,3-amino-2-methylpropionic acid; 3-Aminoisobutyric acid; C4H9NO2
+beta-BzThi-Ala,Beta-3-benzothienyl-1-Ala; 3-(3-Benzothienyl)-alanine; C11H11NO2S
+beta-Thi-D-ALA,Beta-2-Thienyl-D-Alanine; C7H9NO2S
+bhARG,Beta-Homoarginine
+bHTrp,Beta-Homo-Tryptophan; C12H14N2O2
+BIP,"4,4 Biphenylalanine; C15H15NO2"
+BisHomo-Pra,Bishomopropargylglycine; Bpg; C7H11NO2
+bLeu,Beta-Leucine
+bLYS,Beta-Lysine
+Bn-Pro,4-Benzyl-Proline; C12H15NO2
+Br-His,Bromohistidine
+Br-TRP,Bromotryptophan
+BTA,3-L-benzothienyl-Ala; C11H11NO2S
+CAM,Capreomycidine; Cyclic Arginine; C6H12N4O2
+CF3-Bpg,"3-(trifluoromethyl)bicyclo[1.1.1]pent-1-ylglycine; 3-(trifluoromethyl)-bicyclopent-[1,1,1]-1-ylglycine"
+CF3-Pro,Trifluoromethane-proline; C6H7F3NO2
+CH3-S-Asp,3-methylthioaspartic acid
+CH3-S-Pro,4-Methylthio-Proline; C6H11SNO2
+Cha,Cyclohexylalanine
+Chg,Cyclohexylglycine
+Chx-PRO,4-Cyclohexyl-Proline; C11H19NO2
+CIT,Citrulline
+Cl-Th2CA,5-CHLORO-THIOPHENE-2-CARBOXYLIC ACID; C5H3ClO2S
+Cl-TRP,6'-chlorotryptophan
+C-Man-Trp,C-linked (Man) tryptophan
+CM-Cys,"S-Carboxymethyl-cysteine, Carbocysteine; C5H9NO4S"
+Cyc-pro-o-Cys,Cyclo[(prolylserin)-O-yl] cysteinate
+Cys,Cysteine
+Cys-2S-Met,Cysteine methyl disulfide
+CYS-Bzl,S-Benzyl-L-cysteine; C10H13NO2S
+CYS-C12,Cysteine with laurylated side group
+CYS-C16,Cysteine with palmitoylated side group
+CYS-C6,S-Hexyl-Cysteine; C9H19NO2S
+Cys-NH2,Cysteine amide
+Cys-OMe,Cysteine methyl ester
+CYS-PEG2000,Cysteine PEGylated
+CYS-PEG5000,Cysteine PEGylated
+CYS-S-CH3,S-Methylcysteine; C4H9NO2S2
+CYS-S-HexNAc,Glycosylated Cysteine; S-linked N-acetylhexosamine Cysteine; C11H20N2O7S
+D-1-NAL,D-1-Naphthylalanine
+D-2-HYP,2-hydroxy-D-proline; C5H9NO3
+D-2-NAL,D-2-Naphthylalanine
+"D-3,5-OH-Phg","D-3,5-dihydroxyphenylglycyl; C8H9NO4"
+D-3-Cl-3-OH-Tyr,3-chloro-beta-hydroxy-D-tyrosine; C9H10ClNO4
+D-3-Me-Asp,3-methyl-D-aspartic acid; C5H9NO4
+D-3-Me-Trp,beta-Methyl-D-Tryptophan; 3-Methyl-D-Tryptophan; C12H14N2O2
+D-3-OH-ASN,D-3-Hydroxy-asparagine; D-4-Hydroxy-4-iminothreonine; C4H8N2O4
+D-3-OH-Asp,3-Hydroxy-D-Aspartic acid; C4H7NO5
+D-3-OH-Leu,D-3-Hydroxy-Leucine; beta-Hydroxyleucine; C6H13NO3
+D-3-OMe-Ala,3-methoxyalanine; C4H9NO3
+D-3-OMe-Tyr,D-3-methoxytyrosine; C10H13NO4
+D-3-OMe-Tyr-O-GLC,D-3-methoxytyrosine-O-rhamnopyranoside; C16H23O8
+D-3-O-TRP,D-beta-oxo-Tryptophan; C11H10N2O3
+D-4-Cl-PHE,4-Chloro-D-phenylalanine; C9H10ClNO2
+D-4-F-PHE,D-4-fluoro-phenylalanine; C9H10FNO2
+D-4-HYP,D-4-Hydroxyproline
+D-4-OH-Phg,"D-4-hydroxyphenylglycyl, nTyr, Oxfenicine; C8H9NO3"
+D-4-OH-Piz,D-4-hydroxy piperazic acid; C5H10N2O3
+D-4-OH-VAL,D-4-hydroxyvaline
+D-4-OH-VAL-Ac,4 Hydroxy D-Valine acetate; C7H13NO4
+D-4-O-Piz,D-4-oxo-piperazic acid; C5H8N2O3
+DAA,"(Z)-2,3-diaminoacrylic acid; C3H6N2O2"
+DAB(Ac),Acetylated Diaminobutyrate; C6H13N2O3
+Dab(betaOH),"alpha,gamma-diamino-beta-hydroxybutyric acid; 2,4-diamino-3-hydroxybutyric acid; 2,4-NH2-3-OH-C4; C4H10N2O3"
+Dab(betaOH)-C10,"alpha,gamma-diamino-beta-hydroxybutyric acid with decanoylated side group; C14H30N2O4"
+Dab(betaOH)-C12,"alpha,gamma-diamino-beta-hydroxybutyric acid with dodecanoylated side group; C16H32N2O4"
+Dab(betaOH)-C12_1,"alpha,gamma-diamino-beta-hydroxybutyric acid with 3-dodecenoylated side group; C16H30N2O4"
+Dab(betaOH)-C14_1,"alpha,gamma-diamino-beta-hydroxybutyric acid with 7-tetradecenoylated side group; C18H34N2O4"
+Dab(Cys),Cysteinylated Diaminobutyrate; C7H15N3O4S
+Dab(Thr),Threonyldiaminobutyric acid (TDA); C8H17N3O4
+DAB,Diaminobutyrate; C4H10N2O2
+DAB-C10,Diaminobutyrate with decanoylated side group
+DAB-C12,Diaminobutyrate with laurylated side group
+DAB-C14,Diaminobutyrate with myristoylated side group
+DAB-C16,Diaminobutyrate with palmitoylated side group
+DAB-C4,Diaminobutyrate with Butyrylated side group
+DAB-C6,Diaminobutyrate with Hexanoylated side group
+DAB-C8,Diaminobutyrate with Octanoylated side group
+D-ABU,D alpha-Aminobutyrate
+D-AGL,D-Allylglycine; C5H9NO2
+D-AIB,"D-2-Methylalanine, D-2-Aminoisobutyric acid, D-alpha-Aminoisobutyric acid; C4H9NO2"
+D-Ala,D-Alanine
+D-Allo-ILE,D allo-Isoleucine
+D-Allo-Thr,D-Allo-Threonine
+DAP(Ac),"2-acetamido-3-amino-propionic acid; C5H10N2O3, Dpr(Ac)"
+DAP,"Diaminopropionic acid, Dpr"
+DAP-C10,Diaminopropionic acid with decanoylated side group
+DAP-C12,Diaminopropionic acid with laurylated side group
+DAP-C14,Diaminopropionic acid with myristoylated side group
+DAP-C16,Diaminopropionic acid with palmitoylated side group
+D-Arg,D-Arginine
+D-Asn,D-Asparagine
+D-Asp,D-Aspartic Acid
+D-bALA,D-beta-Alanine; C3H7NO2
+D-BIP,"D-4,4-Biphenylalanine; C15H15NO2"
+dc Delta DOPA,"decarboxy-(E)-alpha,beta-dehydro-3,4-dihydroxyphenylalanine"
+D-CF3-Bpg,"D-3-(trifluoromethyl)-bicyclopent-[1,1,1]-1-ylglycine"
+D-Cys,D-Cysteine
+D-Dab(Thr),Threonyl-D-diaminobutyric acid (TDA); C8H17N3O4
+D-DAB,D-Diaminobutyrate; C4H10N2O2
+D-DAP,"D-Diaminopropionic acid, D-Dpr"
+D-DIP,"D-3,3-Diphenylalanine"
+Decar-Thr,Decarboxylated threonine
+D-End,D-Enduracididine; cyclic arginine; C6H12N4O2
+DEtGly,"Diethylglycine, (C2H5)2NCH2COOH"
+D-FLG,D-Fluorenylglycine
+D-Gln,D-Glutamine
+D-Glu,D-Glutamic Acid
+D-Gly,D-Glycine
+D-Gly-C8,D-Octyl-Glycine; C10H21NO2
+DHA,"Didehydroalanine, (alpha)-(beta)-di-dehydroalanine, 2,3-didehydroalanine, C3H5NO2"
+DHArg,"2,3-dehydro-Arginine; 2,3-didehydro-arginine; C6H12N4O2"
+DHB,"2,3-didehydrobutyrine,  didehydroaminobutyric acid; Abu(2,3-dehydro); (Z)-dehydrobutyrine; Aba; C4H7NO2"
+D-His,D-Histidine
+DHLeu,Dehydro-Leucine
+D-HLeu,D-Homoleucine; C7H15NO2
+DHLys,"4,5-Dehydrolysine; C6H12N2O2"
+DHPhe,"alpha,beta-didehydrophenylalanine"
+D-HPhe,D-Homophenylalanine
+D-HSer,D-Homoserine; C4H9NO3
+DHTrp,"alpha,beta-Didehydrotryptophan; C11H10N2O2"
+DHVal,Dehydro-Valine
+D-IGln,D Isoglutamine; Glu-NH2; C5H10N2O3
+D-Ile,D-Isoleucine
+diMet-Ala,"N,N-dimethylalanine"
+DIP,"3,3 Diphenylalanine; C15H15NO2"
+Di-P-Tyr,Di-Phosphotyrosine; C9H13NO9P2
+DIT,Diiodotyrosine; C9H9I2NO3
+D-Iva,"Isovaline, 2-Amino-2-methylbutanoic acid; C5H11NO2"
+D-Lac,D-lactate
+D-Leu,D-Leucine
+D-Lys(N3),D-Azidolysine; C6H13N5O2
+D-Lys,D-Lysine
+D-LYS-C10,D-Lysine with decanoylated side group
+D-LYS-C12,D-Lysine with laurylated side group
+D-LYS-C14,D-Lysine with myristoylated side group
+D-LYS-C16,D-Lysine with palmitoylated side group
+D-LYS-C4,D-Lysine with Butyrylated side group
+D-LYS-C6,D-Lysine with 2-hexanoylated side group
+D-LYS-C8,D-Lysine with Octanoylated side group
+D-LYS-Me-C5,D-Lysine with 4-methylpentanoylated side group
+DMArg,"N2,N2-dimethylarginine; C8H18N4O2"
+D-Me-Ala,D-N-methylalanine
+D-Me-Asn,D-N-Methyl-asparagine; C5H10N2O3
+D-Me-Leu,D-N-methylleucine; C7H15NO2
+D-Me-Phe,D-N-methylphenylalanine
+D-Me-Ser,D-N-methylserine; C4H9NO3
+D-Met,D-Methionine
+D-Me-Trp,D-N-Methyltryptophan; C12H14N2O2
+D-Me-TYR,D-N-methyltyrosine; C10H13NO3
+Dmp,"N2,N2-dimethyl-1,2-propanediamine"
+D-NLE,D Norleucine
+D-NVA,D-Norvaline; C5H11NO2
+D-OMe-Glu,D-5-Methoxy-Glutamic acid; D-delta-OMe-Glu
+DOPA,"3,4-dihydroxyphenylalanine; 3-hydroxy-tyrosine; 3-OH-Tyr; C9H11NO4"
+D-ORN,D Ornithine
+D-Pen,D-Penicillamine; C5H11NO2S
+Dpg,Dipropylglycine; C8H17NO2
+D-PHE(4-OMe),4-Methoxy-D-phenylalanine; D-O-Methyltyrosine; C10H13NO3
+D-Phe,D-Phenylalanine
+D-Phg,D-Phenylglycine; C8H9NO2
+D-PhSar,D-2-phenylsarcosine; C9H11NO2
+D-Pip,D-Pipecolic acid; C6H11NO2
+D-Piz,D-Piperazic acid; C5H10N2O2
+D-Pra,D-Propargylglycine; C5H7NO2
+D-Pro,D-Proline
+D-PYA,D Pyroglutamic acid
+D-Ser(Cys),D-serine (Cys)
+D-Ser(Ser),D-serine (Ser)
+D-Ser,D-Serine
+D-SER-O-Me-CIN,O-4-Methyl-Cinnamic acid-D-Serine; C13H16O4N
+D-SER-O-OMe-CIN,O-4-Methoxy-Cinnamic acid-D-Serine; C13H16O5N
+D-Thr,D-Threonine
+D-Thr-GLC,Threonine D glycosylated
+D-TIC,D-Tetrahydroisoquinoline-3-carboxylic acid
+D-Trp,D-Tryptophan
+D-Tyr,D-Tyrosine
+D-TYR-Bzl,O-Benzyl-D-Tyrosine; C16H17NO3
+D-Val,D-Valine
+D-Van-Glu-Phg,(2-[alpha-4-L-epi-vancosaminyl]-beta-1-D-glucosyl)-D-phenylglycine; C19H26N2O10
+End,Enduracididine; cyclic arginine; C6H12N4O2
+Epa,2-amino-3-ethylpentanoic acid; C7H15NO2
+Eps-LYS,Epsilon Lysine
+Er-Pre-TRP,N-dimethyl-oxiranyl-ethyl-tryptophan; Epoxidized reversely prenylated Trp; C16H20N2O3
+Et-Cys,Ethyl-Cysteine; C5H11NO2S
+Et-GLU,Ethyl-Glutamate
+fGly,N-formylglycine
+FLG,Fluorenylglycine
+fMet,N-formylmethionine
+F-Pro,4-Fluoroproline;  C5H8FNO2
+GABA,Gamma-aminobutyric acid; C4H9NO2
+Gln,Glutamine
+Gln-NH2,Glutamine amide
+Glu(Aad),5-glutamyl 2-aminoadipic acid
+Glu(Lys),5-glutamyl N2-lysine
+Glu(Orn),5-glutamyl N2-ornithine
+Glu,Glutamic Acid
+Glu-COOH,4-carboxyglutamate
+Glu-Glu,5-glutamyl glutamate
+Glu-OMe,Glutamate methyl ester (Glu)
+Glu-thio-Cys,S-glutathionyl cysteine
+Gly,Glycine
+Gly-AMP,Glycyl adenylate
+Gly-C8,Octyl-Glycine; C10H21NO2
+Gly-NH2,Glycine amide
+GPI-Asn,GPI-anchor amidated asparagine
+GPI-Asp,GPI-anchor amidated aspartate
+GPI-Gly,GPI-anchor amidated glycine
+GPI-Ser,GPI-anchor amidated serine
+HARG,Homoarginine; C7H16N4O2
+HCha,Homocyclohexylalanine; C10H18NO2
+HCys,Homocysteine; C4H9NO2S
+HEtGly,N-(Hydroxyethyl)glycine; C4H9NO3
+Hex-Hyp,4-Hexyloxyproline; C11H20NO3
+His,Histidine
+His[(CH2)3C6H5]2,"His(chx), Dicyclohexylsubstituted Histidine; N,N-bis-phenylpropyl-histidine; C6H6N3O-[(CH2)3C6H5]2"
+His[(CH2)7C6H5],N-phenylheptyl-histidine; C6H6N3O-(CH2)7C6H5
+His[(CH2)7C6H5]2,"N,N-bis-phenylheptyl-histidine; C6H6N3O-[(CH2)7C6H5]2"
+His-N-COOH,Blocked carboxyl end (His)
+His-NH2,Histidine amide
+HLeu,Homoleucine; C7H15NO2
+HPhe,Homophenylalanine
+HPro,Homoproline; C6H11NO2
+HSer,Homoserine; C4H9NO3
+HTrp,Homo-Tryptophan; C12H14N2O2
+Hypu,Hypusine
+I3CA,"Indole-3-carboxylic acid, 3-Indoleformic acid, 3-Carboxyindole; C9H7NO2"
+Iaa,4-imidazole acetic acid; C5H6N2O2
+IAA-Cys,Iodoacetamide-Cysteine; IC5H9O3N2S
+Iac,"4-imidazole acrylic acid, Urocanic acid; C6H6N2O2"
+IAsp,Aspartic acid 1-amide
+IAsp-3-aminoprop-5-adepho,Aspartic acid 1-[(3-aminopropyl)(5'-adenosyl)phosphono]amide
+IGlu,Glutamic acid 1-amide
+Ile,Isoleucine
+Ile-NH2,Isoleucine amide
+iPr-D-Orn,Isopropyl-D-Ornithine; C8H18N2O2
+Iva,"Isovaline, 2-Amino-2-methylbutanoic acid; C5H11NO2"
+KYN,Kynurenine; (S)-2-Amino-4-(2-aminophenyl)-4-oxobutanoic acid; 3-Anthraniloyl-L-alanine; C10H12N2O3
+Leu(O)S,Leucine thioic (thione form); C6H13NOS
+Leu,Leucine
+LEU-Boro,Leucine Boronic Acid
+Leu-NH2,Leucine amide
+LEUol,Leucinol; C6H15NO
+Lys(Biotin),N6-biotinyllysine
+LYS-(CH3)3,"Trimethyl-lysine, epsilon-trimethyl-lysine; C9H21N2O2"
+Lys(N3),Azidolysine; C6H13N5O2
+Lys,Lysine
+LYS-ACT,Lysine with acetylated side group
+LYS-Ahx,Lysine with Aminohexanoic acid (Ahx) side group
+LYS-BrC6,Lysine with 6-bromo hexanoic acid (BrAhx) side group
+LYS-C10,Lysine with decanoylated side group
+Lys-C11,Lysine with Undecanoylated side group
+LYS-C12,Lysine with laurylated side group
+LYS-C12-OH,Lysine with hydroxylaurylated side group
+LYS-C14,Lysine with myristoylated side group
+LYS-C16,Lysine with palmitoylated side group
+LYS-C18,Lysine with oleoylated side group
+LYS-C4,Lysine with Butyrylated side group
+LYS-C5,Lysine with pentanoylated side group
+LYS-C6,Lysine with hexanoylated side group
+LYS-C7,Lysine with heptanoylated side group
+LYS-C8,Lysine with Octanoylated side group
+Lys-C9,Lysine with nonanoylated side group
+LYS-Me-C5,Lysine with 4-methylpentanoylated side group
+LYS-Me-C6,Lysine with 2-methylhexanoylated side group
+LYS-Me-C8,Lysine with 4-methyloctanoylated side group
+Lys-NH2,Lysine amide
+LYS-NH2-C11,Lysine with 11-aminoundecanoic acid side group
+LYS-NH2-C5,"Lysine with 5-Aminopentanoic acid (5-Aminovaleric acid, 5-Ava) side group"
+Me-3-OH-Val,N-methyl-3-hydroxy valine; C6H13NO3
+Me-4-OH-PHG,N-Methyl-4-hydroxyphenylglycyl; C8H9NO3
+Me-Ala,N-methylalanine
+Me-Allo-ILE,N-methyl-allo-isoleucine
+Me-ARG,N-Methyl-Arginine; C7H16N4O2
+Me-Asn,N-Methyl-asparagine; C5H10N2O3
+Me-CYS,N-Methylcysteine; C4H9NO2S
+Me-Ile,N-methylisoleucine; C7H15NO2
+Me-Leu,N-methylleucine; C7H15NO2
+Me-LYS,N-Methyl-lysine; C7H16N2O2
+Me-OMe-Trp,N-methyl-4-methoxytryptophan
+Me-PENT-GLY,Methyl-pentenylglycine; (CH3)C7H11NO2
+Me-Phe,N-Methylphenylalanine
+Me-PRO,N-Methyl-Proline; C6H11NO2
+Me-Ser,N-methylserine; C4H9NO3
+Met(O)S,Methionine thioic (thione form); C5H11NOS2
+Met,Methionine
+MET-Boro,Methionine Boronic Acid
+Met-Cyc-prop-gly,Methylcyclopropylglycine
+Me-Thr,N-Methyl-Threonine; C5H11NO3
+Met-NH2,Methionine amide
+MET-O2,Methionine sulfone; L-2-Amino-4-(methylsulfonyl)butanoic acid; C5H11NO4S
+MET-OXD(O)S,Methionine sulfoxide thioic (thione form); C5H11NO2S2
+MET-OXD,Methionine sulfoxide; 2-Amino-4-(methylsulfinyl)butanoic acid; C5H11NO3S
+Me-Trp,N-Methyltryptophan; C12H14N2O2
+Me-TYR,N-methyltyrosine; C10H13NO3
+Me-Val,N-methylvaline
+MIM,"Mimosine, 2-amino-3-(3-hydroxy-4-oxopyridin-1-yl)propanoic acid; C8H10N2O4"
+MOR-D-Orn,Morpholine-D-Ornithine; C9H19N3O3
+mPEG-2000-Mal-CYS,Methoxy polyethylene glycol maleimide cysteine
+Myr-Gly,N-myristoyl glycine
+N(5)-OH-ARG,N(5)-Hydroxy-L-arginine; C6H14N4O3
+"N,2-Me-LEU","N,2-Dimethyl-leucine; C8H17NO2"
+"N,4-Me-Glu","N,4-dimethylglutamic acid; C7H13NO4"
+"N,N,N-Me-D-Orn","N,N,N Trimethyl-D-Ornithine; C8H19N2O2"
+"N,N-Me-ALA","N,N-dimethyl alanine; C5H11NO2"
+"N,N-Me-D-Orn","N,N Dimethyl-D-Ornithine; C7H16N2O2"
+"N,N-Me-ILE","N,N-dimethyl isoleucine"
+"N,N-Me-Lys","N,N Dimethyllysine; C8H20N2O2"
+"N,N-Me-Phe",N-dimethyl-phenylalanine; C11H15NO2
+"N,N-Me-Ser","N,N-dimethylserine; C5H11NO3"
+"N,N-Me-VAL","N,N-dimethylvaline"
+"N1,N2-Me-ORN","N1,N2-Dimethyl-Ornithine; C7H16N2O2"
+"N1,N3-Me-His","N1,N3-dimethylhistidine; C8H14N3O2"
+N-12-OH-Cys,N-[(12R)-12-hydroxymyristoyl]cysteine
+N-12-OXO-Cys,N-(12-oxomyristoyl)cysteine
+N1-NMe-Gly,N-(1-Naphthylmethyl)glycine; C13H13NO2
+N2H3-Gly,Glycine hydrazide; C2H7N3O
+N-2-OH-ISO-Lys,N6-(2-hydroxyisobutyryl)lysine
+N4-MeBn-Gly,N-(4-methylbenzyl)glycine; C10H13NO2
+N5-Ac-N5-OH-ORN,delta-N-Acetyl-delta-N-hydroxy-L-ornithine; C7H14N2O4
+"N-Ac,Met-Lys",N6-acetyl-N6-methyllysine
+N-Ac-Ala,N-acetylalanine
+N-Ac-Arg,N2-acetylarginine
+N-Ac-Asp,N-acetylaspartate
+N-Ac-Met,N-acetylmethionine
+N-Ac-Pro,N-acetylproline
+N-Ac-Ser,N-acetylserine
+N-Ac-Thr,N-acetylthreonine
+N-Ac-Tyr,N-acetyltyrosine
+Nae,N-(2-aminoethyl)-glycine; C4H10N2O2
+Nai,N-(5-indene)-glycine; C12H15NO2
+NArg,N-(3-guanidinopropyl)glycine; C6H14N4O2
+N-beta-OH-Lys,N6-(beta-hydroxybutyryl)lysine
+NBu-Gly,N-Butylglycine; C6H13NO2
+N-Cort-Lys,N6-crotonyllysine
+Ndpe,"N-(2,2-diphenylethyl)-glycine; C16H17NO2"
+NF-KYN,N-formyl-kynurenine; C11H12N2O4
+N-Form-Lys,N6-formyllysine
+N-Gluta-Lys,N6-glutaryllysine
+NH2-C11,(S)-2-aminoundecanoic acid; NH2-(CH2)10-COOH
+NIle,N-(1-methylpropyl)-glycine; C6H13NO2
+N-Lact-Lys,N6-lactoyllysine
+NLE,Norleucine; 2-aminohexanoic acid; C6H13NO2
+NLeu,N-isobutyl-glycine; C6H13NO2
+N-lipo-Lys,N6-lipoyllysine
+NLYS,N-(4-aminobutyl)-glycine; C6H14N2O2
+N-Lys-Glc,N-linked (Glc) (glycation) lysine
+N-Mal-Lys,N6-malonyllysine
+"N-Me-4,5-OMe-Leu","N-methyl-4,5-methoxy-leucine; C8H17NO4"
+N-Me-5-OH-Leu,N-methyl-5-hydroxy-leucine; C7H15NO3
+N-Me-5-O-Leu,N-methyl-5-oxo-leucine; C7H13NO3
+N-Met-Gln,N5-methylglutamine
+nMetLys,N6-methyllysine
+NNar,N-(3-guanidinoethyl)glycine; C5H12N4O2
+N-O-N-Ala,N-carbamoylalanine
+NOR,Nitroarginine; C6H13N5O4
+N-Pal-Cys,N-palmitoyl cysteine
+N-Pal-Lys,N6-palmitoyl lysine
+Npm,"N-(phenylmethyl)-glycine, N-Benzylglycine; C9H11NO2"
+N-pyr-2-imi-Cys,N-pyruvate 2-iminyl-cysteine
+N-Pyr-Pho-Lys,N6-(pyridoxal phosphate)lysine
+Nspe,N-(S)-(phenylethyl)glycine; Npe; C10H13NO2
+N-Ste-Lys,N6-stearoyl lysine
+N-Suc-Lys,N6-succinyllysine
+Ntridec,N-tridecylglycine; C15H31NO2
+NTrp,N-(2-indolethyl)-glycine; C11H12N2O2
+N-TYR,Nitrotyrosine; C9H10N2O5
+NVA,Norvaline; C5H11NO2
+NVAL,N-isopropylglycine; C5H11NO2
+O-AMP-Tyr,O-AMP-tyrosine
+O-Ara-OH-Pro,O-linked (Ara...) hydroxyproline
+OBU,"OBU 2-oxobutanoic acid, 2-ketobutyric acid, 2-oxobutyric acid; C4H6O3"
+O-di-AMP-Tyr,O-di-AMP-tyrosine
+O-EA-4-OH-Phg,O-Ethylamine-4-hydroxyphenylglycyl; C10H14N2O3
+O-EA-Tyr,O-Ethylamine-Tyrosine; C11H16N2O3
+O-Fuc-Thr,O-linked (Fuc) threonine
+O-GalNAc-OH-Pro,O-linked (Gal...) hydroxyproline
+OH-2-Abz,5-hydroxyanthranilic acid; 5-hydroxyaminobenzoic acid; 5-OHAA; C7H7NO3
+O-HexNAc-Ser,O-linked (HexNAc...) serine
+O-HexNAc-Thr,O-linked (HexNAc...) threonine
+O-Hex-Thr,O-linked (Hex) threonine
+OH-GLY,"N-Hydroxyglycine; 2-(hydroxyamino)acetic acid, 2-amino-N-hydroxyacetamide; C2H5NO3"
+OH-Ile,N-Hydroxy-L-Isoleucine; C6H13NO3
+OH-Pre-Trp,"2,3-dihydroxy-1,1-dimethylpropyl-tryptophan; Prenylated Trp; C16H22N2O4"
+OH-VAL,N-hydroxy-valine; C5H11NO3
+Oic,Octahydroindolecarboxylic acid
+OLeu,2-hydroxy-4-methylpentanoic acid; 2-hydroxyisocaproic acid; 2-hydroxy-4-methyl-Valeric acid; Leucic acid; 2-OH-4-Me-C5; C6H12O3
+O-Man-Ser,O-linked (Man...) serine
+O-Man-Thr,O-linked (Man) threonine
+omega-met-Arg,Omega-N-methylarginine
+OMe-Glu,5-Methoxy-Glutamic acid; delta-OMe-Glu
+O-Me-Thr,O-Methyl-Threonine; C5H11NO3
+OMe-Trp,N-methoxytryptophan; C12H14N2O3
+O-Me-Tyr,O-Methyltyrosine; C10H13NO3
+O-Pal-Ser,O-palmitoyl serine
+O-Pal-Thr,O-palmitoyl threonine
+O-Pan-4'-PS,O-(pantetheine 4'-phosphoryl)serine; C14H28N3O9PS
+ORN,"Ornithine, C5H12N2O2"
+ORN-NH2-C5,Ornithine with aminopentanoylated side group
+ORN-NH2-C7,Ornithine with aminoheptanoylated side group
+OVal,N-oxa-L-valyl; Hiv; Hydroxyisovaleric acid; Hydroxy-3-methylbutyric acid; C5H10O3
+O-Xyl-Cho-S-Ser,O-linked (Xyl...) (chondroitin sulfate) serine
+Pen,Penicillamine; C5H11NO2S
+PFPh,Pentafluorophenyl
+PHE(4-OMe),4-Methoxy-phenylalanine; O-Methyltyrosine; C10H13NO3
+PHE(NH2),4-Amino-phenylalanine; C9H12N2O2
+PHE(NH2-Bzl),4-Aminobenzoyl)phenylalanine; C16H16N2O3
+PHE(NO2),4-nitrophenylalanine; C9H10N2O4
+Phe,Phenylalanine
+Phe-NH2,Phenylalanine amide
+PHE-NH2-C5,Phenylalanine with aminopentanoylated side group
+PHEol,Phenylalaninol; C9H13NO
+Phg,Phenylglycine; (S)-2-Amino-2-phenylacetic acid; C8H9NO2
+PhO-Pro,4-Phenoxy-Proline; C11H13NO3
+Phos-leth-NH2-Gly,Phosphatidylethanolamine amidated glycine
+Ph-Pro,4-Phenyl-Proline; C11H13NO2
+PhSar,2-phenylsarcosine; C9H11NO2
+Ph-TRP,2-Phenyltryptophan; C17H16N2O2
+Pip,Pipecolic acid; C6H11NO2
+Piz,Piperazic acid; C5H10N2O2
+PolyADPr-Glu,PolyADP-ribosyl glutamic acid
+PPCys,Phosphocysteine
+PPHis,Phosphohistidine
+Pra,Propargylglycine; C5H7NO2
+Pre-TRP,N-dimethyl-allyl-tryptophan; Prenylated Trp; C16H20N2O2
+Pro,Proline
+Pro-NH2,Proline amide
+Pros-Met-His,Pros-methylhistidine
+P-Ser,Phosphoserine
+PSer-PRPP,O-(phosphoribosyl dephospho-coenzyme A)serine
+pThr,Phosphothreonine
+P-Tyr,Phosphotyrosine
+PYA,"Pyroglutamic acid, Pyrrolidonecarboxylic Acid, 5-oxoproline, C5H7NO3"
+PYR-Ser,Pyruvic acid (Ser)
+R-ALA-7-oct,(R)- 2-(7'-octenyl) alanine; R-2-(7'-octenyl) alanine
+S-ALA-4-pen,(s)-2-(4-pentenyl)alanine; S-2-(4'-pentenyl) alanine
+Sar,N-methylglycine; Sarcosine; NAla; C3H7NO2
+S-di-Cyl-Cys,S-diacylglycerol cysteine
+SDMArg,Symmetric dimethylarginine; C8H18N4O2
+Se-Cys,Selenocysteine; C3H7NO2Se
+Ser,Serine
+Ser-GLC,Serine glycosylated
+Ser-NH2,Serine amide
+SER-O-BZY,O-benzyl-serine; C10H13NO3
+SER-O-GlcNAc,Glycosylated Serine; beta-O-linked N-acetylglucosamine Serine; C11H20O8
+SER-O-Me-CIN,O-4-Methyl-Cinnamic acid-Serine; C13H16O4N
+Ser-siderophore,Serine microcin E492 siderophore ester
+S-Farn-Cys,S-farnesyl cysteine
+S-Gal-Cys,S-linked (Gal...) cysteine
+S-Ger-Cys,S-geranylgeranyl cysteine
+S-Glc-Cys,S-linked (Glc...) cysteine
+S-Gly,1-thioglycine
+S-Met-Cys,S-methylcysteine
+S-N-Cys,S-nitrosocysteine
+S-OH-Farn-Cys,S-12-hydroxyfarnesyl cysteine
+S-Pal-Cys,S-palmitoyl cysteine
+S-Sel-Cys,S-selanylcysteine
+S-TERT BU CYS,"S-tert-Butylmercapto-cysteine, CYS(TBUTHIO), CYS(STBU); C7H15NO2S2"
+Succ-N-Trp,N2-succinyltryptophan
+Suc-Lys,N-Succinyl Lysine; C10H18N2O5
+Tel-PPHis,Tele-phosphohistidine
+TERT BU ALA,Tertbutylalanine
+TERT BU CYS,Tertbutylcysteine; CYS(TBU); C7H15NO2S
+TERT BU PHE,4-tert-Butyl-L-phenylalanine; C13H19NO2
+TERT BU SER,O-Tert-Butyl-L-Serine; C7H15NO3
+Thi-ALA,"3-(2-Thienyl)-Alanine, Beta-(2-THIENYL)-ALANINE; C7H9NO2S"
+Thr,Threonine
+THR-Cl,4-Chlorothreonine; C4H8ClNO3
+Thr-GLC,Threonine glycosylated
+Thr-NH2,Threonine amide
+THZ-Ala,3-(4-Thiazolyl)-L-alanine; C6H8N2O2S
+Tic,Tetrahydroisoquinolinecarboxylic acid
+TOAC,"2,2,6,6-tetramethylpiperidine-1-oxyl-4-amino-4-carboxylic acid"
+tri-OH-Leu,"4,5,5'-trihydroxyleucine"
+Trp,Tryptophan
+Trp-NH2,Tryptophan amide
+TRPol,Tryptophanol; C11H14N2O
+Trp-quin,Tryptophylquinone
+Tyr,Tyrosine
+TYR-Bzl,O-Benzyl-L-tyrosine; C16H17NO3
+Tyr-NH2,Tyrosine amide
+TYR-O-GLC,TYR-O-6-deoxygulopyranosyl-rhamnopyranose; C21H31NO11
+Val(O)S,Valine thioic (thione form); C5H11NOS
+Val,Valine
+Val-NH2,Valine amide
+Vol,Valinol; 2-Amino-3-methyl-1-butanol; C5H13NO
+Y-SO3H,"Tyrosine sulfation, Sulfotyrosine"
+4-Appp,4-aspartylphosphate
+O-UMP-Tyr,O-UMP-tyrosine
+Tpq,"2',4',5'-topaquinone"
+Gly-rad,Glycine radical
+N-Carb-Lys,N6-carboxylysine
+Ppds-N-Gly,Phosphatidylserine amidated glycine

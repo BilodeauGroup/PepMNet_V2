@@ -14,19 +14,19 @@ if not files:
     print("No hay archivos para commitear.")
     exit()
 
-batch_size = 2
+batch_size = 10
 num_batches = math.ceil(len(files) / batch_size)
 
 print(f"Total archivos: {len(files)}")
 print(f"Haciendo commits + pushes en {num_batches} batches...\n")
-i=101
+
 for i in range(len(files)):
     batch_files = files[i*batch_size:(i+1)*batch_size]
 
     # FIX: quitar comillas — importante
     run("git add " + " ".join(batch_files))
 
-    part_number = i + 1
+    part_number = 101 + i + 1
     commit_msg = f"adding results part {part_number}"
     run(f'git commit -m "{commit_msg}"')
 

@@ -3,6 +3,7 @@
 *.pth
 *.pyc
 weigths/*
-data/*
 *.zip
-results/AMP/0*/
+
+
+

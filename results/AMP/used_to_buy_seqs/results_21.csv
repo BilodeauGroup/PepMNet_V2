@@ -1,0 +1,64 @@
+Metric,Value
+node_features,21.0
+edge_features,16.0
+initial_dim_gcn,21.0
+edge_dim_feature,16.0
+hidden_dim_nn_1,20.0
+hidden_dim_nn_2,20.0
+hidden_dim_gat_0,50.0
+hidden_dim_fcn_1,100.0
+hidden_dim_fcn_2,20.0
+hidden_dim_fcn_3,10.0
+batch_size,20.0
+learning_rate,0.001
+weight_decay,0.001
+number_of_epochs,300.0
+time_preprocessing,0.0152
+time_fold_training,119.0757
+total_time,5.6738
+Training MIC Accuracy,0.8403
+Training MIC Avg Precision,0.82
+Training MIC Avg Recall,0.8606
+Training MIC Avg F1 Score,0.8315
+Training MIC Worse Precision,0.6944
+Training MIC Worse Recall,0.9615
+Training MIC Worse F1 Score,0.8065
+Training MIC Same Precision,0.8
+Training MIC Same Recall,0.7843
+Training MIC Same F1 Score,0.7921
+Training MIC Better Precision,0.9655
+Training MIC Better Recall,0.8358
+Training MIC Better F1 Score,0.896
+Validation MIC Accuracy,0.5517
+Validation MIC Avg Precision,0.5542
+Validation MIC Avg Recall,0.5883
+Validation MIC Avg F1 Score,0.537
+Validation MIC Worse Precision,0.5
+Validation MIC Worse Recall,0.8
+Validation MIC Worse F1 Score,0.6154
+Validation MIC Same Precision,0.5625
+Validation MIC Same Recall,0.6923
+Validation MIC Same F1 Score,0.6207
+Validation MIC Better Precision,0.6
+Validation MIC Better Recall,0.2727
+Validation MIC Better F1 Score,0.375
+Training Alamar Accuracy,0.9784
+Training Alamar Avg Precision,0.975
+Training Alamar Avg Recall,0.9788
+Training Alamar Avg F1 Score,0.9769
+Training Alamar NonAMP Precision,0.9615
+Training Alamar NonAMP Recall,0.9804
+Training Alamar NonAMP F1 Score,0.9709
+Training Alamar AMP Precision,0.9885
+Training Alamar AMP Recall,0.9773
+Training Alamar AMP F1 Score,0.9829
+Validation Alamar Accuracy,0.6923
+Validation Alamar Avg Precision,0.6868
+Validation Alamar Avg Recall,0.7305
+Validation Alamar Avg F1 Score,0.675
+Validation Alamar NonAMP Precision,0.4737
+Validation Alamar NonAMP Recall,0.8182
+Validation Alamar NonAMP F1 Score,0.6
+Validation Alamar AMP Precision,0.9
+Validation Alamar AMP Recall,0.6429
+Validation Alamar AMP F1 Score,0.75

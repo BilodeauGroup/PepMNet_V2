@@ -3,6 +3,7 @@
 *.pth
 *.pyc
 weigths/*
+results_algorithm/v1/*
 *.zip
 
 

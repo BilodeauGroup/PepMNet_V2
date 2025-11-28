@@ -20,6 +20,12 @@ device = device_information.device # Assign device (GPU or CPU)
 batch_size = 100
 threshold = 0.5
 has_targets = True  # Set to True if test set has labels (targets). Otherwise, None.
+append_latent = True
+#data/AMP/AmpHGT/training_p_21865_n_39854_notation_ok.csv
+#data/AMP/AmpHGT/testing_clean_no_duplicates.csv
+dataset_path = 'data/AMP/AmpHGT/cpp_training_p_21865_n_39854_notation_ok.csv'
+output_name = 'cpp_training_p_21865_n_39854_notation_ok_processed'
+
 
 # Load/Processing the dataset using GeoDataset_1, specifying the file paths independent test dataset
 # raw_name: Path to the CSV file containing the data
@@ -27,10 +33,12 @@ has_targets = True  # Set to True if test set has labels (targets). Otherwise, N
 # index_y: The column index for the target property (AMP classification, 1 or 0)
 # has_targets: True (Label) , None (Non Labels)
 
+
+
 indep_testing_dataset = GeoDataset_1(
-                                    raw_name='data/AMP/Med_school/test_2.csv',
+                                    raw_name=dataset_path,
                                     root='',
-                                    index_x=3,
+                                    index_x=0,
                                     index_y=-1,
                                     has_targets=has_targets
                                     )
@@ -49,10 +57,10 @@ initial_dim_gcn = indep_testing_dataset.num_features
 edge_dim_feature = indep_testing_dataset.num_edge_features
 
 hidden_dim_nn_1 = 20
-hidden_dim_nn_2 = 10
+hidden_dim_nn_2 = 20
 hidden_dim_gat_0 = 50
-hidden_dim_fcn_1 = 200
-hidden_dim_fcn_2 = 100
+hidden_dim_fcn_1 = 100
+hidden_dim_fcn_2 = 20
 hidden_dim_fcn_3 = 10
 dropout = 0
 
@@ -73,6 +81,7 @@ model = amp_pepmnet(
 sequences = []
 targets = []
 all_scores = []
+folds_latent_vectors = []
 
 # Perform predictions using five different models (folds)
 #TODO 
@@ -80,17 +89,18 @@ folds = [1, 2, 3, 4, 5]
 
 for fold in folds:
     # Load the weights for the corresponding fold
-    weights_file = f"weights/AMP/015/best_model_weights_{fold}.pth"
+    weights_file = f"weights/AMP/CPP_000_AmpHGT_original_training_testing_70_batch_100_epochs/best_model_weights_fold_{fold}.pth"
     
     if has_targets:
         # Predict using the loaded model
-        test_sequences, test_target, test_logits, test_pred_csv, test_scores = amp_predict_test(
+        test_sequences, test_target, test_logits, test_pred_csv, test_scores, latent_vectors = amp_predict_test(
                                                                                         model,
                                                                                         indep_testing_dataloader,
                                                                                         device,
                                                                                         weights_file,
                                                                                         threshold,
-                                                                                        has_targets
+                                                                                        has_targets,
+                                                                                        append_latent
                                                                                     )
         
         # Store sequences and targets (only once)
@@ -100,14 +110,16 @@ for fold in folds:
             
         # Store the scores of the model
         all_scores.append(test_scores)
+        folds_latent_vectors.append(np.array(latent_vectors)) 
     else:
-        test_sequences, test_logits, test_pred_csv, test_scores = amp_predict_test(
+        test_sequences, test_logits, test_pred_csv, test_scores, latent_vectors = amp_predict_test(
                                                                                         model,
                                                                                         indep_testing_dataloader,
                                                                                         device,
                                                                                         weights_file,
                                                                                         threshold,
-                                                                                        has_targets
+                                                                                        has_targets,
+                                                                                        append_latent
                                                                                     )
         
         # Store sequences (only once)
@@ -116,6 +128,15 @@ for fold in folds:
             
         # Store the scores of the model
         all_scores.append(test_scores)
+        folds_latent_vectors.append(np.array(latent_vectors))  
+
+folds_latent_vectors = np.stack(folds_latent_vectors) 
+# Transponer para poner las secuencias en el primer eje
+reshaped = folds_latent_vectors.transpose(1, 0, 2)  # (S, F, D)
+# Concatenar las representaciones de cada secuencia a lo largo de los folds
+concat_latent_vectors = reshaped.reshape(reshaped.shape[0], -1)  # (S, F * D)
+
+
 
 # Convert predictions into a DataFrame
 if has_targets:
@@ -127,6 +148,7 @@ if has_targets:
                         'Scores model 3': all_scores[2],
                         'Scores model 4': all_scores[3],
                         'Scores model 5': all_scores[4],
+                        'Latent vectors': [vec.tolist() for vec in concat_latent_vectors]
                     })
 else:
     df = pd.DataFrame({
@@ -136,6 +158,7 @@ else:
                         'Scores model 3': all_scores[2],
                         'Scores model 4': all_scores[3],
                         'Scores model 5': all_scores[4],
+                        'Latent vectors': [vec.tolist() for vec in concat_latent_vectors]
                     })
 
 # Calculate the average and standard deviation of the predictions
@@ -143,7 +166,7 @@ df['Average score'] = df[['Scores model 1', 'Scores model 2', 'Scores model 3', 
 df['Standard deviation'] = df[['Scores model 1', 'Scores model 2', 'Scores model 3', 'Scores model 4', 'Scores model 5']].std(axis=1)
 
 # Save the DataFrame to an Excel file
-df.to_excel('results/Independent/AMP/amp_prediction_independet_set.xlsx', index=False)
+df.to_excel(f'results/Independent/AMP/{output_name}.xlsx', index=False)
 
 print('\n ///// File Created with Predictions, Average Score, and Standard Deviation /////')
 
@@ -192,7 +215,7 @@ if has_targets:
     df_metrics_avg = pd.DataFrame(evaluation_metrics_avg)
     
     # Save as a CSV file
-    df_metrics_avg.to_csv('results/Independent/AMP/evaluation_metrics.csv', index=False)
+    df_metrics_avg.to_csv(f'results/Independent/AMP/{output_name}_evaluation_metrics.csv', index=False)
     
     
     # Save ROC curve plot

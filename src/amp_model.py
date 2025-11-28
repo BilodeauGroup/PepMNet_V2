@@ -22,8 +22,9 @@ class amp_pepmnet(torch.nn.Module):
                 hidden_dim_fcn_2, # Hidden layer dimension for the second fully connected layer
                 hidden_dim_fcn_3, # Hidden layer dimension for the third fully connected layer
                 dropout):
+        
         super(amp_pepmnet, self).__init__()
-
+        
         # First graph convolution layer (NNConv)
         self.nn_conv_1 = NNConv(initial_dim_gcn, hidden_dim_nn_1,
                                 nn=torch.nn.Sequential(torch.nn.Linear(edge_dim_feature, initial_dim_gcn * hidden_dim_nn_1)), 
@@ -68,7 +69,7 @@ class amp_pepmnet(torch.nn.Module):
         x = self.nn_conv_2(x, edge_index, edge_attr)
         x = F.relu(x)
         
-        results_list = []
+        latents_list = []
         
         for i in range(len(cc)): 
             
@@ -96,10 +97,11 @@ class amp_pepmnet(torch.nn.Module):
             # Readout for peptide representation
             xi = self.readout_aminoacid(xi)
             
-            results_list.append(xi)
+            latents_list.append(xi)
         
         # Concatenate all peptide representations into a single tensor   
-        p = torch.cat(results_list, dim=0)
+        p = torch.cat(latents_list, dim=0)
+        latents = p
         
         p = self.dropout(p)    
         p = self.linear1(p)
@@ -115,7 +117,8 @@ class amp_pepmnet(torch.nn.Module):
         
         p = self.linear4(p)
         
-        return p.view(-1)
+        return p.view(-1), latents
+
 
 class amino_acid_readout(nn.Module):
     def __init__(self):

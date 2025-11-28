@@ -1,4 +1,4 @@
-
+#%%
 import torch
 import torch.nn.functional as F
 import numpy as np
@@ -24,7 +24,7 @@ def amp_train(
         batch = batch.to(device)
 
         # Make a prediction:
-        pred = model(
+        pred, _ = model(
                     x=batch.x,
                     edge_index=batch.edge_index,
                     edge_attr=batch.edge_attr,
@@ -74,7 +74,7 @@ def amp_validation(
             batch = batch.to(device)
             
             # Make a prediction:
-            pred = model(
+            pred, _ = model(
                         x=batch.x,
                         edge_index=batch.edge_index,
                         edge_attr=batch.edge_attr,
@@ -110,15 +110,17 @@ def amp_predict_test(
                         device,
                         weights_file,
                         threshold,
-                        has_targets
+                        has_targets,
+                        append_latent=False
                     ):
     model.eval()
-    model.load_state_dict(torch.load(weights_file, map_location=device))
+    model.load_state_dict(torch.load(weights_file, map_location=device), strict=False)
     
     sequences = []
     logits = []
     scores = []
     targets = [] if has_targets else None  # Initialize targets only if needed
+    latent_vectors = [] if append_latent else None
     
     # Remove gradients:
     with torch.no_grad():
@@ -127,21 +129,24 @@ def amp_predict_test(
             batch = batch.to(device)
             
             # Make a prediction:
-            pred = model(
-                x=batch.x,
-                edge_index=batch.edge_index,
-                edge_attr=batch.edge_attr,
-                idx_batch=batch.batch,
-                cc=batch.cc,
-                monomer_labels=batch.monomer_labels,
-                aminoacids_features=batch.aminoacids_features,
-                amino_index= batch.amino_index
-            )
+            pred, latents = model(
+                                x=batch.x,
+                                edge_index=batch.edge_index,
+                                edge_attr=batch.edge_attr,
+                                idx_batch=batch.batch,
+                                cc=batch.cc,
+                                monomer_labels=batch.monomer_labels,
+                                aminoacids_features=batch.aminoacids_features,
+                                amino_index= batch.amino_index
+                            )
             score = torch.sigmoid(pred)  # Convert to probabilities
             
             sequences.extend(batch.sequence)
             logits.append(pred)
             scores.append(score)
+            
+            if append_latent:
+                latent_vectors.extend(np.round(latents.cpu().numpy().astype(np.float64), 3))
             
             if has_targets:
                 targets.extend(batch.y.cpu().numpy())
@@ -155,9 +160,9 @@ def amp_predict_test(
     predictions = [custom_round(pred, threshold) for pred in scores]
     
     if has_targets:
-        return sequences, targets, logits, predictions, scores
+        return sequences, targets, logits, predictions, scores,latent_vectors
     else:
-        return sequences, logits, predictions, scores
+        return sequences, logits, predictions, scores, latent_vectors
 
 
 def custom_round(pred, threshold):

@@ -1,8 +1,9 @@
-
 # Ignorar archivos de diccionarios y procesados
 *.pt
 *.pth
 *.pyc
 results/*
+results_algorithm/*
 weigths/*
+data/*
 *.zip

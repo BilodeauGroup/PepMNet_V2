@@ -1,4 +1,4 @@
-
+#%%
 import torch
 import torch.nn.functional as F
 import numpy as np
@@ -19,10 +19,10 @@ def amp_train(
     
     # Looping through the dataloader to get input/output data:
     for batch in dataloader:
-        optim.zero_grad()  # Zero out the gradients of the optimizer        
+        optim.zero_grad()  # Zero out the gradients of the optimizer
         batch = batch.to(device)  # Move the batch to the specified device
         # Make predictions using the model:
-        pred = model(
+        pred,_ = model(
                     x=batch.x,
                     edge_index=batch.edge_index,
                     edge_attr=batch.edge_attr,
@@ -36,7 +36,7 @@ def amp_train(
         # Calculate the loss:
         # Extract targets and predictions for MIC and Alamar
         y_mic, pred_mic = batch.y[:, :2], pred[:, :2] # Targets and predictions for MIC
-        y_alamar, pred_alamar = batch.y[:, 2], pred[:, 2] # Targets and predictions for Alamar #TODO eliminar mask?
+        y_alamar, pred_alamar = batch.y[:, 2], pred[:, 2] # Targets and predictions for Alamar
         
         # Calculate the loss for MIC:
         if torch.isnan(y_mic).all():  # If all labels are NaN, set loss to 0
@@ -63,7 +63,7 @@ def amp_train(
             loss_func_mic = torch.nn.BCEWithLogitsLoss(pos_weight=pos_weight_mic)  # Loss for MIC
             loss_initial_mic = loss_func_mic(pred_mic_valid, y_mic_valid)
             
-            pred_mic_binary = (torch.sigmoid(pred_mic_valid) > 0.5).float()
+            pred_mic_binary = (torch.sigmoid(pred_mic_valid) > 0.7).float()
             
             #False Negatives:
             mask_target_11 = (y_mic_valid[:, 0] == 1) & (y_mic_valid[:, 1] == 1)
@@ -83,7 +83,7 @@ def amp_train(
             
             #Penalty for FP and FN in class [1,1]:
             total_mic_samples = mask_valid_mic.sum().item()
-            fn_fp_penalty = (penalty_factor * (false_negatives_11  + false_positives_11)) / total_mic_samples
+            fn_fp_penalty = penalty_factor * ((false_negatives_11  + false_positives_11) / total_mic_samples)
         
         # Calculate the loss for Alamar:
         if torch.isnan(y_alamar).all():  # If all labels are NaN, set loss to 0
@@ -155,7 +155,7 @@ def amp_validation(
             batch = batch.to(device)
             
             # Realizar la predicción
-            pred = model(
+            pred,_ = model(
                         x=batch.x,
                         edge_index=batch.edge_index,
                         edge_attr=batch.edge_attr,
@@ -169,7 +169,7 @@ def amp_validation(
             # Calculate the loss:
             # Extract targets and predictions for MIC and Alamar
             y_mic, pred_mic = batch.y[:, :2], pred[:, :2] # Targets and predictions for MIC
-            y_alamar, pred_alamar = batch.y[:, 2], pred[:, 2] # Targets and predictions for Alamar #TODO eliminar mask?
+            y_alamar, pred_alamar = batch.y[:, 2], pred[:, 2] # Targets and predictions for Alamar
             
             # Calculate the loss for MIC:
             if torch.isnan(y_mic).all():  # If all labels are NaN, set loss to 0
@@ -185,7 +185,7 @@ def amp_validation(
                 num_positives_mic = torch.sum(y_mic_valid, dim=0)  # Count positives in each column
                 num_negatives_mic = y_mic_valid.shape[0] - num_positives_mic  # Count negatives in each column
                 
-                pos_weight_mic = torch.zeros_like(num_negatives_mic) 
+                pos_weight_mic = torch.zeros_like(num_negatives_mic)
                 for i in range(num_positives_mic.shape[0]):
                     if num_positives_mic[i] > 0:
                         pos_weight_mic[i] = num_negatives_mic[i] / num_positives_mic[i]  # Peso para MIC
@@ -196,7 +196,7 @@ def amp_validation(
                 loss_func_mic = torch.nn.BCEWithLogitsLoss(pos_weight=pos_weight_mic)  # Loss for MIC
                 loss_initial_mic = loss_func_mic(pred_mic_valid, y_mic_valid)
                 
-                pred_mic_binary = (torch.sigmoid(pred_mic_valid) > 0.5).float()
+                pred_mic_binary = (torch.sigmoid(pred_mic_valid) > 0.7).float()
                 
                 #False Negatives:
                 mask_target_11 = (y_mic_valid[:, 0] == 1) & (y_mic_valid[:, 1] == 1)
@@ -216,7 +216,7 @@ def amp_validation(
                 
                 #Penalty for FP and FN in class [1,1]:
                 total_mic_samples = mask_valid_mic.sum().item()
-                fn_fp_penalty = (penalty_factor * (false_negatives_11  + false_positives_11)) / total_mic_samples
+                fn_fp_penalty = penalty_factor * ((false_negatives_11  + false_positives_11) / total_mic_samples)
             
             # Calculate the loss for Alamar:
             if torch.isnan(y_alamar).all():  # If all labels are NaN, set loss to 0
@@ -261,9 +261,10 @@ def amp_validation(
             epoch, loss_weighted_collect * 100
         )
     )  
-    print('---------------------------------------')  
+    print('---------------------------------------')
     
     return loss_weighted_collect
+
 
 
 
@@ -282,7 +283,8 @@ def amp_predict_test(
     predictions_rounded = []  # List to hold each column of predictions separately
     scores = []
     targets_all = [] if has_targets else None  # List to hold each target output if available
-    latent_vectors = []
+    latent_vectors = [] if append_latent else None
+    losses = []
     
     with torch.no_grad():
         # Loop over the dataloader to pull out input/output data:
@@ -305,11 +307,11 @@ def amp_predict_test(
             scores.extend(score.cpu().numpy())
             
             if append_latent:
-                latent_vectors.extend(latents.cpu().numpy())
+                latent_vectors.extend(np.round(latents.cpu().numpy().astype(np.float64), 3)) #
             
             pred_rounded = torch.where(
-                                        score > 0.50, 
-                                        torch.tensor(1.0, device=device), 
+                                        score > 0.50,
+                                        torch.tensor(1.0, device=device),
                                         torch.tensor(0.0, device=device)
                                         ).cpu().numpy()
             
@@ -320,13 +322,43 @@ def amp_predict_test(
             
             # Store the targets for each output if available
             if has_targets:
-                latent_vectors.extend([lv.cpu().numpy().flatten() for lv in latents])
+                loss_func_mic = torch.nn.BCEWithLogitsLoss(reduction='none')
+                loss_func_alamar = torch.nn.BCEWithLogitsLoss(reduction='none')
+                
+                y_mic, pred_mic = batch.y[:, :2], pred[:, :2]
+                y_alamar, pred_alamar = batch.y[:, 2], pred[:, 2]
+                
+                # MIC
+                mask_valid_mic = ~torch.isnan(y_mic).any(dim=1)
+                y_mic_valid = y_mic[mask_valid_mic]
+                pred_mic_valid = pred_mic[mask_valid_mic]
+                
+                per_sample_loss_mic = loss_func_mic(pred_mic_valid, y_mic_valid).mean(dim=1)  # Promedio por fila (2 columnas -> 1 valor por muestra)
+                
+                # Alamar
+                mask_valid_alamar = ~torch.isnan(y_alamar)
+                y_alamar_valid = y_alamar[mask_valid_alamar]
+                pred_alamar_valid = pred_alamar[mask_valid_alamar]
+                
+                per_sample_loss_alamar = loss_func_alamar(pred_alamar_valid, y_alamar_valid)  # Ya es 1D
+                
+                # Total por muestra
+                loss_per_sequence = torch.zeros(batch.y.size(0), device=pred.device)  # Inicializar
+                loss_per_sequence[mask_valid_mic] += per_sample_loss_mic
+                loss_per_sequence[mask_valid_alamar] += per_sample_loss_alamar
+                
+                # Ahora tienes la pérdida total por muestra en `loss_per_sequence`
+                list_loss_per_sequence = loss_per_sequence.detach().cpu().tolist()  # Convertir a lista
+                
+                losses.extend(list_loss_per_sequence)
+                targets_all.extend(batch.y.cpu().numpy())
+    
     
     latent_vector = latent_vectors[0]
     distances = [euclidean_distance(vec, latent_vector) for vec in latent_vectors]
     
     if has_targets:
-        return sequences, targets_all, scores, predictions_rounded
+        return sequences, targets_all, scores, predictions_rounded, distances, latent_vectors, losses
     else:
         return sequences, scores, predictions_rounded, distances, latent_vectors
 
@@ -336,3 +368,4 @@ def euclidean_distance(np_vec1, np_vec2):
     distance = np.linalg.norm(np_vec1 - np_vec2)
     
     return distance
+

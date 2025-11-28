@@ -17,17 +17,18 @@ from src.device import device_info
 from src.new_mr_data import GeoDataset_1
 from src.new_mr_amp_model import amp_pepmnet
 from src.new_mr_amp_process import amp_train, amp_validation, amp_predict_test
-from src.new_amp_evaluation_metrics import evaluating_predictions, evaluate_and_save_confusion_matrices, extract_metrics_from_class_report, print_metrics
+from src.new_amp_evaluation_metrics import evaluating_predictions, evaluate_and_save_confusion_matrices, extract_metrics_from_class_report, print_metrics, assign_binary_classes, evaluate_and_save_binary_metrics
 
 import numpy as np
 
-#TODO ANADIR A OTRO SCRIPT ESTO
+
 def parse_args():
     parser = argparse.ArgumentParser(description="AMP model training")
     
     # Basic parameters
     parser.add_argument("--result", type=str, required=True, help="ID of the result")
     parser.add_argument("--transfer_learning", type=str, required=True, help="Use transfer learning")
+    parser.add_argument("--tl_type", type=str, required=True, help="Transfer learning type (full, amino acid, atomic)")
     parser.add_argument("--learning_rate", type=float, required=True, help="Learning rate")
     parser.add_argument("--batch_size", type=int, required=True, help="Batch size")
 
@@ -46,7 +47,7 @@ def parse_args():
     parser.add_argument("--test_index_y3", type=int, required=True, help="Third target index in test set")
     parser.add_argument("--test_has_targets", type=bool, required=True, help="Indicates if test set has target values")
 
-    parser.add_argument("--aa_library", type=str, required=True, help="Path to the amino acid library")
+    parser.add_argument("--TL_model", type=str, required=True, help="Path to the model used for transfer learning")
 
     # Network architecture parameters
     parser.add_argument("--hidden_dim_nn_1", type=int, required=True, help="Hidden dimension of the first neural network layer")
@@ -96,7 +97,6 @@ datasets = {
                                     index_y2=args.train_index_y2,
                                     index_y3=args.train_index_y3,
                                     has_targets= args.train_has_targets,
-                                    aa_library = args.aa_library
                                     ),
             
             'test': GeoDataset_1(   raw_name=args.test_path,
@@ -106,7 +106,6 @@ datasets = {
                                     index_y2=args.test_index_y2,
                                     index_y3=args.test_index_y3,
                                     has_targets=args.test_has_targets,
-                                    aa_library=args.aa_library
                                     )
             }
 
@@ -133,7 +132,7 @@ edge_dim_feature = med_school_tuning.num_edge_features
 
 # Define hidden dimensions 
 hidden_dim_nn_1 = args.hidden_dim_nn_1
-hidden_dim_nn_2 = args.hidden_dim_nn_2
+hidden_dim_nn_2 = args.hidden_dim_nn_2 
 dropout_1 = args.dropout_1
 
 hidden_dim_gat_0 = args.hidden_dim_gat_0
@@ -144,7 +143,7 @@ hidden_dim_fcn_2 = args.hidden_dim_fcn_2
 hidden_dim_fcn_3 = args.hidden_dim_fcn_3
 dropout_3 = args.dropout_3
 
-#TODO (Anadir a otro scipt) Define a function to initialize the model with the specified architecture and optimizer
+# Define a function to initialize the model with the specified architecture and optimizer
 def initialize_model(
                     initial_dim_gcn,
                     edge_dim_feature,
@@ -161,7 +160,8 @@ def initialize_model(
                     learning_rate,
                     weight_decay,
                     seed,
-                    transfer_learning,  # Parámetro para hacer Transfer Learning opcional
+                    transfer_learning, # Parámetro para hacer Transfer Learning opcional
+                    tl_type,
                     checkpoint_path=None,
                     scheduler=False  
                     ):
@@ -181,23 +181,39 @@ def initialize_model(
                     hidden_dim_fcn_3,
                     dropout_3
                     ).to(device)
-
+    
     #Transfer Learning from Pretrained model to ---> fold_i
     if transfer_learning and checkpoint_path:
-        print("Transfer Learning: TRUE")
+        print(f"Transfer Learning: {transfer_learning }")
+        print(f"Transfer Learning Type: {tl_type}")
         print(f"Loading model from: {checkpoint_path}")
         
         # Cargar el estado del modelo preentrenado
         pretrained_state_dict = torch.load(checkpoint_path)
         # Filtrar los pesos de la capa 'linear4' del state_dict
-        pretrained_state_dict = {k: v for k, v in pretrained_state_dict.items() if "linear4" not in k}
-    
+        
+        if tl_type == "full_level":
+            exclude_layers = ["linear4"]
+        elif tl_type == "atomic_amino_level":
+            exclude_layers = ["linear1", "linear2", "linear3", "linear4"]
+        elif tl_type == "atomic_level":
+            exclude_layers = ["nn_gat_1", "linear1", "linear2", "linear3", "linear4"]
+        elif tl_type == "amino_level":
+            exclude_layers = ["nn_conv_1", "nn_conv_2", "linear1", "linear2", "linear3", "linear4"]
+        else:
+            raise ValueError(f"Unknown transfer learning type: {tl_type}")
+        
+        pretrained_state_dict = {
+            k: v for k, v in pretrained_state_dict.items()
+            if not any(layer in k for layer in exclude_layers)
+        }
+        
         # Cargar el state_dict modificado en el modelo actual
         model.load_state_dict(pretrained_state_dict, strict=False)
     else:
-        print("Transfer Learning: False")
+        print(f"Transfer Learning: {transfer_learning}")
         
-    optimizer = optim.Adam(model.parameters(), lr=learning_rate, weight_decay=weight_decay)
+    optimizer = optim.AdamW(model.parameters(), lr=learning_rate, weight_decay=weight_decay)
     # Define three StepLR schedulers
     if scheduler:
         warmup_scheduler = optim.lr_scheduler.StepLR(optimizer, step_size=10.0, gamma=1.8, verbose=True)  # Increase LR every 30 epochs
@@ -216,13 +232,13 @@ result_num = f"{args.result}"
 result_directory = f"results/AMP/{result_num}"
 if not os.path.exists(result_directory):
     os.makedirs(result_directory)
-    
+
 weight_directory = f"weights/AMP/{result_num}"
 if not os.path.exists(weight_directory):
     os.makedirs(weight_directory)
-
+    
 # Set up optimizer:
-batch_size = args.batch_size
+batch_size = args.batch_size 
 learning_rate = args.learning_rate
 weight_decay = args.weight_decay
 
@@ -240,10 +256,13 @@ kfold = KFold(n_splits=k_folds, shuffle=True, random_state=24)
 # List to store validation losses for each fold
 fold_val_losses = []
 # Seed values for each fold to ensure reproducibility:
-seeds = [0, 1, 3, 6, 21]
+seeds = [0, 1, 3, 6, 21, 2,4,5,7,8]
 
 #/// Transfer Learning ///
 transfer_learning = args.transfer_learning.lower() == 'true'
+tl_type = args.tl_type
+TL_model = args.TL_model
+
 scheduler = False #TODO
 if transfer_learning:
     pretrained = [1, 2, 3, 4, 5]
@@ -252,13 +271,11 @@ else:
     
 i = 1
 
-
 # Iterate over the K-Folds
 for pretrain in pretrained:
     
     #TODO
-    checkpoint_path = f'weights/AMP/000_PepMNet_NoN_ft/best_model_weights_fold_{pretrain}.pth'
-    
+    checkpoint_path = f'{TL_model}/best_model_weights_fold_{pretrain}.pth'
     for fold, (train_ids, val_ids) in enumerate(kfold.split(med_school_tuning)):
         print(f'/// {pretrain}-Fold {fold+1}/{k_folds}: ///')
         print(f'  Train IDs: {len(train_ids)} samples')
@@ -281,9 +298,10 @@ for pretrain in pretrained:
                                                                                                     hidden_dim_fcn_3,
                                                                                                     dropout_3,
                                                                                                     learning_rate,
-                                                                                                    weight_decay,
+                                                                                                    weight_decay ,
                                                                                                     seed = seed,
-                                                                                                    transfer_learning=transfer_learning,  
+                                                                                                    transfer_learning=transfer_learning, 
+                                                                                                    tl_type=tl_type, 
                                                                                                     checkpoint_path=checkpoint_path,
                                                                                                     scheduler=scheduler
                                                                                                     )
@@ -358,14 +376,14 @@ for pretrain in pretrained:
         
         # ------------------------------------////////// Training set /////////////---------------------------------------------------
         # Predict on the training set using the saved model from the current fold
-        training_sequences, training_target, training_scores, training_pred = amp_predict_test(
-                                                                                model,
-                                                                                tun_train_dataloader,
-                                                                                device,
-                                                                                weights_file,  # Use the saved model from the current fold
-                                                                                has_targets = True,
-                                                                                
-                                                                                )
+        training_sequences, training_target, training_scores, training_pred, distances, latent_vectors, losses = amp_predict_test(
+                                                                                                                                model,
+                                                                                                                                tun_train_dataloader,
+                                                                                                                                device,
+                                                                                                                                weights_file,  # Use the saved model from the current fold
+                                                                                                                                has_targets = True,
+                                                                                                                                append_latent = True
+                                                                                                                                )
         
         # Crear un DataFrame con los datos procesados
         data_training = {
@@ -384,32 +402,40 @@ for pretrain in pretrained:
         # Convert the predictions into a DataFrame and save as an Excel file
         df_training = pd.DataFrame(data_training)
         df_training = evaluating_predictions(df_training)
-        df_training.to_excel(f'{result_directory}/training_prediction_{i}.xlsx', index=False)
+        df_training_full = assign_binary_classes(df_training)
+        df_training_full.to_excel(f'{result_directory}/training_prediction_full_{i}.xlsx', index=False)
         
         training_mic_conf_matrix, training_alamar_conf_matrix, training_mic_class_report, training_alamar_class_report = evaluate_and_save_confusion_matrices(
-                                                                                                                                                df_training,
-                                                                                                                                                'training',
-                                                                                                                                                result_directory,
-                                                                                                                                                i
-                                                                                                                                                )
+                                                                                                                                                            df_training,
+                                                                                                                                                            'training',
+                                                                                                                                                            result_directory,
+                                                                                                                                                            i
+                                                                                                                                                            )
+        
+        full_training_metrics = evaluate_and_save_binary_metrics(df_training_full,
+                                                                'training',
+                                                                result_directory,
+                                                                i)
+        
         # Extraer métricas para MIC y Alamar
         training_mic_metrics = extract_metrics_from_class_report(training_mic_class_report)
         training_alamar_metrics = extract_metrics_from_class_report(training_alamar_class_report)
-        # Imprimir las métricas
-        print("MIC Metrics:")
-        print_metrics(training_mic_metrics)
-        print("\nAlamar Metrics:")
-        print_metrics(training_alamar_metrics)
+        
+        # Imprimir las full métricas
+        print('Full Metrics Training')
+        for key, value in full_training_metrics.items():
+            print(f"{key.capitalize()}: {value:.4f}")
+        
         # -------------------------------------------- ////////// Validation Set //////////-------------------------------------------------
         # Predict on the validation set using the saved model from the current fold
-        validation_sequences, validation_target, validation_scores, validation_pred = amp_predict_test(
-                                                                                                        model,
-                                                                                                        tun_val_dataloader,
-                                                                                                        device,
-                                                                                                        weights_file,  # Use the saved model from the current fold
-                                                                                                        has_targets=True
-                                                                                                        
-                                                                                                        )
+        validation_sequences, validation_target, validation_scores, validation_pred, distances, latent_vectors, losses = amp_predict_test(
+                                                                                                                                            model,
+                                                                                                                                            tun_val_dataloader,
+                                                                                                                                            device,
+                                                                                                                                            weights_file,  # Use the saved model from the current fold
+                                                                                                                                            has_targets=True,
+                                                                                                                                            append_latent = True
+                                                                                                                                            )
         
         # Crear un DataFrame con los datos procesados
         data_validation = {
@@ -428,7 +454,8 @@ for pretrain in pretrained:
         # Convert the predictions into a DataFrame
         df_validation = pd.DataFrame(data_validation)
         df_validation = evaluating_predictions(df_validation)
-        df_validation.to_excel(f'{result_directory}/validation_prediction_{i}.xlsx', index=False)
+        df_validation_full = assign_binary_classes(df_validation)
+        df_validation_full.to_excel(f'{result_directory}/validation_prediction_full_{i}.xlsx', index=False)
         
         # Generar y guardar las matrices de confusión y métricas
         validation_mic_conf_matrix, validation_alamar_conf_matrix, validation_mic_class_report, validation_alamar_class_report = evaluate_and_save_confusion_matrices(
@@ -437,15 +464,19 @@ for pretrain in pretrained:
                                                                                                                                                                     result_directory,
                                                                                                                                                                     i
                                                                                                                                                                     )
+        full_validation_metrics = evaluate_and_save_binary_metrics( df_validation_full,
+                                                                    'validation',
+                                                                    result_directory,
+                                                                    i)
+        
         # Extraer métricas para MIC y Alamar para validation
         validation_mic_metrics = extract_metrics_from_class_report(validation_mic_class_report)
         validation_alamar_metrics = extract_metrics_from_class_report(validation_alamar_class_report)
         
         # Imprimir las métricas de validación
-        print("\nValidation MIC Metrics:")
-        print_metrics(validation_mic_metrics)
-        print("\nValidation Alamar Metrics:")
-        print_metrics(validation_alamar_metrics)      
+        print('\nFull Metrics Validation')
+        for key, value in full_validation_metrics.items():
+            print(f"{key.capitalize()}: {value:.4f}")
         
         #--------------------------------///////////Result DataFrame////////////---------------------------------------
         finish_time_training = time.time()
@@ -460,6 +491,16 @@ for pretrain in pretrained:
                 "edge_features",
                 "initial_dim_gcn",
                 "edge_dim_feature",
+                "hidden_dim_nn_1",
+                "hidden_dim_nn_2",
+                "hidden_dim_gat_0",
+                "hidden_dim_fcn_1",
+                "hidden_dim_fcn_2",
+                "hidden_dim_fcn_3",
+                "batch_size",
+                "learning_rate",
+                "weight_decay",
+                "number_of_epochs",
                 "time_preprocessing",
                 "time_fold_training",
                 "total_time",
@@ -511,12 +552,30 @@ for pretrain in pretrained:
                 "Validation Alamar AMP Precision",
                 "Validation Alamar AMP Recall",
                 "Validation Alamar AMP F1 Score",
+                "Training Full Accuracy",
+                "Training Full Precision",
+                "Training Full Recall",
+                "Training Full F1 Score",
+                "Validation Full Accuracy",
+                "Validation Full Precision",
+                "Validation Full Recall",
+                "Validation Full F1 Score",
             ],
             "Value": [
                 med_school_tuning.num_features,
                 med_school_tuning.num_edge_features,
                 initial_dim_gcn,
                 edge_dim_feature,
+                hidden_dim_nn_1,
+                hidden_dim_nn_2,
+                hidden_dim_gat_0,
+                hidden_dim_fcn_1,
+                hidden_dim_fcn_2,
+                hidden_dim_fcn_3,
+                batch_size,
+                learning_rate,
+                weight_decay ,
+                number_of_epochs,
                 time_preprocessing,
                 time_fold_training,
                 total_time,
@@ -570,6 +629,14 @@ for pretrain in pretrained:
                 validation_alamar_metrics['AMP_precision'],
                 validation_alamar_metrics['AMP_recall'],
                 validation_alamar_metrics['AMP_f1_score'],
+                full_training_metrics['accuracy'],
+                full_training_metrics['precision'],
+                full_training_metrics['recall'],
+                full_training_metrics['f1_score'],
+                full_validation_metrics['accuracy'],
+                full_validation_metrics['precision'],
+                full_validation_metrics['recall'],
+                full_validation_metrics['f1_score'],
             ],
         }
         
@@ -582,7 +649,8 @@ for pretrain in pretrained:
     
     
         i+=1
-        
+
+
 # Extract only the validation losses from the list of tuples
 best_fold_val_losses = [val_loss for _, val_loss in fold_val_losses]
 
@@ -591,18 +659,14 @@ avg_val_loss = np.mean(best_fold_val_losses)
 std_val_loss = np.std(best_fold_val_losses)
 desempeno.append([batch_size,learning_rate,avg_val_loss])
 
-""" 
 # Display the average and standard deviation of the validation losses across all folds
 print(f'///// Average validation loss across all folds/////: {avg_val_loss:.7f} ± {std_val_loss:.7f}')
 
 print('\n//////// Testing ///////')
 
 # Determine the number of models based on transfer_learning
-if transfer_learning:
-    folds = list(range(1, 26))  # 25 models
-else:
-    folds = list(range(1, 6))   # 5 models
-    
+folds = list(range(1, 26)) if transfer_learning==True else list(range(1, 6))
+
 sequences = []
 all_targets = []  # Para almacenar los objetivos de cada modelo
 all_scores = []  # Para almacenar las predicciones de cada fold por cada propiedad
@@ -614,15 +678,15 @@ for fold in folds:
     weights_file = f"{weight_directory}/best_model_weights_{fold}.pth"
     
     # Make predictions on the test set using the loaded model
-    test_sequences, test_target, test_scores, test_pred = amp_predict_test(
-                                                                            model,
-                                                                            test_dataloader,
-                                                                            device,
-                                                                            weights_file,
-                                                                            has_targets=True
-                                                                            
-                                                                        )
-                                                                        
+    test_sequences, test_target, test_scores, test_pred,distances, latent_vectors, losses = amp_predict_test(
+                                                                                                            model,
+                                                                                                            test_dataloader,
+                                                                                                            device,
+                                                                                                            weights_file,
+                                                                                                            has_targets=True,
+                                                                                                            append_latent = True
+                                                                                                        )
+
     # Store the sequences only once (from the first fold)
     if not sequences:
         sequences = test_sequences
@@ -650,39 +714,51 @@ columns = [f"Fold_{fold}_Prop_{prop}" for fold in range(1, len(folds) + 1) for p
 # Crear el DataFrame para los scores
 df_scores = pd.DataFrame(all_scores, columns=columns)
 
-# Calcular el promedio de las predicciones de los folds para cada propiedad
 # Calcular los promedios de las predicciones para cada propiedad en un solo for
 for prop in range(1, 4):  # Iterar sobre las propiedades (1, 2, 3)
     df_scores[f'Average Target {prop}'] = np.mean(
                                                 [df_scores[f'Fold_{fold}_Prop_{prop}'] for fold in range(1, len(folds) + 1)], axis=0
                                                 )
+
 # Calcular las predicciones basadas en el promedio con un umbral de 0.5
 for prop in range(1, 4):  # Iterar sobre las propiedades (1, 2, 3)
-    df_scores[f'Prediction_{prop}'] = (df_scores[f'Average Target {prop}'] >= 0.5).astype(int)
-    
+    df_scores[f'Prediction_{prop}'] = (df_scores[f'Average Target {prop}'] >= 0.7).astype(int)
+
+for prop in range(1, 4):  # Propiedades 1, 2, 3
+    df_scores[f'Std Prediction {prop}'] = np.std(
+                                                [df_scores[f'Fold_{fold}_Prop_{prop}'] for fold in range(1, len(folds) + 1)], axis=0
+                                            )
+
+# Suma total de las desviaciones estándar
+df_scores['Sum Std All Predictions'] = df_scores[[f'Std Prediction {prop}' for prop in range(1, 4)]].sum(axis=1)
+
 # Concatenar secuencias, objetivos y predicciones en un solo DataFrame
 df_testing = pd.concat([df_sequences, df_targets, df_scores], axis=1)
 df_testing = evaluating_predictions(df_testing)
-
-# Guardar el DataFrame final como un archivo de Excel
-df_testing.to_excel(f'{result_directory}/testing_prediction.xlsx', index=False)
+df_testing_full = assign_binary_classes(df_testing)
+df_testing_full.to_excel(f'{result_directory}/testing_prediction_full.xlsx', index=False)
 
 # Generar y guardar las matrices de confusión y métricas
 testing_mic_conf_matrix, testing_alamar_conf_matrix, testing_mic_class_report, testing_alamar_class_report = evaluate_and_save_confusion_matrices(
-                                                                                                                                                            df_testing,
-                                                                                                                                                            'testing',
-                                                                                                                                                            result_directory,
-                                                                                                                                                            i
-                                                                                                                                                            )
+                                                                                                                                                df_testing,
+                                                                                                                                                'testing',
+                                                                                                                                                result_directory,
+                                                                                                                                                i
+                                                                                                                                                )
+full_testing_metrics = evaluate_and_save_binary_metrics( df_testing_full,
+                                                            'testing',
+                                                            result_directory,
+                                                            i)
+
 # Extraer métricas para MIC y Alamar para validation
 testing_mic_metrics = extract_metrics_from_class_report(testing_mic_class_report)
 testing_alamar_metrics = extract_metrics_from_class_report(testing_alamar_class_report)
 
-# Imprimir las métricas de validación
-print("\nTesting MIC Metrics:")
-print_metrics(testing_mic_metrics)
-print("\nTesting Alamar Metrics:")
-print_metrics(testing_alamar_metrics)   
+
+# Imprimir las full métricas
+print('Full Metrics Testing')
+for key, value in full_testing_metrics.items():
+    print(f"{key.capitalize()}: {value:.4f}")
 
 # Crear el diccionario de datos para las métricas de testing
 data = {
@@ -712,6 +788,10 @@ data = {
         "Testing Alamar AMP Precision",
         "Testing Alamar AMP Recall",
         "Testing Alamar AMP F1 Score",
+        "Testing Full Accuracy",
+        "Testing Full Precision",
+        "Testing Full Recall",
+        "Testing Full F1 Score",
     ],
     "Value": [
         # Métricas de MIC para testing
@@ -739,6 +819,10 @@ data = {
         testing_alamar_metrics['AMP_precision'],
         testing_alamar_metrics['AMP_recall'],
         testing_alamar_metrics['AMP_f1_score'],
+        full_testing_metrics['accuracy'],
+        full_testing_metrics['precision'],
+        full_testing_metrics['recall'],
+        full_testing_metrics['f1_score'],
     ],
 }
 
@@ -750,7 +834,7 @@ df_testing['Value'] = df_testing['Value'].round(4)
 
 # Guardar el DataFrame como archivo CSV
 df_testing.to_csv(f'{result_directory}/testing_metrics.csv', index=False)
- """
+
 finish_time = time.time()
 total_time = (finish_time - start_time) / 60
 

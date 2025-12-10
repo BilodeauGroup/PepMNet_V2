@@ -1,0 +1,112 @@
+09:11:50 03-12-2025 - /// Initial Generation ///
+09:11:50 03-12-2025 - Number of Rounds: 9
+09:11:50 03-12-2025 - Seed: 42
+09:11:50 03-12-2025 - Model Name: final_273_atomic_level_drop_0_med_school_15
+09:11:56 03-12-2025 - Amino Acids Filtered: ['h', 'r', 'k', 'i', 'f', 'l', 'w', 'a', 'm', 'p', 'c', 'n', 'v', 's', 'q', 'y', 'd', 'e', 't']
+09:11:56 03-12-2025 - Initial Positions: [8, 1, 6]
+09:11:56 03-12-2025 - Number of sequences generated: 6833
+09:12:19 03-12-2025 - Initial Sequences Processing Time: 0 hours, 0 minutes, 22 seconds.
+09:16:39 03-12-2025 - ---Best candidates in this round: 2---
+09:16:39 03-12-2025 - ---Top Sequences: 11---
+09:16:39 03-12-2025 - Selecting the representative sequences from the Top...
+09:16:40 03-12-2025 - ---Number of Top representative sequences selected: 6---
+09:16:40 03-12-2025 - Initial Evaluation Time: 0 hours, 4 minutes, 20 seconds.
+09:16:40 03-12-2025 - /// Iteration 1 ///
+09:16:40 03-12-2025 - New positions: [4, 3, 2]
+09:16:40 03-12-2025 - Amino Acid to Mutate: ['r', 'p', 'f', 'q', 'l', 'c', 'n', 't', 'a', 'e', 's', 'h', 'd', 'i', 'w', 'k', 'y', 'v', 'm']
+09:16:40 03-12-2025 - Sequences Generated - Iteration 1: 41150
+09:16:40 03-12-2025 - Duplicates Removed - Iteration 1': 0
+09:18:29 03-12-2025 - Sequences Processing Time - Iteration 1: 0 hours, 1 minutes, 49 seconds
+09:45:05 03-12-2025 - ---Best candidates in this round: 2---
+09:45:05 03-12-2025 - ---Top Sequences: 19---
+09:45:05 03-12-2025 - Selecting the representative from the Top sequences...
+09:45:05 03-12-2025 - ---Number of Top representative sequences selected: 6---
+09:45:05 03-12-2025 - Iteration Time: 0 hours, 26 minutes, 36 seconds.
+09:45:05 03-12-2025 - /// Iteration 2 ///
+09:45:05 03-12-2025 - New positions: [1]
+09:45:05 03-12-2025 - Amino Acid to Mutate: ['s', 'd', 'i', 'l', 'w', 'e', 'f', 'h', 't', 'r', 'n', 'p', 'a', 'v', 'k', 'c', 'y', 'q', 'm']
+09:45:05 03-12-2025 - Sequences Generated - Iteration 2: 74
+09:45:05 03-12-2025 - Duplicates Removed - Iteration 2': 37
+09:45:11 03-12-2025 - Sequences Processing Time - Iteration 2: 0 hours, 0 minutes, 6 seconds
+09:45:15 03-12-2025 - ---Best candidates in this round: 9---
+09:45:15 03-12-2025 - ---Top Sequences: 31---
+09:45:15 03-12-2025 - Selecting the representative from the Top sequences...
+09:45:16 03-12-2025 - ---Number of Top representative sequences selected: 9---
+09:45:16 03-12-2025 - Iteration Time: 0 hours, 0 minutes, 4 seconds.
+09:45:16 03-12-2025 - /// Iteration 3 ///
+09:45:16 03-12-2025 - New positions: [1, 3]
+09:45:16 03-12-2025 - Amino Acid to Mutate: ['m', 's', 'y', 't', 'r', 'f', 'l', 'h', 'q', 'a', 'n', 'c', 'k', 'd', 'w', 'v', 'e', 'i', 'p']
+09:45:16 03-12-2025 - Sequences Generated - Iteration 3: 1081
+09:45:16 03-12-2025 - Duplicates Removed - Iteration 3': 2160
+09:45:25 03-12-2025 - Sequences Processing Time - Iteration 3: 0 hours, 0 minutes, 8 seconds
+09:46:06 03-12-2025 - ---Best candidates in this round: 9---
+09:46:06 03-12-2025 - ---Top Sequences: 34---
+09:46:06 03-12-2025 - Selecting the representative from the Top sequences...
+09:46:07 03-12-2025 - ---Number of Top representative sequences selected: 10---
+09:46:07 03-12-2025 - Iteration Time: 0 hours, 0 minutes, 42 seconds.
+09:46:07 03-12-2025 - /// Iteration 4 ///
+09:46:07 03-12-2025 - New positions: [8, 2]
+09:46:07 03-12-2025 - Amino Acid to Mutate: ['k', 'v', 'r', 'a', 'c', 'm', 't', 'p', 's', 'h', 'n', 'd', 'w', 'e', 'q', 'f', 'i', 'y', 'l']
+09:46:07 03-12-2025 - Sequences Generated - Iteration 4: 3243
+09:46:07 03-12-2025 - Duplicates Removed - Iteration 4': 360
+09:46:21 03-12-2025 - Sequences Processing Time - Iteration 4: 0 hours, 0 minutes, 13 seconds
+09:48:26 03-12-2025 - ---Best candidates in this round: 3---
+09:48:26 03-12-2025 - ---Top Sequences: 27---
+09:48:26 03-12-2025 - Selecting the representative from the Top sequences...
+09:48:27 03-12-2025 - ---Number of Top representative sequences selected: 10---
+09:48:27 03-12-2025 - Iteration Time: 0 hours, 2 minutes, 5 seconds.
+09:48:27 03-12-2025 - /// Iteration 5 ///
+09:48:27 03-12-2025 - New positions: [1, 4, 6]
+09:48:27 03-12-2025 - Amino Acid to Mutate: ['n', 'k', 's', 'q', 'p', 'l', 'f', 'm', 'w', 'c', 'h', 'y', 'd', 't', 'a', 'v', 'r', 'e', 'i']
+09:48:27 03-12-2025 - Sequences Generated - Iteration 5: 41126
+09:48:27 03-12-2025 - Duplicates Removed - Iteration 5': 27406
+09:50:16 03-12-2025 - Sequences Processing Time - Iteration 5: 0 hours, 1 minutes, 49 seconds
+10:17:39 03-12-2025 - ---Best candidates in this round: 10---
+10:17:39 03-12-2025 - ---Top Sequences: 57---
+10:17:39 03-12-2025 - Selecting the representative from the Top sequences...
+10:17:42 03-12-2025 - ---Number of Top representative sequences selected: 15---
+10:17:42 03-12-2025 - Iteration Time: 0 hours, 27 minutes, 25 seconds.
+10:17:42 03-12-2025 - /// Iteration 6 ///
+10:17:42 03-12-2025 - New positions: [6, 4]
+10:17:42 03-12-2025 - Amino Acid to Mutate: ['e', 'c', 'f', 'p', 'v', 'm', 'i', 'n', 'w', 'k', 'y', 'r', 'q', 'l', 'a', 'd', 's', 'h', 't']
+10:17:42 03-12-2025 - Sequences Generated - Iteration 6: 4693
+10:17:42 03-12-2025 - Duplicates Removed - Iteration 6': 722
+10:17:59 03-12-2025 - Sequences Processing Time - Iteration 6: 0 hours, 0 minutes, 16 seconds
+10:21:03 03-12-2025 - ---Best candidates in this round: 2---
+10:21:03 03-12-2025 - ---Top Sequences: 18---
+10:21:03 03-12-2025 - Selecting the representative from the Top sequences...
+10:21:03 03-12-2025 - ---Number of Top representative sequences selected: 7---
+10:21:03 03-12-2025 - Iteration Time: 0 hours, 3 minutes, 4 seconds.
+10:21:03 03-12-2025 - /// Iteration 7 ///
+10:21:03 03-12-2025 - New positions: [1]
+10:21:03 03-12-2025 - Amino Acid to Mutate: ['k', 'n', 's', 'i', 'l', 'v', 'm', 'd', 'h', 'c', 'f', 't', 'y', 'q', 'p', 'r', 'a', 'w', 'e']
+10:21:03 03-12-2025 - Sequences Generated - Iteration 7: 112
+10:21:03 03-12-2025 - Duplicates Removed - Iteration 7': 19
+10:21:09 03-12-2025 - Sequences Processing Time - Iteration 7: 0 hours, 0 minutes, 6 seconds
+10:21:13 03-12-2025 - ---Best candidates in this round: 10---
+10:21:13 03-12-2025 - ---Top Sequences: 49---
+10:21:13 03-12-2025 - Selecting the representative from the Top sequences...
+10:21:15 03-12-2025 - ---Number of Top representative sequences selected: 13---
+10:21:15 03-12-2025 - Iteration Time: 0 hours, 0 minutes, 6 seconds.
+10:21:15 03-12-2025 - /// Iteration 8 ///
+10:21:15 03-12-2025 - New positions: [1, 2]
+10:21:15 03-12-2025 - Amino Acid to Mutate: ['y', 'm', 'n', 'a', 'd', 't', 'v', 'l', 'r', 'e', 'q', 'i', 'p', 'f', 'h', 'c', 's', 'w', 'k']
+10:21:15 03-12-2025 - Sequences Generated - Iteration 8: 1768
+10:21:15 03-12-2025 - Duplicates Removed - Iteration 8': 2777
+10:21:25 03-12-2025 - Sequences Processing Time - Iteration 8: 0 hours, 0 minutes, 10 seconds
+10:22:34 03-12-2025 - ---Best candidates in this round: 10---
+10:22:34 03-12-2025 - ---Top Sequences: 72---
+10:22:34 03-12-2025 - Selecting the representative from the Top sequences...
+10:22:38 03-12-2025 - ---Number of Top representative sequences selected: 15---
+10:22:38 03-12-2025 - Iteration Time: 0 hours, 1 minutes, 12 seconds.
+10:22:38 03-12-2025 - /// Iteration 9 ///
+10:22:38 03-12-2025 - New positions: [2, 8]
+10:22:38 03-12-2025 - Amino Acid to Mutate: ['a', 'd', 'l', 't', 's', 'i', 'm', 'f', 'w', 'v', 'y', 'e', 'n', 'p', 'k', 'q', 'r', 'c', 'h']
+10:22:38 03-12-2025 - Sequences Generated - Iteration 9: 4686
+10:22:38 03-12-2025 - Duplicates Removed - Iteration 9': 720
+10:22:56 03-12-2025 - Sequences Processing Time - Iteration 9: 0 hours, 0 minutes, 18 seconds
+10:25:58 03-12-2025 - ---Best candidates in this round: 9---
+10:25:58 03-12-2025 - ---Top Sequences: 47---
+10:25:58 03-12-2025 - Selecting the representative from the Top sequences...
+10:26:00 03-12-2025 - ---Number of Top representative sequences selected: 15---
+10:26:00 03-12-2025 - Iteration Time: 0 hours, 3 minutes, 4 seconds.

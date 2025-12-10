@@ -432,7 +432,7 @@ if len(best)>0:
     df_best_final = df_best_final.sort_values(by=['μ_Distances', 'Sum_σ', 'μ_Score_1', 'μ_Score_2', 'μ_Score_3'],
                                                 ascending=[True, True, False, False, False]
                                             )
-    df_best_final.to_csv(f"{folder_name}/{experiment}_round_{i+1}_pos_{string_remaining_positions}_all_best_sequences.csv", index=False)
+    df_best_final.to_csv(f"{folder_name}/{experiment}_seed_{seed}_all_best_sequences.csv", index=False)
     
     # Condicional top 10
     if len(df_best_final) < 10:
@@ -441,7 +441,7 @@ if len(best)>0:
         df_top10 = df_best_final.head(10)
     
     df_top10.to_csv(
-                    f"{folder_name}/{experiment}_round_{i+1}_pos_{string_remaining_positions}_best_10_candidates.csv",
+                    f"{folder_name}/{experiment}_seed_{seed}_best_10_candidates.csv",
                     index=False
                     )
     

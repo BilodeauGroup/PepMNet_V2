@@ -12,5 +12,6 @@ results_algorithm/v2/**/*.csv
 # PERO mantener estos dos tipos de archivos
 !results_algorithm/v2/**/*_all_best_sequences.csv
 !results_algorithm/v2/**/*_best_10_candidates.csv
+!results_algorithm/v2/**/*_with_latent_vector.csv
 
 

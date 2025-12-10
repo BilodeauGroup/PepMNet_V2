@@ -354,7 +354,7 @@ def amp_predict_test(
                 targets_all.extend(batch.y.cpu().numpy())
     
     
-    latent_vector = latent_vectors[0]
+    latent_vector = latent_vectors[0] #d8
     distances = [euclidean_distance(vec, latent_vector) for vec in latent_vectors]
     
     if has_targets:

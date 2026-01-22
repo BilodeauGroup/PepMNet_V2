@@ -1,115 +1,115 @@
-09:27:57 05-12-2025 - /// Initial Generation ///
-09:27:57 05-12-2025 - Number of Rounds: 9
-09:27:57 05-12-2025 - Seed: 42
-09:27:57 05-12-2025 - Model Name: final_273_atomic_level_drop_0_med_school_15
-09:28:03 05-12-2025 - 56 Amino Acids Filtered: ['h', 'r', 'k', 'i', 'f', 'l', 'w', 'a', 'm', 'p', 'c', 'n', 'v', 's', 'q', 'y', 'd', 'e', 't', '{h-s}', '{(N-me)-a}', '{acm-c}', '{me-y}', '{dime-y}', '{me-t}', '{d-Abu}', '{allo-t}', '{nap-a}', '{k-biotin}', '{biotin-r}', '{(biotin-Ahx)-r}', '{k-(4-Bba)}', '{(4-Bba)-r}', '{f-(4-N3)}', '{a-N3}', '{d-pentanoic(N3)}', '{r-NO2}', '{k-ac}', '{d-Cit}', '{h-p}', '{h-r}', '{nor-r}', '{photo-l}', '{pra}', '{p-carboxyl-f}', '{me-f}', '{Ally-G}', '{3,3-Dip-a}', '{3-me-f}', '{3-(4-Bip)-a}', '{4-tert-butyl-p}', '{α-me-l}', '{GlcNAc-asn}', '{4-hydrox-p}', '{allo-i}', '{o}']
-09:28:03 05-12-2025 - 30 Amino Acid to Mutate: ['{h-r}', 'a', 'r', '{3,3-Dip-a}', 'e', 'y', 'q', 'm', '{GlcNAc-asn}', 'w', '{pra}', '{a-N3}', 'l', '{k-ac}', '{nap-a}', 'k', '{4-hydrox-p}', '{me-f}', 's', '{3-(4-Bip)-a}', '{(4-Bba)-r}', '{h-p}', 'v', '{allo-t}', '{r-NO2}', '{k-(4-Bba)}', 't', '{3-me-f}', '{d-Abu}', 'h']
-09:28:03 05-12-2025 - Initial Positions: [8, 1, 6]
-09:28:03 05-12-2025 - Number of sequences generated: 26997
-09:29:19 05-12-2025 - Initial Sequences Processing Time: 0 hours, 1 minutes, 16 seconds.
-09:46:43 05-12-2025 - ---Best candidates in this round: 0---
-09:46:43 05-12-2025 - ---Top Sequences: 9---
-09:46:43 05-12-2025 - No sample kmeans applied
-09:46:43 05-12-2025 - Initial Evaluation Time: 0 hours, 17 minutes, 24 seconds.
-09:46:43 05-12-2025 - /// Iteration 1 ///
-09:46:43 05-12-2025 - New positions: [4, 3, 2]
-09:46:43 05-12-2025 - 30 Amino Acid to Mutate: ['k', 't', '{p-carboxyl-f}', '{3-me-f}', 'p', '{biotin-r}', '{dime-y}', '{photo-l}', '{4-hydrox-p}', 'w', '{4-tert-butyl-p}', '{d-Cit}', '{k-(4-Bba)}', '{3,3-Dip-a}', 'r', '{(4-Bba)-r}', '{nap-a}', '{r-NO2}', '{3-(4-Bip)-a}', '{d-pentanoic(N3)}', '{h-p}', '{d-Abu}', 'n', 'i', '{Ally-G}', '{allo-t}', '{h-r}', 'v', 'f', '{me-f}']
-09:46:44 05-12-2025 - Sequences Generated - Iteration 1: 243000
-09:46:44 05-12-2025 - Duplicates Removed - Iteration 1': 0
-09:58:19 05-12-2025 - Sequences Processing Time - Iteration 1: 0 hours, 11 minutes, 34 seconds
-12:40:20 05-12-2025 - ---Best candidates in this round: 23---
-12:40:20 05-12-2025 - ---Top Sequences: 212---
-12:40:20 05-12-2025 - Selecting the representative sequences from the Top...
-12:40:28 05-12-2025 - ---Number of Top representative sequences selected: 21---
-12:40:28 05-12-2025 - Iteration Time: 2 hours, 42 minutes, 9 seconds.
-12:40:28 05-12-2025 - /// Iteration 2 ///
-12:40:28 05-12-2025 - New positions: [6]
-12:40:28 05-12-2025 - 30 Amino Acid to Mutate: ['{allo-t}', '{f-(4-N3)}', '{a-N3}', '{p-carboxyl-f}', 'a', 'n', '{me-t}', 'q', 't', 'r', '{3-me-f}', '{α-me-l}', '{r-NO2}', 'h', 'w', 'c', '{(4-Bba)-r}', '{h-s}', '{3-(4-Bip)-a}', '{d-Abu}', '{(N-me)-a}', '{me-y}', 'f', '{acm-c}', '{3,3-Dip-a}', '{d-Cit}', 'l', 'i', 'd', 'k']
-12:40:28 05-12-2025 - Sequences Generated - Iteration 2: 570
-12:40:28 05-12-2025 - Duplicates Removed - Iteration 2': 60
-12:40:36 05-12-2025 - Sequences Processing Time - Iteration 2: 0 hours, 0 minutes, 7 seconds
-12:41:01 05-12-2025 - ---Best candidates in this round: 21---
-12:41:01 05-12-2025 - ---Top Sequences: 64---
-12:41:01 05-12-2025 - Selecting the representative sequences from the Top...
-12:41:06 05-12-2025 - ---Number of Top representative sequences selected: 16---
-12:41:06 05-12-2025 - Iteration Time: 0 hours, 0 minutes, 30 seconds.
-12:41:06 05-12-2025 - /// Iteration 3 ///
-12:41:06 05-12-2025 - New positions: [1, 3, 6]
-12:41:06 05-12-2025 - 30 Amino Acid to Mutate: ['e', '{allo-t}', '{k-(4-Bba)}', 'd', 'l', '{h-s}', '{acm-c}', 'r', 'f', '{(biotin-Ahx)-r}', 'h', 'a', 't', '{p-carboxyl-f}', '{4-tert-butyl-p}', 'k', '{h-p}', '{3,3-Dip-a}', 'm', '{o}', 'p', 's', '{nap-a}', '{d-Cit}', '{allo-i}', '{(4-Bba)-r}', '{me-y}', '{3-me-f}', '{k-biotin}', '{α-me-l}']
-12:41:07 05-12-2025 - Sequences Generated - Iteration 3: 162000
-12:41:07 05-12-2025 - Duplicates Removed - Iteration 3': 270000
-12:49:07 05-12-2025 - Sequences Processing Time - Iteration 3: 0 hours, 7 minutes, 59 seconds
-14:36:13 05-12-2025 - ---Best candidates in this round: 30---
-14:36:13 05-12-2025 - ---Top Sequences: 131---
-14:36:13 05-12-2025 - Selecting the representative sequences from the Top...
-14:36:21 05-12-2025 - ---Number of Top representative sequences selected: 23---
-14:36:21 05-12-2025 - Iteration Time: 1 hours, 47 minutes, 13 seconds.
-14:36:21 05-12-2025 - /// Iteration 4 ///
-14:36:21 05-12-2025 - New positions: [3, 8]
-14:36:21 05-12-2025 - 30 Amino Acid to Mutate: ['f', '{d-Abu}', 'k', '{k-ac}', '{GlcNAc-asn}', 'q', '{h-r}', '{f-(4-N3)}', 'p', '{α-me-l}', '{a-N3}', '{4-hydrox-p}', 'r', '{o}', '{(N-me)-a}', '{3-(4-Bip)-a}', 'i', '{pra}', 'm', '{d-pentanoic(N3)}', 't', '{3-me-f}', '{acm-c}', 'l', '{allo-i}', '{me-y}', 'y', 'n', '{photo-l}', '{biotin-r}']
-14:36:21 05-12-2025 - Sequences Generated - Iteration 4: 19800
-14:36:21 05-12-2025 - Duplicates Removed - Iteration 4': 900
-14:37:24 05-12-2025 - Sequences Processing Time - Iteration 4: 0 hours, 1 minutes, 2 seconds
-14:50:30 05-12-2025 - ---Best candidates in this round: 78---
-14:50:30 05-12-2025 - ---Top Sequences: 466---
-14:50:30 05-12-2025 - Selecting the representative sequences from the Top...
-14:50:41 05-12-2025 - ---Number of Top representative sequences selected: 18---
-14:50:41 05-12-2025 - Iteration Time: 0 hours, 13 minutes, 16 seconds.
-14:50:41 05-12-2025 - /// Iteration 5 ///
-14:50:41 05-12-2025 - New positions: [1, 4]
-14:50:41 05-12-2025 - 30 Amino Acid to Mutate: ['{me-y}', 'f', '{nap-a}', '{d-pentanoic(N3)}', '{biotin-r}', '{r-NO2}', '{acm-c}', 'd', '{(4-Bba)-r}', '{me-t}', '{d-Abu}', '{h-p}', 'k', '{allo-t}', 'r', 'w', 'h', '{3-me-f}', '{(biotin-Ahx)-r}', '{a-N3}', '{p-carboxyl-f}', '{(N-me)-a}', '{4-hydrox-p}', 'q', 'y', '{d-Cit}', '{k-ac}', 'n', '{3,3-Dip-a}', 'a']
-14:50:41 05-12-2025 - Sequences Generated - Iteration 5: 16200
-14:50:41 05-12-2025 - Duplicates Removed - Iteration 5': 0
-14:51:32 05-12-2025 - Sequences Processing Time - Iteration 5: 0 hours, 0 minutes, 51 seconds
-15:02:13 05-12-2025 - ---Best candidates in this round: 37---
-15:02:13 05-12-2025 - ---Top Sequences: 288---
-15:02:13 05-12-2025 - Selecting the representative sequences from the Top...
-15:02:22 05-12-2025 - ---Number of Top representative sequences selected: 27---
-15:02:22 05-12-2025 - Iteration Time: 0 hours, 10 minutes, 49 seconds.
-15:02:22 05-12-2025 - /// Iteration 6 ///
-15:02:22 05-12-2025 - New positions: [6]
-15:02:22 05-12-2025 - 30 Amino Acid to Mutate: ['{d-pentanoic(N3)}', '{(N-me)-a}', 'm', '{o}', '{me-f}', '{a-N3}', '{h-s}', '{(4-Bba)-r}', 'v', '{α-me-l}', '{nap-a}', 'c', 'p', '{photo-l}', 'w', '{k-(4-Bba)}', 'q', 's', '{3-me-f}', '{GlcNAc-asn}', '{k-ac}', '{pra}', '{(biotin-Ahx)-r}', '{d-Cit}', 'r', 'k', '{r-NO2}', '{f-(4-N3)}', 'f', 'y']
-15:02:22 05-12-2025 - Sequences Generated - Iteration 6: 750
-15:02:22 05-12-2025 - Duplicates Removed - Iteration 6': 60
-15:02:31 05-12-2025 - Sequences Processing Time - Iteration 6: 0 hours, 0 minutes, 8 seconds
-15:03:00 05-12-2025 - ---Best candidates in this round: 1---
-15:03:00 05-12-2025 - ---Top Sequences: 49---
-15:03:00 05-12-2025 - Selecting the representative sequences from the Top...
-15:03:03 05-12-2025 - ---Number of Top representative sequences selected: 13---
-15:03:03 05-12-2025 - Iteration Time: 0 hours, 0 minutes, 32 seconds.
-15:03:03 05-12-2025 - /// Iteration 7 ///
-15:03:03 05-12-2025 - New positions: [2, 8, 1]
-15:03:03 05-12-2025 - 30 Amino Acid to Mutate: ['f', '{me-y}', '{allo-t}', 'a', '{(N-me)-a}', '{3-me-f}', '{d-pentanoic(N3)}', '{(4-Bba)-r}', 'i', '{pra}', 'k', 'e', 'p', '{biotin-r}', '{me-f}', '{h-r}', '{a-N3}', '{4-tert-butyl-p}', 'q', 't', '{dime-y}', '{d-Abu}', 'r', 'y', 'm', '{3,3-Dip-a}', 's', '{3-(4-Bip)-a}', 'v', 'c']
-15:03:04 05-12-2025 - Sequences Generated - Iteration 7: 270000
-15:03:04 05-12-2025 - Duplicates Removed - Iteration 7': 81000
-15:15:41 05-12-2025 - Sequences Processing Time - Iteration 7: 0 hours, 12 minutes, 36 seconds
-18:14:50 05-12-2025 - ---Best candidates in this round: 37---
-18:14:50 05-12-2025 - ---Top Sequences: 204---
-18:14:50 05-12-2025 - Selecting the representative sequences from the Top...
-18:14:58 05-12-2025 - ---Number of Top representative sequences selected: 22---
-18:14:58 05-12-2025 - Iteration Time: 2 hours, 59 minutes, 17 seconds.
-18:14:58 05-12-2025 - /// Iteration 8 ///
-18:14:58 05-12-2025 - New positions: [3, 4]
-18:14:58 05-12-2025 - 30 Amino Acid to Mutate: ['{k-(4-Bba)}', '{allo-i}', 'e', '{dime-y}', '{h-r}', 'y', '{p-carboxyl-f}', '{(biotin-Ahx)-r}', '{acm-c}', 'l', '{a-N3}', '{(N-me)-a}', 'q', '{d-pentanoic(N3)}', '{Ally-G}', 'p', '{me-y}', 'w', '{h-p}', '{3-(4-Bip)-a}', '{pra}', 'v', 'f', '{3,3-Dip-a}', '{nap-a}', '{r-NO2}', 'k', '{biotin-r}', '{k-ac}', '{h-s}']
-18:14:58 05-12-2025 - Sequences Generated - Iteration 8: 18000
-18:14:58 05-12-2025 - Duplicates Removed - Iteration 8': 1800
-18:15:54 05-12-2025 - Sequences Processing Time - Iteration 8: 0 hours, 0 minutes, 55 seconds
-18:28:06 05-12-2025 - ---Best candidates in this round: 14---
-18:28:06 05-12-2025 - ---Top Sequences: 99---
-18:28:06 05-12-2025 - Selecting the representative sequences from the Top...
-18:28:14 05-12-2025 - ---Number of Top representative sequences selected: 26---
-18:28:14 05-12-2025 - Iteration Time: 0 hours, 12 minutes, 19 seconds.
-18:28:14 05-12-2025 - /// Iteration 9 ///
-18:28:14 05-12-2025 - New positions: [8, 4]
-18:28:14 05-12-2025 - 30 Amino Acid to Mutate: ['y', '{4-hydrox-p}', '{(4-Bba)-r}', '{d-pentanoic(N3)}', 'c', '{o}', 'q', '{GlcNAc-asn}', 'd', '{d-Abu}', '{3-me-f}', '{biotin-r}', '{me-f}', '{f-(4-N3)}', '{h-r}', '{acm-c}', '{k-ac}', '{dime-y}', '{me-t}', 'e', '{Ally-G}', 'h', 'a', 'r', '{3,3-Dip-a}', '{allo-i}', '{4-tert-butyl-p}', '{nor-r}', '{allo-t}', 'l']
-18:28:14 05-12-2025 - Sequences Generated - Iteration 9: 15300
-18:28:14 05-12-2025 - Duplicates Removed - Iteration 9': 8100
-18:29:03 05-12-2025 - Sequences Processing Time - Iteration 9: 0 hours, 0 minutes, 49 seconds
-18:39:09 05-12-2025 - ---Best candidates in this round: 29---
-18:39:09 05-12-2025 - ---Top Sequences: 279---
-18:39:09 05-12-2025 - Selecting the representative sequences from the Top...
-18:39:19 05-12-2025 - ---Number of Top representative sequences selected: 28---
-18:39:19 05-12-2025 - Iteration Time: 0 hours, 10 minutes, 16 seconds.
-18:39:20 05-12-2025 - 
-Full Time: 9 hours, 11 minutes, 22 seconds.
-18:39:20 05-12-2025 - ///////// DONE /////////
+14:18:24 15-12-2025 - /// Initial Generation ///
+14:18:24 15-12-2025 - Number of Rounds: 9
+14:18:24 15-12-2025 - Seed: 42
+14:18:24 15-12-2025 - Model Name: final_273_atomic_level_drop_0_med_school_15
+14:18:30 15-12-2025 - 56 Amino Acids Filtered: ['h', 'r', 'k', 'i', 'f', 'l', 'w', 'a', 'm', 'p', 'c', 'n', 'v', 's', 'q', 'y', 'd', 'e', 't', '{h-s}', '{(N-me)-a}', '{acm-c}', '{me-y}', '{dime-y}', '{me-t}', '{d-Abu}', '{allo-t}', '{nap-a}', '{k-biotin}', '{biotin-r}', '{(biotin-Ahx)-r}', '{k-(4-Bba)}', '{(4-Bba)-r}', '{f-(4-N3)}', '{a-N3}', '{d-pentanoic(N3)}', '{r-NO2}', '{k-ac}', '{d-Cit}', '{h-p}', '{h-r}', '{nor-r}', '{photo-l}', '{pra}', '{p-carboxyl-f}', '{me-f}', '{Ally-G}', '{3,3-Dip-a}', '{3-me-f}', '{3-(4-Bip)-a}', '{4-tert-butyl-p}', '{α-me-l}', '{GlcNAc-asn}', '{4-hydrox-p}', '{allo-i}', '{o}']
+14:18:30 15-12-2025 - 30 Amino Acid to Mutate: ['{h-r}', 'a', 'r', '{3,3-Dip-a}', 'e', 'y', 'q', 'm', '{GlcNAc-asn}', 'w', '{pra}', '{a-N3}', 'l', '{k-ac}', '{nap-a}', 'k', '{4-hydrox-p}', '{me-f}', 's', '{3-(4-Bip)-a}', '{(4-Bba)-r}', '{h-p}', 'v', '{allo-t}', '{r-NO2}', '{k-(4-Bba)}', 't', '{3-me-f}', '{d-Abu}', 'h']
+14:18:30 15-12-2025 - Initial Positions: [8, 1, 6]
+14:18:30 15-12-2025 - Number of sequences generated: 26997
+14:19:44 15-12-2025 - Initial Sequences Processing Time: 0 hours, 1 minutes, 14 seconds.
+14:37:24 15-12-2025 - ---Best candidates in this round: 0---
+14:37:24 15-12-2025 - ---Top Sequences: 9---
+14:37:24 15-12-2025 - No sample kmeans applied
+14:37:24 15-12-2025 - Initial Evaluation Time: 0 hours, 17 minutes, 39 seconds.
+14:37:24 15-12-2025 - /// Iteration 1 ///
+14:37:24 15-12-2025 - New positions: [4, 3, 2]
+14:37:24 15-12-2025 - 30 Amino Acid to Mutate: ['k', 't', '{p-carboxyl-f}', '{3-me-f}', 'p', '{biotin-r}', '{dime-y}', '{photo-l}', '{4-hydrox-p}', 'w', '{4-tert-butyl-p}', '{d-Cit}', '{k-(4-Bba)}', '{3,3-Dip-a}', 'r', '{(4-Bba)-r}', '{nap-a}', '{r-NO2}', '{3-(4-Bip)-a}', '{d-pentanoic(N3)}', '{h-p}', '{d-Abu}', 'n', 'i', '{Ally-G}', '{allo-t}', '{h-r}', 'v', 'f', '{me-f}']
+14:37:24 15-12-2025 - Sequences Generated - Iteration 1: 243001
+14:37:24 15-12-2025 - Duplicates Removed - Iteration 1': 0
+14:48:34 15-12-2025 - Sequences Processing Time - Iteration 1: 0 hours, 11 minutes, 9 seconds
+17:29:45 15-12-2025 - ---Best candidates in this round: 23---
+17:29:45 15-12-2025 - ---Top Sequences: 212---
+17:29:45 15-12-2025 - Selecting the representative sequences from the Top...
+17:29:53 15-12-2025 - ---Number of Top representative sequences selected: 21---
+17:29:53 15-12-2025 - Iteration Time: 2 hours, 41 minutes, 19 seconds.
+17:29:53 15-12-2025 - /// Iteration 2 ///
+17:29:53 15-12-2025 - New positions: [6]
+17:29:53 15-12-2025 - 30 Amino Acid to Mutate: ['{allo-t}', '{f-(4-N3)}', '{a-N3}', '{p-carboxyl-f}', 'a', 'n', '{me-t}', 'q', 't', 'r', '{3-me-f}', '{α-me-l}', '{r-NO2}', 'h', 'w', 'c', '{(4-Bba)-r}', '{h-s}', '{3-(4-Bip)-a}', '{d-Abu}', '{(N-me)-a}', '{me-y}', 'f', '{acm-c}', '{3,3-Dip-a}', '{d-Cit}', 'l', 'i', 'd', 'k']
+17:29:53 15-12-2025 - Sequences Generated - Iteration 2: 541
+17:29:53 15-12-2025 - Duplicates Removed - Iteration 2': 90
+17:30:01 15-12-2025 - Sequences Processing Time - Iteration 2: 0 hours, 0 minutes, 7 seconds
+17:30:25 15-12-2025 - ---Best candidates in this round: 21---
+17:30:25 15-12-2025 - ---Top Sequences: 62---
+17:30:25 15-12-2025 - Selecting the representative sequences from the Top...
+17:30:32 15-12-2025 - ---Number of Top representative sequences selected: 17---
+17:30:32 15-12-2025 - Iteration Time: 0 hours, 0 minutes, 30 seconds.
+17:30:32 15-12-2025 - /// Iteration 3 ///
+17:30:32 15-12-2025 - New positions: [1, 3, 6]
+17:30:32 15-12-2025 - 30 Amino Acid to Mutate: ['e', '{allo-t}', '{k-(4-Bba)}', 'd', 'l', '{h-s}', '{acm-c}', 'r', 'f', '{(biotin-Ahx)-r}', 'h', 'a', 't', '{p-carboxyl-f}', '{4-tert-butyl-p}', 'k', '{h-p}', '{3,3-Dip-a}', 'm', '{o}', 'p', 's', '{nap-a}', '{d-Cit}', '{allo-i}', '{(4-Bba)-r}', '{me-y}', '{3-me-f}', '{k-biotin}', '{α-me-l}']
+17:30:33 15-12-2025 - Sequences Generated - Iteration 3: 162001
+17:30:33 15-12-2025 - Duplicates Removed - Iteration 3': 297000
+17:38:15 15-12-2025 - Sequences Processing Time - Iteration 3: 0 hours, 7 minutes, 41 seconds
+19:26:47 15-12-2025 - ---Best candidates in this round: 30---
+19:26:47 15-12-2025 - ---Top Sequences: 131---
+19:26:47 15-12-2025 - Selecting the representative sequences from the Top...
+19:26:54 15-12-2025 - ---Number of Top representative sequences selected: 23---
+19:26:54 15-12-2025 - Iteration Time: 1 hours, 48 minutes, 39 seconds.
+19:26:54 15-12-2025 - /// Iteration 4 ///
+19:26:54 15-12-2025 - New positions: [3, 8]
+19:26:55 15-12-2025 - 30 Amino Acid to Mutate: ['f', '{d-Abu}', 'k', '{k-ac}', '{GlcNAc-asn}', 'q', '{h-r}', '{f-(4-N3)}', 'p', '{α-me-l}', '{a-N3}', '{4-hydrox-p}', 'r', '{o}', '{(N-me)-a}', '{3-(4-Bip)-a}', 'i', '{pra}', 'm', '{d-pentanoic(N3)}', 't', '{3-me-f}', '{acm-c}', 'l', '{allo-i}', '{me-y}', 'y', 'n', '{photo-l}', '{biotin-r}']
+19:26:55 15-12-2025 - Sequences Generated - Iteration 4: 18901
+19:26:55 15-12-2025 - Duplicates Removed - Iteration 4': 1800
+19:27:50 15-12-2025 - Sequences Processing Time - Iteration 4: 0 hours, 0 minutes, 55 seconds
+19:40:41 15-12-2025 - ---Best candidates in this round: 72---
+19:40:41 15-12-2025 - ---Top Sequences: 426---
+19:40:41 15-12-2025 - Selecting the representative sequences from the Top...
+19:40:51 15-12-2025 - ---Number of Top representative sequences selected: 19---
+19:40:51 15-12-2025 - Iteration Time: 0 hours, 13 minutes, 1 seconds.
+19:40:51 15-12-2025 - /// Iteration 5 ///
+19:40:51 15-12-2025 - New positions: [1, 4]
+19:40:51 15-12-2025 - 30 Amino Acid to Mutate: ['{me-y}', 'f', '{nap-a}', '{d-pentanoic(N3)}', '{biotin-r}', '{r-NO2}', '{acm-c}', 'd', '{(4-Bba)-r}', '{me-t}', '{d-Abu}', '{h-p}', 'k', '{allo-t}', 'r', 'w', 'h', '{3-me-f}', '{(biotin-Ahx)-r}', '{a-N3}', '{p-carboxyl-f}', '{(N-me)-a}', '{4-hydrox-p}', 'q', 'y', '{d-Cit}', '{k-ac}', 'n', '{3,3-Dip-a}', 'a']
+19:40:51 15-12-2025 - Sequences Generated - Iteration 5: 16201
+19:40:51 15-12-2025 - Duplicates Removed - Iteration 5': 900
+19:41:41 15-12-2025 - Sequences Processing Time - Iteration 5: 0 hours, 0 minutes, 49 seconds
+19:52:31 15-12-2025 - ---Best candidates in this round: 37---
+19:52:31 15-12-2025 - ---Top Sequences: 295---
+19:52:31 15-12-2025 - Selecting the representative sequences from the Top...
+19:52:41 15-12-2025 - ---Number of Top representative sequences selected: 22---
+19:52:41 15-12-2025 - Iteration Time: 0 hours, 10 minutes, 59 seconds.
+19:52:41 15-12-2025 - /// Iteration 6 ///
+19:52:41 15-12-2025 - New positions: [6]
+19:52:41 15-12-2025 - 30 Amino Acid to Mutate: ['{d-pentanoic(N3)}', '{(N-me)-a}', 'm', '{o}', '{me-f}', '{a-N3}', '{h-s}', '{(4-Bba)-r}', 'v', '{α-me-l}', '{nap-a}', 'c', 'p', '{photo-l}', 'w', '{k-(4-Bba)}', 'q', 's', '{3-me-f}', '{GlcNAc-asn}', '{k-ac}', '{pra}', '{(biotin-Ahx)-r}', '{d-Cit}', 'r', 'k', '{r-NO2}', '{f-(4-N3)}', 'f', 'y']
+19:52:41 15-12-2025 - Sequences Generated - Iteration 6: 571
+19:52:41 15-12-2025 - Duplicates Removed - Iteration 6': 90
+19:52:48 15-12-2025 - Sequences Processing Time - Iteration 6: 0 hours, 0 minutes, 7 seconds
+19:53:11 15-12-2025 - ---Best candidates in this round: 1---
+19:53:11 15-12-2025 - ---Top Sequences: 39---
+19:53:11 15-12-2025 - Selecting the representative sequences from the Top...
+19:53:16 15-12-2025 - ---Number of Top representative sequences selected: 11---
+19:53:16 15-12-2025 - Iteration Time: 0 hours, 0 minutes, 27 seconds.
+19:53:16 15-12-2025 - /// Iteration 7 ///
+19:53:16 15-12-2025 - New positions: [2, 8, 1]
+19:53:16 15-12-2025 - 30 Amino Acid to Mutate: ['f', '{me-y}', '{allo-t}', 'a', '{(N-me)-a}', '{3-me-f}', '{d-pentanoic(N3)}', '{(4-Bba)-r}', 'i', '{pra}', 'k', 'e', 'p', '{biotin-r}', '{me-f}', '{h-r}', '{a-N3}', '{4-tert-butyl-p}', 'q', 't', '{dime-y}', '{d-Abu}', 'r', 'y', 'm', '{3,3-Dip-a}', 's', '{3-(4-Bip)-a}', 'v', 'c']
+19:53:16 15-12-2025 - Sequences Generated - Iteration 7: 162001
+19:53:16 15-12-2025 - Duplicates Removed - Iteration 7': 135000
+20:00:37 15-12-2025 - Sequences Processing Time - Iteration 7: 0 hours, 7 minutes, 20 seconds
+21:49:27 15-12-2025 - ---Best candidates in this round: 25---
+21:49:27 15-12-2025 - ---Top Sequences: 116---
+21:49:27 15-12-2025 - Selecting the representative sequences from the Top...
+21:49:35 15-12-2025 - ---Number of Top representative sequences selected: 22---
+21:49:35 15-12-2025 - Iteration Time: 1 hours, 48 minutes, 57 seconds.
+21:49:35 15-12-2025 - /// Iteration 8 ///
+21:49:35 15-12-2025 - New positions: [3, 4]
+21:49:35 15-12-2025 - 30 Amino Acid to Mutate: ['{k-(4-Bba)}', '{allo-i}', 'e', '{dime-y}', '{h-r}', 'y', '{p-carboxyl-f}', '{(biotin-Ahx)-r}', '{acm-c}', 'l', '{a-N3}', '{(N-me)-a}', 'q', '{d-pentanoic(N3)}', '{Ally-G}', 'p', '{me-y}', 'w', '{h-p}', '{3-(4-Bip)-a}', '{pra}', 'v', 'f', '{3,3-Dip-a}', '{nap-a}', '{r-NO2}', 'k', '{biotin-r}', '{k-ac}', '{h-s}']
+21:49:35 15-12-2025 - Sequences Generated - Iteration 8: 19801
+21:49:35 15-12-2025 - Duplicates Removed - Iteration 8': 0
+21:50:39 15-12-2025 - Sequences Processing Time - Iteration 8: 0 hours, 1 minutes, 3 seconds
+22:04:05 15-12-2025 - ---Best candidates in this round: 14---
+22:04:05 15-12-2025 - ---Top Sequences: 99---
+22:04:05 15-12-2025 - Selecting the representative sequences from the Top...
+22:04:12 15-12-2025 - ---Number of Top representative sequences selected: 28---
+22:04:12 15-12-2025 - Iteration Time: 0 hours, 13 minutes, 33 seconds.
+22:04:12 15-12-2025 - /// Iteration 9 ///
+22:04:12 15-12-2025 - New positions: [8, 4]
+22:04:12 15-12-2025 - 30 Amino Acid to Mutate: ['y', '{4-hydrox-p}', '{(4-Bba)-r}', '{d-pentanoic(N3)}', 'c', '{o}', 'q', '{GlcNAc-asn}', 'd', '{d-Abu}', '{3-me-f}', '{biotin-r}', '{me-f}', '{f-(4-N3)}', '{h-r}', '{acm-c}', '{k-ac}', '{dime-y}', '{me-t}', 'e', '{Ally-G}', 'h', 'a', 'r', '{3,3-Dip-a}', '{allo-i}', '{4-tert-butyl-p}', '{nor-r}', '{allo-t}', 'l']
+22:04:13 15-12-2025 - Sequences Generated - Iteration 9: 18901
+22:04:13 15-12-2025 - Duplicates Removed - Iteration 9': 6300
+22:05:09 15-12-2025 - Sequences Processing Time - Iteration 9: 0 hours, 0 minutes, 56 seconds
+22:17:46 15-12-2025 - ---Best candidates in this round: 48---
+22:17:47 15-12-2025 - ---Top Sequences: 346---
+22:17:47 15-12-2025 - Selecting the representative sequences from the Top...
+22:17:58 15-12-2025 - ---Number of Top representative sequences selected: 28---
+22:17:58 15-12-2025 - Iteration Time: 0 hours, 12 minutes, 49 seconds.
+22:17:58 15-12-2025 - 
+Full Time: 7 hours, 59 minutes, 34 seconds.
+22:17:58 15-12-2025 - ///////// DONE /////////

@@ -2,6 +2,7 @@
 *.pt
 *.pth
 *.pyc
+*.html
 weigths/*
 results_algorithm/v1/*
 *.zip

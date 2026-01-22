@@ -1,0 +1,7 @@
+09:15:13 13-01-2026 - /// Initial Generation ///
+09:15:13 13-01-2026 - Number of Rounds: 9
+09:15:13 13-01-2026 - Seed: 10
+09:15:13 13-01-2026 - Model Name: final_273_atomic_level_drop_0_med_school_15
+09:15:23 13-01-2026 - 56 Amino Acids Filtered: ['h', 'r', 'k', 'i', 'f', 'l', 'w', 'a', 'm', 'p', 'c', 'n', 'v', 's', 'q', 'y', 'd', 'e', 't', '{h-s}', '{(N-me)-a}', '{acm-c}', '{me-y}', '{dime-y}', '{me-t}', '{d-Abu}', '{allo-t}', '{nap-a}', '{k-biotin}', '{biotin-r}', '{(biotin-Ahx)-r}', '{k-(4-Bba)}', '{(4-Bba)-r}', '{f-(4-N3)}', '{a-N3}', '{d-pentanoic(N3)}', '{r-NO2}', '{k-ac}', '{d-Cit}', '{h-p}', '{h-r}', '{nor-r}', '{photo-l}', '{pra}', '{p-carboxyl-f}', '{me-f}', '{Ally-G}', '{3,3-Dip-a}', '{3-me-f}', '{3-(4-Bip)-a}', '{4-tert-butyl-p}', '{α-me-l}', '{GlcNAc-asn}', '{4-hydrox-p}', '{allo-i}', '{o}']
+09:15:23 13-01-2026 - 30 Amino Acid to Mutate: ['{r-NO2}', 'k', '{nap-a}', '{(biotin-Ahx)-r}', '{o}', 'h', 's', '{biotin-r}', '{k-(4-Bba)}', 'e', '{nor-r}', 'c', '{allo-i}', '{f-(4-N3)}', '{3,3-Dip-a}', '{(N-me)-a}', 'f', 'y', '{dime-y}', '{pra}', '{allo-t}', 'm', '{me-y}', '{me-t}', '{d-pentanoic(N3)}', 'p', '{me-f}', '{acm-c}', '{a-N3}', 'q']
+09:15:23 13-01-2026 - Initial Positions: [6, 1, 4]

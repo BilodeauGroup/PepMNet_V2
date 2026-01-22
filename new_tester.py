@@ -23,14 +23,13 @@ device = device_information.device # Assign device (GPU or CPU)
 amino_acid_path = 'src/amino_acids.xlsx'
 has_targets = False
 
-name_output_csv = '260_sequences_experimental.csv'
-model_name = "260_atomic_level_med_school_13"
-result_num = "260_atomic_level"
-
+name_output_csv = 'Candidates_NCAA_substitutions_all_seeds.csv'
+model_name = "final_273_atomic_level_drop_0_med_school_15"
+result_num = "273_amp_grand_final_balanced"
 
 
 initial_testing = GeoDataset_1(
-                                raw_name='sequences_experimental.csv', #TODO
+                                raw_name='Candidates_NCAA_substitutions.csv', #TODO
                                 root='',
                                 index_x=0,
                                 index_y1=5,
@@ -59,7 +58,7 @@ pepmnet = amp_pepmnet(
                     ).to(device)
 
 batch_size = 500
-transfer_learning = False
+transfer_learning = True
 folds = list(range(1, 26)) if transfer_learning else [1, 2, 3, 4, 5]
 initial_testing_dataloader = DataLoader(initial_testing, batch_size, shuffle=False)
 

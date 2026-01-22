@@ -1,4 +1,4 @@
-# %%
+#%%
 import random
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -12,16 +12,29 @@ import numpy as np
 
 from utils_algorithm import *
 from pepfoundry.interface import PepFoundry
+import torch, gc
+
+# Limpiar variables de GPU si existen
+for var in ["pepmnet", "seqs", "test_scores", "distants", "latent_vectors"]:
+    if var in globals():
+        del globals()[var]
+
+gc.collect()
+torch.cuda.empty_cache()
+
+# Flag simple
+gpu_cleared = torch.cuda.memory_allocated() == 1
+print("GPU cleared:", gpu_cleared)
 
 parent = "rtvrctci{am}"
-experiment = 274 #EXPERIMENTO FINAL (nuevo)
+experiment = 275 #EXPERIMENTO FINAL (nuevo)
 non_natural_amino_acids = True
 seed = 10
 rounds = 9
 model_name = 'final_273_atomic_level_drop_0_med_school_15'
 max_k=100
 
-folder_name = f"results_algorithm/v2/{experiment}_seed_{seed}_max_k_{max_k}"
+folder_name = f"results_algorithm/v2/{experiment}_seed_{seed}"
 logger = setup_logger(experiment, folder_name)
 
 logger.info(f"/// Initial Generation ///")
@@ -74,13 +87,25 @@ df_initial_sequences_generated = generate_sequences(
                                                     prefix="D8"
                                                     )
 
-df_initial_sequences_generated.loc[0] = ['Parent',parent]
+parent_row = pd.DataFrame([{
+                            "Name": "Parent",
+                            "Sequence": parent
+                        }])
+
+df_top_sons_generated = pd.concat(
+                                [parent_row, df_initial_sequences_generated],
+                                ignore_index=True
+                            )
 
 # Remove sequences that are in med.school dataset
 df_initial_sequences_generated = df_initial_sequences_generated[
-                                                                ~df_initial_sequences_generated['Sequence'].isin(med_school_sequences) | 
-                                                                (df_initial_sequences_generated['Sequence'] == parent)  # Mantener la secuencia 'parent'
+                                                                ~df_initial_sequences_generated['Sequence'].isin(med_school_sequences)
                                                                 ]
+
+df_initial_sequences_generated = pd.concat(
+                                [parent_row, df_initial_sequences_generated],
+                                ignore_index=True
+                            )
 
 df_initial_sequences_generated.to_csv(f"{folder_name}/0_{experiment}_round_0_pos_{string_first_positions}_generated_sequences.csv", index=False) #TODO
 
@@ -246,7 +271,7 @@ testing_datasets = {}
 for i in range(rounds):
     logger.info(f"/// Iteration {i+1} ///")
     logger.info(f'New positions: {remaining_positions}')
-    
+    torch.cuda.empty_cache()
     top_sequences = df_top_sequences.copy()
     
     # Ensure reproducibility for amino acid sampling
@@ -281,7 +306,10 @@ for i in range(rounds):
     duplicated_count = df_top_sons_generated.duplicated(subset='Sequence').sum()
     df_top_sons_generated = df_top_sons_generated.drop_duplicates(subset='Sequence') #Remove duplicates
     
-    df_top_sons_generated.loc[0] = ['Parent',parent]
+    df_top_sons_generated = pd.concat(
+                                    [parent_row, df_top_sons_generated],
+                                    ignore_index=True
+                                )
     
     logger.info(f'Sequences Generated - Iteration {i+1}: {len(df_top_sons_generated)}')
     logger.info(f"Duplicates Removed - Iteration {i+1}': {duplicated_count}")
@@ -407,7 +435,7 @@ for i in range(rounds):
         logger.info("No sample kmeans applied")
     
     if len(df_top_sequences)>0:
-        df_top_sequences.to_csv(f"{folder_name}/3_{experiment}_round_0_pos_{string_first_positions}_top_representative_sequences.csv", index=False)
+        df_top_sequences.to_csv(f"{folder_name}/3_{experiment}_round_{i+1}_pos_{string_remaining_positions}_top_representative_sequences.csv", index=False)
     else:
         logger.info("/// NO MORE SEQUENCES TO CONTINUE ///")
         
@@ -429,22 +457,12 @@ if len(best)>0:
     df_best_final = pd.concat(best, ignore_index=True)
     df_best_final = df_best_final.drop_duplicates(subset='Sequence')
     # Ordenar de menor a mayor por μ_Distances con respecto a d8
-    df_best_final = df_best_final.sort_values(by=['μ_Distances', 'Sum_σ', 'μ_Score_1', 'μ_Score_2', 'μ_Score_3'],
-                                                ascending=[True, True, False, False, False]
-                                            )
+    df_best_final = df_best_final.sort_values(by=['μ_Score_1', 'μ_Score_2', 'μ_Score_3','Sum_σ','μ_Distances'],
+                                                ascending=[False, False, False,True, True]
+                                            ) #TODO como ordenar
     df_best_final.to_csv(f"{folder_name}/{experiment}_seed_{seed}_all_best_sequences.csv", index=False)
-    
-    # Condicional top 10
-    if len(df_best_final) < 10:
-        df_top10 = df_best_final
-    else:
-        df_top10 = df_best_final.head(10)
-    
-    df_top10.to_csv(
-                    f"{folder_name}/{experiment}_seed_{seed}_best_10_candidates.csv",
-                    index=False
-                    )
-    
+
+
     #TODO DEBERIA SELECCIONAR LAS TOP 10 y o una muestra representativa?
     
 

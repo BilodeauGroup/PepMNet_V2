@@ -9,10 +9,11 @@ results_algorithm/v1/*
 
 # Ignorar TODOS los CSV dentro de results_algorithm/v2/
 results_algorithm/v2/**/*.csv
+data/AMP/*.csv
+data/AMP/*.xlsx
 
-# PERO mantener estos dos tipos de archivos
+# PERO mantener estos dos tipos de archivos específicos
 !results_algorithm/v2/**/*_all_best_sequences.csv
 !results_algorithm/v2/**/*_best_10_candidates.csv
 !results_algorithm/v2/**/*_with_latent_vector.csv
-
 

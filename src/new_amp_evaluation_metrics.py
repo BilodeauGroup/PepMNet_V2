@@ -1,6 +1,6 @@
 #%%
-
 import pandas as pd
+import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.metrics import confusion_matrix, classification_report
 
@@ -50,8 +50,21 @@ def evaluate_and_save_confusion_matrices(df, tipo, result_directory, i):
     alamar_conf_matrix = confusion_matrix(alamar_true, alamar_pred, labels=['nonAMP', 'AMP'])
     
     # Imprimir los reportes
-    mic_class_report = classification_report(mic_true, mic_pred, target_names=['Worse', 'Same', 'Better'], output_dict=True, zero_division=0)
-    alamar_class_report = classification_report(alamar_true, alamar_pred, target_names=['nonAMP', 'AMP'], output_dict=True, zero_division=0)
+    mic_class_report = classification_report(mic_true,
+                                             mic_pred,
+                                             labels=['Worse', 'Same', 'Better'],
+                                             target_names=['Worse', 'Same', 'Better'],
+                                             output_dict=True,
+                                             zero_division=0
+                                             )
+    
+    alamar_class_report = classification_report(alamar_true,
+                                                alamar_pred,
+                                                labels=['nonAMP', 'AMP'],
+                                                target_names=['nonAMP', 'AMP'],
+                                                output_dict=True,
+                                                zero_division=0
+                                                )
     
     # MIC Pockets
     plt.figure(figsize=(8, 6))
@@ -104,8 +117,9 @@ def extract_metrics_from_class_report(class_report):
     
     :return: Diccionario con las métricas extraídas.
     """
+    
     metrics = {
-        'accuracy': class_report['accuracy'],  # Exactitud general
+        'accuracy': class_report.get('accuracy', np.nan),  # Exactitud general
         'avg_precision': class_report['macro avg']['precision'],  # Precisión promedio
         'avg_recall': class_report['macro avg']['recall'],  # Recall promedio
         'avg_f1_score': class_report['macro avg']['f1-score'],  # F1-score promedio

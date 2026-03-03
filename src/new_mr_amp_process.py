@@ -322,35 +322,59 @@ def amp_predict_test(
             
             # Store the targets for each output if available
             if has_targets:
+                # =========================
+                # LOSS POR MUESTRA (MIC + ALAMAR)
+                # =========================
+
                 loss_func_mic = torch.nn.BCEWithLogitsLoss(reduction='none')
                 loss_func_alamar = torch.nn.BCEWithLogitsLoss(reduction='none')
-                
+
                 y_mic, pred_mic = batch.y[:, :2], pred[:, :2]
                 y_alamar, pred_alamar = batch.y[:, 2], pred[:, 2]
-                
-                # MIC
+
+                batch_size = batch.y.size(0)
+
+                # Inicializar tensores por muestra
+                loss_mic_per_seq = torch.zeros(batch_size, device=pred.device)
+                loss_alamar_per_seq = torch.zeros(batch_size, device=pred.device)
+
+                # ===== MIC =====
                 mask_valid_mic = ~torch.isnan(y_mic).any(dim=1)
-                y_mic_valid = y_mic[mask_valid_mic]
-                pred_mic_valid = pred_mic[mask_valid_mic]
-                
-                per_sample_loss_mic = loss_func_mic(pred_mic_valid, y_mic_valid).mean(dim=1)  # Promedio por fila (2 columnas -> 1 valor por muestra)
-                
-                # Alamar
+                if mask_valid_mic.any():
+                    y_mic_valid = y_mic[mask_valid_mic]
+                    pred_mic_valid = pred_mic[mask_valid_mic]
+
+                    per_sample_loss_mic = loss_func_mic(
+                                                        pred_mic_valid,
+                                                        y_mic_valid
+                                                        ).mean(dim=1)
+
+                    loss_mic_per_seq[mask_valid_mic] = per_sample_loss_mic
+
+                # ===== ALAMAR =====
                 mask_valid_alamar = ~torch.isnan(y_alamar)
-                y_alamar_valid = y_alamar[mask_valid_alamar]
-                pred_alamar_valid = pred_alamar[mask_valid_alamar]
-                
-                per_sample_loss_alamar = loss_func_alamar(pred_alamar_valid, y_alamar_valid)  # Ya es 1D
-                
-                # Total por muestra
-                loss_per_sequence = torch.zeros(batch.y.size(0), device=pred.device)  # Inicializar
-                loss_per_sequence[mask_valid_mic] += per_sample_loss_mic
-                loss_per_sequence[mask_valid_alamar] += per_sample_loss_alamar
-                
-                # Ahora tienes la pérdida total por muestra en `loss_per_sequence`
-                list_loss_per_sequence = loss_per_sequence.detach().cpu().tolist()  # Convertir a lista
-                
-                losses.extend(list_loss_per_sequence)
+                if mask_valid_alamar.any():
+                    y_alamar_valid = y_alamar[mask_valid_alamar]
+                    pred_alamar_valid = pred_alamar[mask_valid_alamar]
+
+                    per_sample_loss_alamar = loss_func_alamar(
+                                                            pred_alamar_valid,
+                                                            y_alamar_valid
+                                                        )
+
+                    loss_alamar_per_seq[mask_valid_alamar] = per_sample_loss_alamar
+
+                # ===== TOTAL =====
+                loss_total_per_seq = loss_mic_per_seq + loss_alamar_per_seq
+
+                # Guardar como lista de 3 valores
+                for i in range(batch_size):
+                    losses.append([
+                        float(loss_total_per_seq[i].item()),
+                        float(loss_mic_per_seq[i].item()),
+                        float(loss_alamar_per_seq[i].item())
+                    ])
+
                 targets_all.extend(batch.y.cpu().numpy())
     
     

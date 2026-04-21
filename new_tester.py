@@ -21,18 +21,18 @@ from src.new_amp_evaluation_metrics import evaluating_predictions, evaluate_and_
 device_information = device_info()
 device = device_information.device # Assign device (GPU or CPU)
 amino_acid_path = 'src/amino_acids.xlsx'
-has_targets = True
+has_targets = False
 
-result_num = "260_model_on_testing_13_losses"
-name_output_csv = '260_model_on_testing_13_losses.csv'
-model_name = "260_atomic_level_med_school_13"
+result_num = "2_batch_sequences_experimental_273"
+name_output_csv = '2_batch_sequences_experimental_273.csv'
+model_name = "final_273_atomic_level_drop_0_med_school_15"
 
 
 
 initial_testing = GeoDataset_1(
-                                raw_name='data/AMP/test_13 copy_with_d8.xlsx', #TODO
+                                raw_name='2_batch_sequences_experimental.csv', #TODO
                                 root='',
-                                index_x=3,
+                                index_x=0,
                                 index_y1=8,
                                 index_y2=9,
                                 index_y3=10,
@@ -168,7 +168,7 @@ if has_targets:
 
     for prop in range(1, 4):
         df_scores[f'Prediction_{prop}'] = (
-                                            df_scores[f'Average Target {prop}'] >= 0.5
+                                            df_scores[f'Average Target {prop}'] > 0.50
                                         ).astype(int)
         
     # =========================
@@ -215,7 +215,7 @@ if has_targets:
     # Guardar CSV
     # =========================
 
-    df_testing.to_csv(f"{name_output_csv}", index=False)
+    df_testing.to_csv(f'{result_directory}/{name_output_csv}', index=False)
 
     # =========================
     # Evaluación
@@ -310,4 +310,5 @@ else:
 
 print('///////// DONE /////////')
 
+#%%
 #%%

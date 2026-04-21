@@ -722,7 +722,7 @@ for prop in range(1, 4):  # Iterar sobre las propiedades (1, 2, 3)
 
 # Calcular las predicciones basadas en el promedio con un umbral de 0.5
 for prop in range(1, 4):  # Iterar sobre las propiedades (1, 2, 3)
-    df_scores[f'Prediction_{prop}'] = (df_scores[f'Average Target {prop}'] >= 0.7).astype(int)
+    df_scores[f'Prediction_{prop}'] = (df_scores[f'Average Target {prop}'] >= 0.6).astype(int)
 
 for prop in range(1, 4):  # Propiedades 1, 2, 3
     df_scores[f'Std Prediction {prop}'] = np.std(

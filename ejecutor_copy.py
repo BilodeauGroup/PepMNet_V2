@@ -3,17 +3,17 @@ import subprocess
 import pandas as pd
 import os
 
-pcts =[20, 30, 40, 50, 60, 70, 80, 90, 100]
-replicates = [1, 2, 3]
+pcts =[10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
+seeds = [42, 123, 999]
 
 for pct in pcts:
-    for rpl in replicates:
-        result = f"261_med_school_13_{pct}%_{rpl}"
+    for seed in seeds:
+        result = f"261_med_school_13_{pct}%_split{seed}"
         result_directory = f"results/AMP/{result}"
 
         if not os.path.exists(result_directory):
             os.makedirs(result_directory)
-        train_path = f'data/AMP/train_13_{pct}%.xlsx'
+        train_path = f'data/AMP/train_13_{pct}%_split{seed}.xlsx'
         test_path = f'data/AMP/test_13.xlsx' #data/AMP/test_13.xlsx
         TL_model = 'weights/AMP/000_AmpHGT_Ruiz_balanced_300_epoch_70_batch' #best model hasta ahora
         activation_f = "swish"

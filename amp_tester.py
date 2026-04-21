@@ -18,13 +18,13 @@ import numpy as np
 device_information = device_info()
 device = device_information.device # Assign device (GPU or CPU)
 batch_size = 100
-threshold = 0.5
-has_targets = True  # Set to True if test set has labels (targets). Otherwise, None.
+threshold = 0.6
+has_targets = False  # Set to True if test set has labels (targets). Otherwise, None.
 append_latent = True
 #data/AMP/AmpHGT/training_p_21865_n_39854_notation_ok.csv
 #data/AMP/AmpHGT/testing_clean_no_duplicates.csv
-dataset_path = 'data/AMP/AmpHGT/cpp_training_p_21865_n_39854_notation_ok.csv'
-output_name = 'cpp_training_p_21865_n_39854_notation_ok_processed'
+dataset_path = 'data/AMP/test_13.xlsx'
+output_name = 'binary_classification_test_13'
 
 
 # Load/Processing the dataset using GeoDataset_1, specifying the file paths independent test dataset
@@ -38,7 +38,7 @@ output_name = 'cpp_training_p_21865_n_39854_notation_ok_processed'
 indep_testing_dataset = GeoDataset_1(
                                     raw_name=dataset_path,
                                     root='',
-                                    index_x=0,
+                                    index_x=3,
                                     index_y=-1,
                                     has_targets=has_targets
                                     )
@@ -88,8 +88,8 @@ folds_latent_vectors = []
 folds = [1, 2, 3, 4, 5]
 
 for fold in folds:
-    # Load the weights for the corresponding fold
-    weights_file = f"weights/AMP/CPP_000_AmpHGT_original_training_testing_70_batch_100_epochs/best_model_weights_fold_{fold}.pth"
+    # Load the weights for the corresponding fold 
+    weights_file = f"weights/AMP/000_AmpHGT_Ruiz_balanced_300_epoch_70_batch/best_model_weights_fold_{fold}.pth"
     
     if has_targets:
         # Predict using the loaded model

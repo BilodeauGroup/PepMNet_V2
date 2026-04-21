@@ -36,7 +36,7 @@ if not filtered_files:
     print("No hay archivos para commitear después de filtrar archivos grandes o ignorados.")
     exit()
 
-batch_size = 10
+batch_size = 100
 num_batches = math.ceil(len(filtered_files) / batch_size)
 
 print(f"Total archivos a commitear: {len(filtered_files)}")

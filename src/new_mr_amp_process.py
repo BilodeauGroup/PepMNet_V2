@@ -310,7 +310,7 @@ def amp_predict_test(
                 latent_vectors.extend(np.round(latents.cpu().numpy().astype(np.float64), 3)) #
             
             pred_rounded = torch.where(
-                                        score > 0.50,
+                                        score > 0.60,
                                         torch.tensor(1.0, device=device),
                                         torch.tensor(0.0, device=device)
                                         ).cpu().numpy()

@@ -1,0 +1,72 @@
+Metric,Value
+node_features,24.0
+edge_features,16.0
+initial_dim_gcn,24.0
+edge_dim_feature,16.0
+hidden_dim_nn_1,20.0
+hidden_dim_nn_2,20.0
+hidden_dim_gat_0,50.0
+hidden_dim_fcn_1,100.0
+hidden_dim_fcn_2,20.0
+hidden_dim_fcn_3,10.0
+batch_size,50.0
+learning_rate,0.001
+weight_decay,0.01
+number_of_epochs,100.0
+time_preprocessing,0.2165
+time_fold_training,18.2082
+total_time,1.0696
+Training MIC Accuracy,0.495
+Training MIC Avg Precision,0.6038
+Training MIC Avg Recall,0.5829
+Training MIC Avg F1 Score,0.4909
+Training MIC Worse Precision,1.0
+Training MIC Worse Recall,0.5238
+Training MIC Worse F1 Score,0.6875
+Training MIC Same Precision,0.5
+Training MIC Same Recall,0.225
+Training MIC Same F1 Score,0.3103
+Training MIC Better Precision,0.3115
+Training MIC Better Recall,1.0
+Training MIC Better F1 Score,0.475
+Validation MIC Accuracy,0.2727
+Validation MIC Avg Precision,0.6225
+Validation MIC Avg Recall,0.4667
+Validation MIC Avg F1 Score,0.2736
+Validation MIC Worse Precision,0.75
+Validation MIC Worse Recall,0.3
+Validation MIC Worse F1 Score,0.4286
+Validation MIC Same Precision,1.0
+Validation MIC Same Recall,0.1
+Validation MIC Same F1 Score,0.1818
+Validation MIC Better Precision,0.1176
+Validation MIC Better Recall,1.0
+Validation MIC Better F1 Score,0.2105
+Training Alamar Accuracy,0.9135
+Training Alamar Avg Precision,0.9022
+Training Alamar Avg Recall,0.9328
+Training Alamar Avg F1 Score,0.9098
+Training Alamar NonAMP Precision,1.0
+Training Alamar NonAMP Recall,0.8657
+Training Alamar NonAMP F1 Score,0.928
+Training Alamar AMP Precision,0.8043
+Training Alamar AMP Recall,1.0
+Training Alamar AMP F1 Score,0.8916
+Validation Alamar Accuracy,0.75
+Validation Alamar Avg Precision,0.6875
+Validation Alamar Avg Recall,0.7222
+Validation Alamar Avg F1 Score,0.6975
+Validation Alamar NonAMP Precision,0.875
+Validation Alamar NonAMP Recall,0.7778
+Validation Alamar NonAMP F1 Score,0.8235
+Validation Alamar AMP Precision,0.5
+Validation Alamar AMP Recall,0.6667
+Validation Alamar AMP F1 Score,0.5714
+Training Full Accuracy,0.707
+Training Full Precision,0.2923
+Training Full Recall,1.0
+Training Full F1 Score,0.4524
+Validation Full Accuracy,0.5641
+Validation Full Precision,0.1053
+Validation Full Recall,1.0
+Validation Full F1 Score,0.1905

@@ -3,7 +3,7 @@ import os
 import torch
 from torch_geometric.data import InMemoryDataset
 
-from src.new_mr_utils import sequences_geodata_1
+from src.new_utils import sequences_geodata_1
 from src.device import device_info
 from pepfoundry.interface import PepFoundry
 

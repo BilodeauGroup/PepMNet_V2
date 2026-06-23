@@ -17,3 +17,8 @@ figures/results_algorithm/v1/**/*.csv
 !results_algorithm/v2/**/*_best_10_candidates.csv
 !results_algorithm/v2/**/*_with_latent_vector.csv
 
+# Ignorar directorios cache
+cache_fingerprints/
+cache_molecule_files/
+figures/figures_paper.ipynb
+

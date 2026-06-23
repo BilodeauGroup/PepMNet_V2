@@ -2,15 +2,15 @@
 import random
 import pandas as pd
 import matplotlib.pyplot as plt
-from src.new_mr_data import GeoDataset_1
+from src.new_data import GeoDataset_1
 import time
 from torch_geometric.loader import DataLoader
-from src.new_mr_amp_model import amp_pepmnet
+from src.new_amp_model import amp_pepmnet
 from src.device import device_info
-from src.new_mr_amp_process import amp_predict_test
+from src.new_amp_process import amp_predict_test
 import numpy as np
 
-from utils_algorithm import *
+from src.utils_algorithm import *
 from pepfoundry.interface import PepFoundry
 import torch, gc
 
@@ -478,21 +478,3 @@ logger.info(f'\nFull Time: {hours} hours, {minutes} minutes, {seconds} seconds.'
 logger.info('///////// DONE /////////')
 
 
-
-
-
-# %%
-""" import pandas as pd
-
-# Cargar el CSV
-df = pd.read_csv('91_seed_42/912_round_5_pos_8_star_sequences.csv')  # Reemplaza 'tu_archivo.csv' con el nombre de tu archivo
-df = df[
-        (df["μ_Score_1"] > 0.8) & 
-        (df["μ_Score_2"] > 0.8) & 
-        (df["μ_Score_3"] > 0.8) & 
-        (df["Sum_σ"] < df["Sum_σ"].median()) 
-        ]
-# Mostrar las columnas 2 a 5 (índices 1 a 4, porque Python empieza en 0)
-print(df.iloc[:, 1:6].head(10)) """
-
-# %%

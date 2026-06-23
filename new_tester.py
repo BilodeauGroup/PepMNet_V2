@@ -3,12 +3,12 @@ import random
 import pandas as pd
 import re
 import itertools  
-from src.new_mr_data import GeoDataset_1  
+from src.new_data import GeoDataset_1  
 import time
 from torch_geometric.loader import DataLoader
-from src.new_mr_amp_model import amp_pepmnet
+from src.new_amp_model import amp_pepmnet
 from src.device import device_info
-from src.new_mr_amp_process import amp_predict_test
+from src.new_amp_process import amp_predict_test
 import numpy as np
 import os
 

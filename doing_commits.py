@@ -48,16 +48,15 @@ for i in range(num_batches):
     # Agregar archivos (maneja nombres con espacios)
     run("git add " + " ".join(f'"{f}"' for f in batch_files))
 
-    part_number = 101 + i + 1
-    commit_msg = f"adding results part {part_number}"
+    commit_msg = f"cleaning_repository_{i}"
     try:
         run(f'git commit -m "{commit_msg}"')
     except subprocess.CalledProcessError:
-        print(f"⚠ No se pudo commitear batch {part_number}, quizá no había cambios.")
+        print(f"⚠ No se pudo commitear batch {i}, quizá no había cambios.")
         continue
 
     run("git push")
-    print(f"✔ Batch {part_number} OK\n")
+    print(f"✔ Batch {i} OK\n")
 
 print("\n🎉 Listo!")
 # %%

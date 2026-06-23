@@ -38,15 +38,7 @@ The framework integrates PepMNet (hierarchical graph-based peptide property pred
 
 ---
 
-## Quick Start
-
-### Requirements
-
-- Python 3.7+
-- CUDA-capable GPU (optional but recommended)
-- Conda
-
-### Installation
+## Installation
 
 ```bash
 # Clone the repository
@@ -63,7 +55,7 @@ pip install git+https://github.com/BilodeauGroup/PepFoundry.git
 
 ---
 
-## Environment Setup
+### Environment Setup
 
 This project includes an `environment.yml` file for setting up the development environment. See [Quick Start](#quick-start) above for installation instructions.
 
@@ -84,11 +76,11 @@ https://zenodo.org/communities/pepmnet_v2
 
 The datasets used in this project for Pretraining the model were sourced from the following reference:
 
-**Ruiz Puentes, P.; Henao, M. C.; Cifuentes, J.; Muñoz-Camargo, C.; Reyes, L. H.; Cruz, J. C.; Arbeláez, P.**
+- **Ruiz Puentes, P.; Henao, M. C.; Cifuentes, J.; Muñoz-Camargo, C.; Reyes, L. H.; Cruz, J. C.; Arbeláez, P.**
 *Rational Discovery of Antimicrobial Peptides by Means of Artificial Intelligence.* Membranes 2022, 12 (7), 708.
 DOI: [https://doi.org/10.3390/membranes12070708](https://doi.org/10.3390/membranes12070708)
 
-He, Y., Song, X., Wan, H. et al. *AmpHGT: expanding prediction of antimicrobial activity in peptides containing non-canonical amino acids using multi-view constrained heterogeneous graph transformer.* BMC Biol 23, 184 (2025).
+- **He, Y., Song, X., Wan, H. et al.** *AmpHGT: expanding prediction of antimicrobial activity in peptides containing non-canonical amino acids using multi-view constrained heterogeneous graph transformer.* BMC Biol 23, 184 (2025).
 [https://doi.org/10.1186/s12915-025-02253-4](https://doi.org/10.1186/s12915-025-02253-4)
 
 *Please ensure to cite this paper if you use these datasets.
@@ -153,9 +145,7 @@ Garzon Otero, D.; Akbari, O.; Mandapati, A.; Bilodeau, C. PepFoundry: A Pipeline
 
 For questions, issues, or feedback, please contact the authors or open an issue on the GitHub repository:
 - **GitHub**: [BilodeauGroup/PepMNet_V2](https://github.com/BilodeauGroup/PepMNet_V2)
-- **Email**: Contact the Bilodeau Group
 ---
 
 ## License
-
-This project is released under the [License Type] license. Please see the LICENSE file for details.
+(PENDING)

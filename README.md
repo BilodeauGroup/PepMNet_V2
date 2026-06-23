@@ -5,7 +5,6 @@
   <img src="fig/pepmnet_v2.png" alt="PepMNet_2" width="1000"/>
 </p
 
- ---
 
 # 1. Environment Setup
 
@@ -41,7 +40,7 @@ iv-Installing PepFoundry from GitHub
   <img src="fig/logo_pepfoundry.svg" alt="PepFoundry" width="1000"/>
 </p
 
-```bash
+```sh
 pip install git+https://github.com/BilodeauGroup/PepFoundry.git
 ```
 

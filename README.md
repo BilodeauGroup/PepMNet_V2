@@ -2,6 +2,11 @@
 
 ![](https://github.com/danielgarzonotero/PepMNet/blob/main/PepMNet.gif)
 
+<p align="center">
+  <img src="fig/pepmnet_v2.png" alt="PepMNet_2" width="1000"/>
+</p
+
+
 # 1. Environment Setup...
 
 This project includes an `environment.yml` file for setting up the development environment.
@@ -11,7 +16,7 @@ This project includes an `environment.yml` file for setting up the development e
 i- Clone this repository:
 
 ```bash
-git clone https://github.com/danielgarzonotero/PepMNet.git
+git clone https://github.com/BilodeauGroup/PepMNet_V2.git
 ```
 
 ```bash
@@ -30,17 +35,22 @@ iii- Activate the environment:
 conda activate pepmnet
 ```
 
+iv-Installing PepFoundry from GitHub
+
+<p align="center">
+  <img src="fig/logo_pepfoundry.svg" alt="PepFoundry" width="1000"/>
+</p
+
+```Shell
+pip install git+https://github.com/BilodeauGroup/PepFoundry.git
+```
+
 # 2. Processed Datasets
 
 ## AMP
 
 The processed datasets used in this project can be found here:
 https://zenodo.org/communities/pepmnet
-
-For each dataset, the 3 .pt files must be saved in the directory:
-data/AMP/dataset Ruiz/***"datasetname"***_processed/processed/
-
-<img src="data/AMP_processed.png" alt="Descripción de la imagen" width="200" height="200"/>
 
 **Reference**
 
@@ -49,6 +59,9 @@ The datasets used in this project were sourced from the following reference:
 **Ruiz Puentes, P.; Henao, M. C.; Cifuentes, J.; Muñoz-Camargo, C.; Reyes, L. H.; Cruz, J. C.; Arbeláez, P.**
 *Rational Discovery of Antimicrobial Peptides by Means of Artificial Intelligence.* Membranes 2022, 12 (7), 708.
 DOI: [https://doi.org/10.3390/membranes12070708](https://doi.org/10.3390/membranes12070708)
+
+He, Y., Song, X., Wan, H. et al. *AmpHGT: expanding prediction of antimicrobial activity in peptides containing non-canonical amino acids using multi-view constrained heterogeneous graph transformer.* BMC Biol 23, 184 (2025).
+[https://doi.org/10.1186/s12915-025-02253-4](https://doi.org/10.1186/s12915-025-02253-4)
 
 Please ensure to cite this paper if you use these datasets.
 

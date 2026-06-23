@@ -1,4 +1,4 @@
-# PepMNet
+# Deep Learning-Guided Design of Non-Canonical Antimicrobial Peptides with Enhanced Activity Against Klebsiella Pneumonia (PepMNet V2)
 
 <p align="center">
   <img src="fig/pepmnet_v2.png" alt="PepMNet_2" width="1000"/>

@@ -84,7 +84,7 @@ To test independent sequences or datasets using the gran-ensemble model for MIC 
 
 # 5. Retraining
 
-To retrain the model or finetune, please refer to the scripts [`ejecutor.py`](https://github.com/BilodeauGroup/PepMNet_V2/blob/main/ejecutor.py) and [`ejecutor.py`](https://github.com/BilodeauGroup/PepMNet_V2/blob/main/new_tunnig.py) these scripts handle the full fine-tuning process, including data preprocessing, model configuration, and training. You can adjust hyperparameters, dataset paths, and other settings within the scripts to suit your specific requirements.
+To retrain the model or finetune, please refer to the scripts [`ejecutor.py`](https://github.com/BilodeauGroup/PepMNet_V2/blob/main/ejecutor.py) and [`new_tunning.py`](https://github.com/BilodeauGroup/PepMNet_V2/blob/main/new_tunnig.py) these scripts handle the full fine-tuning process, including data preprocessing, model configuration, and training. You can adjust hyperparameters, dataset paths, and other settings within the scripts to suit your specific requirements.
 
 # 6. Citation
 

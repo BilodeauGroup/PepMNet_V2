@@ -1,14 +1,10 @@
 # PepMNet
 
-![](https://github.com/danielgarzonotero/PepMNet/blob/main/PepMNet.gif)
-
 <p align="center">
   <img src="fig/pepmnet_v2.png" alt="PepMNet_2" width="1000"/>
 </p
 
-
-
-# 1. Environment Setup...
+# 1. Environment Setup
 
 This project includes an `environment.yml` file for setting up the development environment.
 
@@ -42,9 +38,11 @@ iv-Installing PepFoundry from GitHub
   <img src="fig/logo_pepfoundry.svg" alt="PepFoundry" width="1000"/>
 </p
 
-```Shell
+```bash
 pip install git+https://github.com/BilodeauGroup/PepFoundry.git
 ```
+
+
 
 # 2. Processed Datasets
 
@@ -80,8 +78,9 @@ data/RT/***"datasetname"***_processed/processed/
 
 **References**
 
+
 | File Name           | HPLC Type | Reference          |
-| ------------------- | --------- | ------------------ |
+| --------------------- | ----------- | -------------------- |
 | hela_mod.csv        | RPLC      | Sharma et al.      |
 | yeast_unmod.csv     | RPLC      | Nagaraj et al.     |
 | misc_dia.csv        | RPLC      | Rosenberger et al. |

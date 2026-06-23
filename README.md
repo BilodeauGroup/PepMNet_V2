@@ -1,8 +1,11 @@
 # PepMNet
 
+
 <p align="center">
   <img src="fig/pepmnet_v2.png" alt="PepMNet_2" width="1000"/>
 </p
+
+ ---
 
 # 1. Environment Setup
 
@@ -41,8 +44,6 @@ iv-Installing PepFoundry from GitHub
 ```bash
 pip install git+https://github.com/BilodeauGroup/PepFoundry.git
 ```
-
-
 
 # 2. Processed Datasets
 

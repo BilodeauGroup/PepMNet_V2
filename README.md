@@ -84,7 +84,7 @@ To test independent sequences or datasets using the gran-ensemble model for MIC 
 
 # 5. Retraining
 
-To retrain the model or finetune, please refer to the scripts [`ejecutor.py`](https://github.com/BilodeauGroup/PepMNet_V2/blob/main/ejecutor.py) and [`ejecutor.py`](https://github.com/BilodeauGroup/PepMNet_V2/blob/main/ejecutor.py) these scripts handle the full training process, including data preprocessing, model configuration, and training. You can adjust hyperparameters, dataset paths, and other settings within the scripts to suit your specific requirements.
+To retrain the model or finetune, please refer to the scripts [`ejecutor.py`](https://github.com/BilodeauGroup/PepMNet_V2/blob/main/ejecutor.py) and [`ejecutor.py`](https://github.com/BilodeauGroup/PepMNet_V2/blob/main/new_tunnig.py) these scripts handle the full fine-tuning process, including data preprocessing, model configuration, and training. You can adjust hyperparameters, dataset paths, and other settings within the scripts to suit your specific requirements.
 
 # 6. Citation
 
@@ -94,4 +94,10 @@ See [&#39;paper&#39;](https://pubs.rsc.org/en/content/articlelanding/2025/me/d4m
 Garzon Otero, D.; Akbari, O.; Bilodeau, C. PepMNet: A Hybrid Deep Learning Model for
 Predicting Peptide Properties Using Hierarchical Graph Representations. Mol. Syst. Des.
 Eng. 2025, 10.1039.D4ME00172A. https://doi.org/10.1039/D4ME00172A.
+```
+```bash
+Garzon Otero, D.; Akbari, O.; Mandapati, A.; Bilodeau, C. PepFoundry: A Pipeline for Building Machine-Learning Ready Representations of Nonstandard Peptides Containing Cycles, Non-natural Residues, Polymer Units, and More. J. Chem. Inf. Model. ASAP. https://doi.org/10.1021/acs.jcim.5c02629
+```
+```bash
+Garzon Otero, D.; Akbari, O.; Mandapati, A.; Bilodeau, C. PepFoundry: A Pipeline for Building Machine-Learning Ready Representations of Nonstandard Peptides Containing Cycles, Non-natural Residues, Polymer Units, and More. J. Chem. Inf. Model. ASAP. https://doi.org/10.1021/acs.jcim.5c02629
 ```

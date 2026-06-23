@@ -1,0 +1,72 @@
+Metric,Value
+node_features,24.0
+edge_features,16.0
+initial_dim_gcn,24.0
+edge_dim_feature,16.0
+hidden_dim_nn_1,20.0
+hidden_dim_nn_2,20.0
+hidden_dim_gat_0,50.0
+hidden_dim_fcn_1,100.0
+hidden_dim_fcn_2,20.0
+hidden_dim_fcn_3,10.0
+batch_size,50.0
+learning_rate,0.001
+weight_decay,0.01
+number_of_epochs,100.0
+time_preprocessing,0.2189
+time_fold_training,1.1645
+total_time,0.9456
+Training MIC Accuracy,0.8966
+Training MIC Avg Precision,0.8782
+Training MIC Avg Recall,0.913
+Training MIC Avg F1 Score,0.8873
+Training MIC Worse Precision,0.907
+Training MIC Worse Recall,0.9512
+Training MIC Worse F1 Score,0.9286
+Training MIC Same Precision,0.963
+Training MIC Same Recall,0.7879
+Training MIC Same F1 Score,0.8667
+Training MIC Better Precision,0.7647
+Training MIC Better Recall,1.0
+Training MIC Better F1 Score,0.8667
+Validation MIC Accuracy,0.4211
+Validation MIC Avg Precision,0.4048
+Validation MIC Avg Recall,0.5476
+Validation MIC Avg F1 Score,0.39
+Validation MIC Worse Precision,0.7143
+Validation MIC Worse Recall,0.5
+Validation MIC Worse F1 Score,0.5882
+Validation MIC Same Precision,0.25
+Validation MIC Same Recall,0.1429
+Validation MIC Same F1 Score,0.1818
+Validation MIC Better Precision,0.25
+Validation MIC Better Recall,1.0
+Validation MIC Better F1 Score,0.4
+Training Alamar Accuracy,0.9892
+Training Alamar Avg Precision,0.9918
+Training Alamar Avg Recall,0.9848
+Training Alamar Avg F1 Score,0.9882
+Training Alamar NonAMP Precision,0.9836
+Training Alamar NonAMP Recall,1.0
+Training Alamar NonAMP F1 Score,0.9917
+Training Alamar AMP Precision,1.0
+Training Alamar AMP Recall,0.9697
+Training Alamar AMP F1 Score,0.9846
+Validation Alamar Accuracy,0.7778
+Validation Alamar Avg Precision,0.7336
+Validation Alamar Avg Recall,0.7336
+Validation Alamar Avg F1 Score,0.7336
+Validation Alamar NonAMP Precision,0.8421
+Validation Alamar NonAMP Recall,0.8421
+Validation Alamar NonAMP F1 Score,0.8421
+Validation Alamar AMP Precision,0.625
+Validation Alamar AMP Recall,0.625
+Validation Alamar AMP F1 Score,0.625
+Training Full Accuracy,0.9635
+Training Full Precision,0.7222
+Training Full Recall,1.0
+Training Full F1 Score,0.8387
+Validation Full Accuracy,0.8286
+Validation Full Precision,0.25
+Validation Full Recall,1.0
+Validation Full F1 Score,0.4

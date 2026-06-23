@@ -48,7 +48,7 @@ for i in range(num_batches):
     # Agregar archivos (maneja nombres con espacios)
     run("git add " + " ".join(f'"{f}"' for f in batch_files))
 
-    commit_msg = f"cleaning_repository_{i}"
+    commit_msg = f"cleaning_repository_v2_{i}"
     try:
         run(f'git commit -m "{commit_msg}"')
     except subprocess.CalledProcessError:

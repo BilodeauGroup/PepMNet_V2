@@ -50,6 +50,7 @@ conda activate pepmnet
 <p align="center">
   <img src="fig/logo_pepfoundry.svg" alt="PepFoundry" width="1000"/>
 </p>
+
 ```bash
 pip install git+https://github.com/BilodeauGroup/PepFoundry.git
 ```

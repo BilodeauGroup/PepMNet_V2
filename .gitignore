@@ -11,6 +11,8 @@ results_algorithm/v1/*
 results_algorithm/v2/**/*.csv
 figures/results_algorithm/v2/**/*.csv
 figures/results_algorithm/v1/**/*.csv
+data/AMP/273_amp_grand_final_balanced_latents.csv
+data/AMP/273_amp_grand_final_balanced_latents.csv
 
 # PERO mantener estos dos tipos de archivos específicos
 !results_algorithm/v2/**/*_all_best_sequences.csv

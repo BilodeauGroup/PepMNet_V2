@@ -88,16 +88,17 @@ To retrain the model or finetune, please refer to the scripts [`ejecutor.py`](ht
 
 # 6. Citation
 
-See [&#39;paper&#39;](https://pubs.rsc.org/en/content/articlelanding/2025/me/d4me00172a) and the citation:
-
+### PepMNet
 ```bash
 Garzon Otero, D.; Akbari, O.; Bilodeau, C. PepMNet: A Hybrid Deep Learning Model for
 Predicting Peptide Properties Using Hierarchical Graph Representations. Mol. Syst. Des.
 Eng. 2025, 10.1039.D4ME00172A. https://doi.org/10.1039/D4ME00172A.
 ```
+### PepFoundry
 ```bash
 Garzon Otero, D.; Akbari, O.; Mandapati, A.; Bilodeau, C. PepFoundry: A Pipeline for Building Machine-Learning Ready Representations of Nonstandard Peptides Containing Cycles, Non-natural Residues, Polymer Units, and More. J. Chem. Inf. Model. ASAP. https://doi.org/10.1021/acs.jcim.5c02629
 ```
+## Deep Learning-Guided Design of Non-Canonical Antimicrobial Peptides with Enhanced Activity Against Klebsiella Pneumonia
 ```bash
 (PENDING)
 ```

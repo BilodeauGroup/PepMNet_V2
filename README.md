@@ -1,9 +1,8 @@
-
 # PepMNet
 
 ![](https://github.com/danielgarzonotero/PepMNet/blob/main/PepMNet.gif)
 
-# 1. Environment Setup
+# 1. Environment Setup...
 
 This project includes an `environment.yml` file for setting up the development environment.
 

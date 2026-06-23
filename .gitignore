@@ -20,5 +20,5 @@ figures/results_algorithm/v1/**/*.csv
 # Ignorar directorios cache
 cache_fingerprints/
 cache_molecule_files/
-figures/figures_paper.ipynb
+
 

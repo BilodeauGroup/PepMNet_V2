@@ -26,42 +26,35 @@ The framework integrates PepMNet (hierarchical graph-based peptide property pred
 
 ---
 
-## Table of Contents
-
-1. [Quick Start](#quick-start)
-2. [Environment Setup](#environment-setup)
-3. [Processed Datasets](#processed-datasets)
-4. [Pretrained Models](#pretrained-models)
-5. [Testing Independent Datasets](#testing-independent-datasets)
-6. [Retraining & Fine-tuning](#retraining--fine-tuning)
-7. [Citation](#citation)
-
----
-
 ## Installation
+This project includes an `environment.yml` file for setting up the development environment.
 
 ```bash
 # Clone the repository
 git clone https://github.com/BilodeauGroup/PepMNet_V2.git
+```
+```bash
 cd PepMNet_V2
-
-# Create and activate environment
-conda env create -f environment.yml
-conda activate pepmnet
-
-# Install PepFoundry
-pip install git+https://github.com/BilodeauGroup/PepFoundry.git
 ```
 
----
+# Create and activate environment
+```bash
+conda env create -f environment.yml
+```
 
-### Environment Setup
+```bash
+conda activate pepmnet
+```
 
-This project includes an `environment.yml` file for setting up the development environment. See [Quick Start](#quick-start) above for installation instructions.
-
+# Install PepFoundry
 <p align="center">
   <img src="fig/logo_pepfoundry.svg" alt="PepFoundry" width="1000"/>
 </p>
+```bash
+pip install git+https://github.com/BilodeauGroup/PepFoundry.git
+```
+
+
 
 ---
 

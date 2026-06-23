@@ -130,44 +130,30 @@ If you use this work please cite the following papers:
 
 ### Deep Learning-Guided Design of Non-Canonical Antimicrobial Peptides
 
-```bibtex
+```bash
 (PENDING)
 ```
 
 ### PepMNet
 
-```bibtex
-@article{GarzonOtero2025_PepMNet,
-  author = {Garzon Otero, D. and Akbari, O. and Bilodeau, C.},
-  title = {PepMNet: A Hybrid Deep Learning Model for Predicting Peptide Properties Using Hierarchical Graph Representations},
-  journal = {Molecular Systems Design \& Engineering},
-  volume = {10},
-  pages = {1039},
-  doi = {10.1039/D4ME00172A},
-  year = {2025}
-}
+```bash
+Garzon Otero, D.; Akbari, O.; Bilodeau, C. PepMNet: A Hybrid Deep Learning Model for
+Predicting Peptide Properties Using Hierarchical Graph Representations. Mol. Syst. Des.
+Eng. 2025, 10.1039.D4ME00172A. https://doi.org/10.1039/D4ME00172A.
 ```
 
 ### PepFoundry
 
-```bibtex
-@article{GarzonOtero2025_PepFoundry,
-  author = {Garzon Otero, D. and Akbari, O. and Mandapati, A. and Bilodeau, C.},
-  title = {PepFoundry: A Pipeline for Building Machine-Learning Ready Representations of Nonstandard Peptides Containing Cycles, Non-natural Residues, Polymer Units, and More},
-  journal = {Journal of Chemical Information and Modeling},
-  doi = {10.1021/acs.jcim.5c02629},
-  year = {2025}
-}
+```bash
+Garzon Otero, D.; Akbari, O.; Mandapati, A.; Bilodeau, C. PepFoundry: A Pipeline for Building Machine-Learning Ready Representations of Nonstandard Peptides Containing Cycles, Non-natural Residues, Polymer Units, and More. J. Chem. Inf. Model. ASAP. https://doi.org/10.1021/acs.jcim.5c02629
 ```
 
 ---
-
 ## Contact & Support
 
 For questions, issues, or feedback, please contact the authors or open an issue on the GitHub repository:
 - **GitHub**: [BilodeauGroup/PepMNet_V2](https://github.com/BilodeauGroup/PepMNet_V2)
 - **Email**: Contact the Bilodeau Group
-
 ---
 
 ## License

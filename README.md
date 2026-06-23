@@ -78,9 +78,9 @@ This project includes an `environment.yml` file for setting up the development e
 ### AMP Datasets
 
 The processed datasets used in this project can be found here:
-https://zenodo.org/communities/pepmnet
+https://zenodo.org/communities/pepmnet_v2
 
-**Reference**
+**References**
 
 The datasets used in this project for Pretraining the model were sourced from the following reference:
 
@@ -91,14 +91,14 @@ DOI: [https://doi.org/10.3390/membranes12070708](https://doi.org/10.3390/membran
 He, Y., Song, X., Wan, H. et al. *AmpHGT: expanding prediction of antimicrobial activity in peptides containing non-canonical amino acids using multi-view constrained heterogeneous graph transformer.* BMC Biol 23, 184 (2025).
 [https://doi.org/10.1186/s12915-025-02253-4](https://doi.org/10.1186/s12915-025-02253-4)
 
-Please ensure to cite this paper if you use these datasets.
+*Please ensure to cite this paper if you use these datasets.
 
 
 ## Pretrained Models
 
 Pretrained models used in this project can be found here: https://zenodo.org/communities/pepmnet_v2
 
-The **.pt** files must be saved in the `weights_AMP/` directory.
+The **.pt** files must be saved in the `weights/AMP/` directory.
 
 ---
 
@@ -108,7 +108,7 @@ The **.pt** files must be saved in the `weights_AMP/` directory.
 
 [`amp_tester.py`](https://github.com/BilodeauGroup/PepMNet_V2/blob/main/amp_tester.py): Tests sequences using the ensemble model for binary antimicrobial peptide (AMP) classification. Accepts CSV files with either labeled sequences (with antimicrobial activity) or sequences without labels.
 
-### Quantitative Activity Prediction (MIC & Alamar Blue)
+### Activity Prediction (MIC & Alamar Blue)
 
 [`new_tester.py`](https://github.com/BilodeauGroup/PepMNet_V2/blob/main/new_tester.py): Tests sequences using the grand-ensemble model for predicting MIC values and Alamar blue activity. Accepts CSV files with either labeled sequences (with MIC or Alamar blue values) or sequences without labels.
 
@@ -118,8 +118,7 @@ The **.pt** files must be saved in the `weights_AMP/` directory.
 
 To retrain or fine-tune the model, refer to the following scripts:
 
-- [`ejecutor.py`](https://github.com/BilodeauGroup/PepMNet_V2/blob/main/ejecutor.py): Handles the full fine-tuning process for binary AMP classification
-- [`new_tuning.py`](https://github.com/BilodeauGroup/PepMNet_V2/blob/main/new_tuning.py): Handles the full fine-tuning process for quantitative activity prediction (MIC and Alamar blue)
+- [`ejecutor.py`](https://github.com/BilodeauGroup/PepMNet_V2/blob/main/ejecutor.py)and [`new_tuning.py`](https://github.com/BilodeauGroup/PepMNet_V2/blob/main/new_tuning.py): Handles the full fine-tuning process for quantitative activity prediction (MIC and Alamar blue)
 
 Both scripts include data preprocessing, model configuration, and training. You can adjust hyperparameters, dataset paths, and other settings within the scripts to suit your specific requirements.
 
@@ -127,7 +126,7 @@ Both scripts include data preprocessing, model configuration, and training. You 
 
 ## Citation
 
-If you use PepMNet_V2 in your research, please cite the following papers:
+If you use this work please cite the following papers:
 
 ### Deep Learning-Guided Design of Non-Canonical Antimicrobial Peptides
 

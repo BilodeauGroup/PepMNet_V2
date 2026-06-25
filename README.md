@@ -59,14 +59,7 @@ pip install git+https://github.com/BilodeauGroup/PepFoundry.git
 
 ---
 
-## Processed Datasets
-
 ### AMP Datasets
-
-The processed datasets used in this project can be found here:
-https://zenodo.org/communities/pepmnet_v2
-
-**References**
 
 The datasets used in this project for Pretraining the model were sourced from the following reference:
 
@@ -80,9 +73,9 @@ DOI: [https://doi.org/10.3390/membranes12070708](https://doi.org/10.3390/membran
 *Please ensure to cite this paper if you use these datasets.
 
 
-## Pretrained Models
+## Models
 
-Pretrained models used in this project can be found here: https://zenodo.org/communities/pepmnet_v2
+The Pretrained and Fine-tunned models used in this project can be found here: https://zenodo.org/communities/pepmnet_v2
 
 The **.pt** files must be saved in the `weights/AMP/` directory.
 

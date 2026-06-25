@@ -30,7 +30,7 @@ tl = "atomic_level"
 train_path = f'data/AMP/train_13.xlsx' #no public access available
 test_path = f'data/AMP/test_13.xlsx'
 # Path to pre-trained transfer learning model
-TL_model = 'weights/AMP/000_AmpHGT_Ruiz_balanced_300_epoch_70_batch'
+TL_model = 'weights/AMP/000_He_and_Ruiz_balanced_300_epoch_70_batch'
 activation_f = "swish"
 # Boolean flag to enable/disable transfer learning based on tl type
 valor_tl = True if tl != "no_tl" else False

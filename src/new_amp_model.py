@@ -43,7 +43,7 @@ class amp_pepmnet(torch.nn.Module):
         self.readout_atom = atom_readout()
         
         # ARMAConv layer for graph convolution at the amino acid level
-        # The "9" is added to the feature dimension when amino acid features are concatenated
+        # The "2" is added to the feature dimension because the chiral tag [1,0] or [0,1]
         self.nn_gat_1 = ARMAConv(hidden_dim_nn_2+2, hidden_dim_gat_1, num_stacks = 3, dropout=dropout_2, num_layers=7, shared_weights = False ) 
         
         self.readout_aminoacid = amino_acid_readout()
@@ -93,8 +93,7 @@ class amp_pepmnet(torch.nn.Module):
             # Getting amino acids representation from atom features
             xi = self.readout_atom(xi, monomer_labels_i)
             
-            # Concatenate amino acid features if they exist
-            # Comment out the following 3 lines if you are not using amino acid feature concatenation
+            # Concatenate amino acid features (chiral tag)
             aminoacid_ft_tupla = [tupla for tupla in aminoacids_features if tupla[0] == cc_i]
             aminoacids_features_i = aminoacid_ft_tupla[0][1][:,:2] #To just concatenate L-D token
             xi = torch.cat((xi, aminoacids_features_i), dim=1)

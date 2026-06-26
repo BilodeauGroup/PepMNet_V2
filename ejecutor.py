@@ -6,12 +6,8 @@ import os
 
 """ 
 # Define available transfer learning types
-#for key, value in datasets.items():
-hyperparameters_list = []
-tl_type = [ "no_tl", "atomic_level", "amino_level", "atomic_amino_level","full_level"] 
-
-
 # Define hyperparameter ranges for model tuning (currently not used in this execution)
+tl_type = [ "no_tl", "atomic_level", "amino_level", "atomic_amino_level","full_level"] 
 batch = [10,50,70,100,200]
 learning_rate = [1e-3,5e-4,1e-4,1e-5]
 weight_decay = [0, 1e-2,1e-3, 1e-4, 1e-5]

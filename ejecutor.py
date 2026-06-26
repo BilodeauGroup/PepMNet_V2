@@ -4,6 +4,7 @@ import subprocess
 import pandas as pd
 import os
 
+""" 
 # Define available transfer learning types
 #for key, value in datasets.items():
 hyperparameters_list = []
@@ -15,7 +16,8 @@ batch = [10,50,70,100,200]
 learning_rate = [1e-3,5e-4,1e-4,1e-5]
 weight_decay = [0, 1e-2,1e-3, 1e-4, 1e-5]
 penalty_factor = [0,1,2,3]
-drops = [0, 0.1, 0.2, 0.3, 0.4]
+drops = [0, 0.1, 0.2, 0.3, 0.4] 
+"""
 
 # Define output directory for results
 result = f"test"

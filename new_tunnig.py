@@ -14,9 +14,9 @@ import os
 import argparse
 
 from src.device import device_info
-from src.new_mr_data import GeoDataset_1
-from src.new_mr_amp_model import amp_pepmnet
-from src.new_mr_amp_process import amp_train, amp_validation, amp_predict_test
+from src.new_data import GeoDataset_1
+from src.new_amp_model import amp_pepmnet
+from src.new_amp_process import amp_train, amp_validation, amp_predict_test
 from src.new_amp_evaluation_metrics import evaluating_predictions, evaluate_and_save_confusion_matrices, extract_metrics_from_class_report, print_metrics, assign_binary_classes, evaluate_and_save_binary_metrics
 
 import numpy as np

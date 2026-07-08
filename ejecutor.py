@@ -27,6 +27,7 @@ if not os.path.exists(result_directory):
 tl = "atomic_level"
 train_path = f'data/AMP/train_13.xlsx' #no public access available
 test_path = f'data/AMP/test_13.xlsx'
+
 # Path to pre-trained transfer learning model
 TL_model = 'weights/AMP/000_He_and_Ruiz_balanced_300_epoch_70_batch'
 activation_f = "swish"
@@ -75,7 +76,7 @@ params = {
 
     # Regularization and training parameters
     "weight_decay": 1e-2,
-    "number_of_epochs": 100,
+    "number_of_epochs": 10,
     "penalty_factor": 3,
     "k_folds": 5
 }

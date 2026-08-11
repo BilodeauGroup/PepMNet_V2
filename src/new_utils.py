@@ -7,6 +7,7 @@ from torch_geometric.data import Data
 def sequences_geodata_1(cc, sequence, y1,y2,y3, peptide_package, device, has_targets):
     
     #Atoms
+    #print(sequence)
     peptide_mol = peptide_package.get_peptide(sequence, plot_peptide=False) 
     nodes_features, edges_features = peptide_package.get_peptide_tensor_atomic_features(peptide_mol, device=device)
     graph_edges = peptide_package.get_peptide_atomic_adjacency_matrix(peptide_mol, device=device) 

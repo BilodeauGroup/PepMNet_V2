@@ -23,16 +23,16 @@ device = device_information.device # Assign device (GPU or CPU)
 amino_acid_path = 'src/amino_acids.xlsx'
 has_targets = False
 
-result_num = "2_batch_sequences_experimental_273"
-name_output_csv = '2_batch_sequences_experimental_273.csv'
-model_name = "final_273_atomic_level_drop_0_med_school_15"
+result_num = "test_13"
+name_output_csv = 'test_13.csv'
+model_name = "round_2_final_273_atomic_level_drop_0_med_school_15"
 
 
 
 initial_testing = GeoDataset_1(
-                                raw_name='2_batch_sequences_experimental.csv', #TODO
+                                raw_name='data/AMP/test_13.xlsx', #TODO
                                 root='',
-                                index_x=0,
+                                index_x=3,
                                 index_y1=8,
                                 index_y2=9,
                                 index_y3=10,
@@ -310,5 +310,5 @@ else:
 
 print('///////// DONE /////////')
 
-#%%
-#%%
+
+# %%

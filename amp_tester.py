@@ -89,7 +89,7 @@ folds = [1, 2, 3, 4, 5]
 
 for fold in folds:
     # Load the weights for the corresponding fold 
-    weights_file = f"weights/AMP/000_AmpHGT_Ruiz_balanced_300_epoch_70_batch/best_model_weights_fold_{fold}.pth"
+    weights_file = f"weights/AMP/000_He_and_Ruiz_balanced_300_epoch_70_batch/best_model_weights_fold_{fold}.pth"
     
     if has_targets:
         # Predict using the loaded model

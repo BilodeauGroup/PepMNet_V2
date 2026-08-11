@@ -25,7 +25,7 @@ has_targets = False
 
 result_num = "test_13"
 name_output_csv = 'test_13.csv'
-model_name = "round_2_final_273_atomic_level_drop_0_med_school_15"
+model_name = "winner_noTL_249_no_tl_50_0.001_0.001_0_repre_dbAMP3_&_med_school_balanced"
 
 
 
@@ -59,7 +59,7 @@ pepmnet = amp_pepmnet(
                     ).to(device)
 
 batch_size = 500
-transfer_learning = True
+transfer_learning = False
 folds = list(range(1, 26)) if transfer_learning else [1, 2, 3, 4, 5]
 initial_testing_dataloader = DataLoader(initial_testing, batch_size, shuffle=False)
 

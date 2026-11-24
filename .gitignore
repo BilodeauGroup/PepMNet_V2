@@ -29,3 +29,7 @@ figures/261*/*training*.xls
 figures/261*/*validation*.xlsx
 figures/261*/*validation*.xls
 
+data/AMP/test_13.xlsx
+data/AMP/test_14.xlsx
+data/AMP/train_13.xlsx
+

@@ -1,16 +1,16 @@
-# Deep Learning-Guided Design of Non-Canonical Antimicrobial Peptides with Enhanced Activity Against Klebsiella Pneumonia
+# Deep Learning-Guided Design of Non-Canonical Antimicrobial Peptides with Enhanced Activity Against *Klebsiella pneumoniae*
 
 ![Visitors](https://visitor-badge.laobi.icu/badge?page_id=BilodeauGroup.PepMNet_V2)
-![Python](https://img.shields.io/badge/Python-3.7.16-blue.svg)  
-![RDKit](https://img.shields.io/badge/rdkit-2023.3.2-purple.svg)
-![PyTorch](https://img.shields.io/badge/torch-1.13.1-red.svg)
-![Torchvision](https://img.shields.io/badge/torchvision-0.14.1-lightgrey.svg)
-![openpyxl](https://img.shields.io/badge/openpyxl-3.1.3-yellow.svg)
-![scikit--learn](https://img.shields.io/badge/scikit--learn-1.0.2-green.svg)
-![pandas](https://img.shields.io/badge/pandas-1.3.5-blueviolet.svg)
+![Python](https://img.shields.io/badge/Python-3.11-blue.svg)
+![RDKit](https://img.shields.io/badge/RDKit-1.26.4-purple.svg)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.5.1-red.svg)
+![Torchvision](https://img.shields.io/badge/Torchvision-0.20.1-lightgrey.svg)
+![OpenPyXL](https://img.shields.io/badge/OpenPyXL-3.1.5-yellow.svg)
+![scikit--learn](https://img.shields.io/badge/scikit--learn-1.9.0-green.svg)
+![pandas](https://img.shields.io/badge/pandas-latest-blueviolet.svg)
 
 <p align="center">
-  <img src="fig/pepmnet_v2.png" alt="PepMNet_2" width="1000"/>
+  <img src="fig/pepmnet_v2.png" alt="PepMNet V2" width="1000"/>
 </p>
 
 ## Overview

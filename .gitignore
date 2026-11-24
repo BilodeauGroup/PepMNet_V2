@@ -29,7 +29,15 @@ figures/261*/*training*.xls
 figures/261*/*validation*.xlsx
 figures/261*/*validation*.xls
 
+# Local-only AMP datasets
 data/AMP/test_13.xlsx
 data/AMP/test_14.xlsx
 data/AMP/train_13.xlsx
 
+# Local-only results and figures
+figures/
+results/AMP/winner_259_atomic_amino_level_50_0.001_0.01_3_med_school_13/
+results/Independent/AMP/binary_classification_test_13.xlsx
+
+# Local scripts
+doing_commits.py

@@ -8,6 +8,8 @@
 ![OpenPyXL](https://img.shields.io/badge/OpenPyXL-3.1.5-yellow.svg)
 ![scikit--learn](https://img.shields.io/badge/scikit--learn-1.9.0-green.svg)
 ![pandas](https://img.shields.io/badge/pandas-latest-blueviolet.svg)
+[![ChemRxiv](https://img.shields.io/badge/Preprint-ChemRxiv-blue)](https://doi.org/10.26434/chemrxiv.15014348/v1)
+[![Zenodo](https://img.shields.io/badge/Data%20%26%20Models-Zenodo-blue)](https://zenodo.org/communities/pepmnet_v2/records)
 
 <p align="center">
   <img src="fig/pepmnet_v2.png" alt="PepMNet V2" width="1000"/>
@@ -55,8 +57,6 @@ conda activate pepmnet
 pip install git+https://github.com/BilodeauGroup/PepFoundry.git
 ```
 
-
-
 ---
 
 ### AMP Datasets
@@ -71,13 +71,6 @@ DOI: [https://doi.org/10.3390/membranes12070708](https://doi.org/10.3390/membran
 [https://doi.org/10.1186/s12915-025-02253-4](https://doi.org/10.1186/s12915-025-02253-4)
 
 *Please ensure to cite this paper if you use these datasets.
-
-
-## Models
-
-The Pretrained and Fine-tunned models used in this project can be found here: https://zenodo.org/communities/pepmnet_v2
-
-The **.pt** files must be saved in the `weights/AMP/` directory.
 
 ---
 
@@ -103,15 +96,27 @@ Both scripts include data preprocessing, model configuration, and training. You 
 
 ---
 
+## Models
+
+The pretrained and fine-tuned model weights used in this study are available through the [PepMNet V2 Zenodo community](https://zenodo.org/communities/pepmnet_v2/records).
+
+Download the corresponding `.pt` files and place them in the `weights/AMP/` directory before running the prediction scripts.
+
+---
+
 ## Citation
 
-If you use this work please cite the following papers:
+If you use this work, please cite the following publications:
 
 ### Deep Learning-Guided Design of Non-Canonical Antimicrobial Peptides
 
 ```bash
-(PENDING)
+Garzon Otero, D.; Treerat, P.; Ni, Y.; et al. 
+*Deep Learning-Guided Design of Non-Canonical Antimicrobial Peptides with Enhanced Activity Against Klebsiella pneumoniae.* 
+ChemRxiv, 17 December 2026.  
+DOI: [10.26434/chemrxiv.15014348/v1](https://doi.org/10.26434/chemrxiv.15014348/v1)
 ```
+---
 
 ### PepMNet
 

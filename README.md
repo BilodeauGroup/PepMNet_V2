@@ -111,10 +111,8 @@ If you use this work, please cite the following publications:
 ### Deep Learning-Guided Design of Non-Canonical Antimicrobial Peptides
 
 ```bash
-Garzon Otero, D.; Treerat, P.; Ni, Y.; et al. 
-*Deep Learning-Guided Design of Non-Canonical Antimicrobial Peptides with Enhanced Activity Against Klebsiella pneumoniae.* 
-ChemRxiv, 17 December 2026.  
-DOI: [10.26434/chemrxiv.15014348/v1](https://doi.org/10.26434/chemrxiv.15014348/v1)
+Daniel Garzon Otero, Puthayalai Treerat, Yoyo Ni, et al. Deep Learning-Guided Design of Non-Canonical Antimicrobial Peptides with Enhanced Activity Against Klebsiella pneumoniae. ChemRxiv. 17 December 2026.
+DOI: https://doi.org/10.26434/chemrxiv.15014348/v1
 ```
 ---
 

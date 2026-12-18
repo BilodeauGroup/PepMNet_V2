@@ -138,4 +138,4 @@ For questions, issues, or feedback, please contact the authors or open an issue 
 ---
 
 ## License
-(PENDING)
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://github.com/BilodeauGroup/PepMNet_V2/blob/main/LICENSE)
